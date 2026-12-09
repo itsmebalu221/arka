@@ -1,0 +1,82 @@
+.blog .inner-hero { padding-bottom: clamp(2rem, 4vw, 4rem); }
+.blog-index { padding-bottom: var(--section-space); }
+.blog-feature-link {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  min-width: 0;
+  overflow: hidden;
+  align-items: center;
+  background: radial-gradient(ellipse at right top, #2a1b18, transparent 75%), var(--surface);
+  border: var(--border);
+  border-radius: var(--radius-panel);
+}
+.blog-feature-link img, .blog-card img, .article-cover { width: 100%; height: auto; display: block; }
+.blog-feature-link img { height: 100%; object-fit: cover; }
+.blog-feature-link > div { padding: clamp(1.35rem, 3vw, 3.2rem); }
+.blog-feature-link h2 { margin-top: .55rem; font-size: clamp(1.9rem, 3.6vw, 3.65rem); line-height: 1.04; }
+.blog-feature-link h2 + p, .blog-card p { margin-top: .8rem; color: var(--muted); }
+.blog-read { display: inline-flex; margin-top: 1.5rem; gap: .45rem; align-items: center; color: var(--peach); font-weight: 600; }
+.blog-topics { display: flex; flex-wrap: wrap; gap: .55rem; margin: 2.4rem 0 3.55rem; }
+.blog-topics a { padding: .65rem .9rem; border: var(--border); border-radius: 999px; color: var(--white); font-size: .875rem; }
+.blog-topics a:hover, .blog-topics a:focus-visible { background: var(--raised); border-color: var(--accent); }
+.blog-group, .article-prose section { scroll-margin-top: calc(var(--header-height) + 1.25rem); }
+.blog-group + .blog-group { margin-top: clamp(2.6rem, 5vw, 4.5rem); }
+.blog-group h2 { margin-bottom: 1rem; font-size: clamp(1.5rem, 2.65vw, 2.55rem); }
+.blog-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--grid-gap); list-style: none; }
+.blog-card { display: flex; flex-direction: column; height: 100%; overflow: hidden; border: var(--border); border-radius: var(--radius-panel); background: var(--surface); }
+.blog-card, .blog-feature-link { transition: border-color var(--duration); }
+.blog-card:hover, .blog-feature-link:hover { border-color: var(--accent); }
+.blog-card-copy { display: flex; flex: 1; flex-direction: column; padding: clamp(1rem, 2.25vw, 1.5rem); }
+.blog-card h3 { font-size: clamp(1.2rem, 1.65vw, 1.55rem); line-height: 1.16; }
+.blog-card p { font-size: .94rem; }
+.blog-card svg { margin-top: auto; padding-top: .85rem; box-sizing: content-box; color: var(--peach); }
+.blog-article .inner-hero h1 { font-size: clamp(2.55rem, 5vw, 5.1rem); max-width: 1020px; }
+.blog-article .inner-description { max-width: 670px; }
+.article-byline { margin-top: 1.25rem; color: var(--muted); font-size: .87rem; }
+.article-byline span { margin-inline: .23rem; }
+.article-shell { max-width: 1000px; padding-bottom: var(--section-space); }
+.article-cover { border: var(--border); border-radius: var(--radius-panel); }
+.article-layout { display: grid; grid-template-columns: minmax(0, 200px) minmax(0, 700px); gap: clamp(1.65rem, 4.6vw, 4.8rem); margin-top: clamp(2rem, 5vw, 4.7rem); align-items: start; }
+.article-toc { position: sticky; top: calc(var(--header-height) + 1.3rem); border-left: var(--border); padding-left: 1rem; }
+.article-toc > p { margin-bottom: .5rem; color: var(--white); font-weight: 650; font-size: .9rem; }
+.article-toc ol { list-style: none; }
+.article-toc a { display: inline-block; padding: .3rem 0; color: var(--muted); font-size: .87rem; line-height: 1.5; }
+.article-toc a:hover, .article-toc a:focus-visible { color: var(--peach); text-decoration: underline; }
+.article-prose { color: #dbd3d0; font-size: clamp(1rem, 1.55vw, 1.12rem); line-height: 1.72; }
+.article-intro > p:first-child { color: var(--white); font-size: 1.15em; line-height: 1.6; }
+.article-prose section { margin-top: 2.8rem; }
+.article-prose h2, .article-prose h3 { color: var(--white); line-height: 1.19; text-wrap: pretty; }
+.article-prose h2 { margin-bottom: .9rem; font-size: clamp(1.65rem, 3.5vw, 2.5rem); }
+.article-prose h3 { margin: 1.45rem 0 .5rem; font-size: clamp(1.12rem, 2.1vw, 1.35rem); }
+.article-prose p + p { margin-top: 1rem; }
+.article-prose ul, .article-prose ol { padding-inline-start: 1.35rem; margin: .8rem 0 1rem; }
+.article-prose li + li { margin-top: .55rem; }
+.article-prose a:not(.action) { color: var(--peach); text-decoration: underline; text-underline-offset: .19em; }
+.article-prose a:not(.action):hover { color: var(--white); }
+.article-prose strong { color: var(--white); font-weight: 700; }
+.article-table { margin: 1.2rem 0 1.35rem; border: var(--border); border-radius: .6rem; overflow: hidden; }
+.article-table table { width: 100%; table-layout: fixed; border-collapse: collapse; }
+.article-table caption { text-align: left; color: var(--white); font-weight: 650; background: var(--raised); }
+.article-table caption, .article-table th, .article-table td { padding: .57rem .7rem; }
+.article-table th, .article-table td { text-align: left; vertical-align: top; font-size: .87rem; line-height: 1.48; overflow-wrap: anywhere; border-top: var(--border); }
+.article-table th { color: var(--white); font-weight: 650; }
+.article-table thead { background: var(--surface); }
+.article-cta { border: var(--border); border-radius: var(--radius-panel); background: radial-gradient(ellipse at top right, #32211c, transparent 95%), var(--surface); padding: clamp(1.15rem, 3.5vw, 2.3rem); }
+.article-cta .action { margin-top: 1.1rem; width: fit-content; max-width: 100%; line-height: 1.35; white-space: normal; }
+.article-cta .action svg { flex-shrink: 0; }
+.article-related { padding-top: 1.75rem; border-top: var(--border); }
+
+@media (max-width: 880px) {
+  .blog-feature-link { grid-template-columns: 1fr; }
+  .blog-feature-link img { height: auto; }
+  .blog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .article-layout { grid-template-columns: minmax(0, 1fr); }
+  .article-toc { position: static; padding: .8rem 1rem; border: var(--border); border-radius: .5rem; }
+}
+@media (max-width: 650px) {
+  .blog-grid { grid-template-columns: minmax(0, 1fr); }
+  .blog-topics { margin-bottom: 2.75rem; }
+  .blog-article .inner-hero h1 { font-size: clamp(2.2rem, 10vw, 3.3rem); }
+  .article-table caption, .article-table th, .article-table td { padding: .42rem .34rem; }
+  .article-table th, .article-table td { font-size: .78rem; }
+}

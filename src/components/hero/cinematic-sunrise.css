@@ -1,0 +1,152 @@
+.cinematic-sunrise {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  mask-image: linear-gradient(to bottom, #000 89%, transparent 100%);
+}
+
+.horizon-scene {
+  position: absolute;
+  inset: 0 0 -8%;
+  --horizon: 82%;
+  --source: 50%;
+}
+
+.horizon-fields, .horizon-air, .horizon-diffusion {
+  position: absolute;
+  inset: 0;
+}
+
+.horizon-fields {
+  background: url("/images/horizon-atmosphere.webp") center / 100% 100% no-repeat;
+  transform-origin: var(--source) var(--horizon);
+  animation: horizon-rise 1.7s .48s var(--ease) both;
+}
+
+.horizon-air {
+  background: radial-gradient(ellipse 49% 38% at var(--source) 72%, #e88b4c12, transparent 90%);
+  animation: horizon-fill 1.65s .68s ease-out both;
+}
+
+.horizon-diffusion {
+  background:
+    radial-gradient(ellipse 29% 1.6% at var(--source) var(--horizon), #ffcf89a8, #ffa24e40 45%, transparent),
+    radial-gradient(ellipse 52% 6.4% at var(--source) var(--horizon), #f69a552e, transparent 85%);
+  animation: horizon-fill 1.3s .32s ease-out both;
+}
+
+.horizon-line {
+  position: absolute;
+  top: var(--horizon);
+  inset-inline: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent 4%, #aa5b3538 17%, #e6905185 33%, #ffd399 44%, #fff2d5 50%, #ffdaab 56%, #d9835085 72%, #81412830 88%, transparent 98%);
+  transform-origin: var(--source) center;
+  animation: horizon-spread 1.5s var(--ease) both;
+}
+
+.hero-night-sky {
+  position: absolute;
+  inset: var(--header-height) 0 0;
+  background:
+    radial-gradient(ellipse 27% 31% at 12% 20%, #9ba9c711, transparent 86%),
+    radial-gradient(ellipse 38% 25% at 22% 16%, #d9c2ad0a, transparent 87%);
+  mask-image: linear-gradient(#000 28%, transparent 79%);
+}
+
+.hero-stardust {
+  position: absolute;
+  inset: var(--header-height) 0 0;
+  width: 100%;
+  height: calc(100% - var(--header-height));
+  mask-image: linear-gradient(#000 70%, transparent 94%);
+  animation: hero-dust-drift 29s ease-in-out infinite alternate;
+}
+
+@keyframes hero-dust-drift {
+  to { transform: translate(1.25%, -.65%) scale(1.035); }
+}
+
+.hero-star {
+  position: absolute;
+  border-radius: 50%;
+  background: #f4ede2;
+  opacity: var(--star-opacity);
+}
+
+.hero-star[data-twinkle] {
+  box-shadow: 0 0 3px #e6e9ff50;
+  animation: hero-twinkle 6.4s var(--star-delay) ease-in-out infinite;
+}
+
+.hero-meteor {
+  position: absolute;
+  width: clamp(17px, var(--meteor-length), 62px);
+  height: 1px;
+  border-radius: 100%;
+  background: linear-gradient(90deg, transparent, #c9d1de38 49%, #e4ded483 83%, #fff5df);
+  opacity: 0;
+  animation: hero-meteor-pass 13s var(--meteor-delay) linear infinite;
+}
+
+.hero-meteor::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: -.25px;
+  width: 1.5px;
+  height: 1.5px;
+  border-radius: 50%;
+  background: #fff5df;
+  box-shadow: 0 0 3px #fff5df88;
+}
+
+@keyframes hero-twinkle {
+  0%, 100% { opacity: calc(var(--star-opacity) * .65); }
+  48% { opacity: var(--star-opacity); }
+  72% { opacity: calc(var(--star-opacity) * 1.17); }
+}
+
+@keyframes hero-meteor-pass {
+  0% { opacity: 0; transform: rotate(var(--meteor-angle)) translateX(-10px) scaleX(.35); }
+  2.8% { opacity: .76; }
+  8%, 100% { opacity: 0; transform: rotate(var(--meteor-angle)) translateX(clamp(51px, 7vw, 100px)); }
+}
+
+.hero-reveal { animation: horizon-copy .8s 0s var(--ease) both; }
+.hero-description.hero-reveal { animation-delay: .06s; }
+.hero-actions.hero-reveal { animation-delay: .11s; }
+
+
+@keyframes horizon-spread {
+  0% { opacity: 0; transform: scaleX(.035); }
+  14% { opacity: .85; transform: scaleX(.045); }
+  100% { opacity: 1; transform: scaleX(1); }
+}
+@keyframes horizon-fill { from { opacity: 0; } to { opacity: 1; } }
+@keyframes horizon-rise { from { opacity: 0; transform: scaleY(.82); } to { opacity: 1; transform: scaleY(1); } }
+@keyframes horizon-copy { from { opacity: .76; transform: translateY(7px); } to { opacity: 1; transform: none; } }
+
+
+@media (max-width: 880px) {
+  .horizon-scene {
+    inset: 12% -10% -6%;
+    mask-image: linear-gradient(to bottom, transparent, #000 33%);
+  }
+}
+
+@media (max-width: 650px) {
+  .horizon-scene { inset: 31% -22% -4%; }
+}
+
+@media (max-height: 500px) {
+  .hero-night-sky { mask-image: linear-gradient(#000 8%, transparent 24%); }
+  .hero-stardust { mask-image: linear-gradient(#000, #0005 22%, transparent 45%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-reveal, .cinematic-sunrise * { animation: none; }
+  .hero-meteor { display: none; }
+}

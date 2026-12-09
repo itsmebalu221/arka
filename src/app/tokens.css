@@ -1,0 +1,42 @@
+@theme {
+  --breakpoint-compact: 365px;
+  --breakpoint-phone: 650px;
+  --breakpoint-tablet: 880px;
+  --breakpoint-laptop: 1130px;
+}
+
+:root {
+  --bg: #090a0c;
+  --surface: #121316;
+  --raised: #191a1e;
+  --white: #f5f0eb;
+  --muted: #aaa4a2;
+  --peach: #ecc2ad;
+  --accent: #f0a784;
+  --line: #ffffff18;
+  --line-bright: #ffffff2c;
+  --heading-font: var(--font-display), sans-serif;
+  --body-font: var(--font-text), sans-serif;
+  --header-height: 80px;
+  --container: 1256px;
+  --gutter: 64px;
+  --columns: repeat(12, minmax(0,1fr));
+  --grid-gap: clamp(1rem, 2.3vw, 2.2rem);
+  --section-space: clamp(4.5rem, 7.6vw, 7.25rem);
+  --space-1: .5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2rem;
+  --radius-control: 7px;
+  --radius-panel: 14px;
+  --border: 1px solid var(--line);
+  --panel-shadow: 0 16px 52px #0002;
+  --panel: #181719;
+  --error: #ffb7a5;
+  --duration: 240ms;
+  --display: clamp(3.8rem, 6.1vw, 5.9rem);
+  --section-title: clamp(2.5rem, 4vw, 3.85rem);
+  --label-size: .7rem;
+  --ease: cubic-bezier(.22,1,.36,1);
+}
+

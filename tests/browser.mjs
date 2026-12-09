@@ -1,0 +1,245 @@
+import assert from "node:assert/strict";
+import { after, before, test } from "node:test";
+import { chromium } from "playwright-core";
+import { AxeBuilder } from "@axe-core/playwright";
+
+const base = process.env.ARKA_TEST_URL || "http://localhost:3000";
+let browser;
+before(async () => {
+  browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH });
+});
+after(async () => { await browser?.close(); });
+
+async function checkAccessibility(page) {
+  const scan = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
+  assert.deepEqual(scan.violations.map(v => [v.id, v.nodes.map(n => n.target)]), []);
+}
+
+test("a visitor can validate, revise and send a project enquiry", async () => {
+  const context = await browser.newContext({ viewport: {width: 390, height: 844}, reducedMotion: "reduce" });
+  const page = await context.newPage();
+  try {
+    const invalid = await context.request.post(base + "/api/enquiries", { headers: { Origin: new URL(base).origin }, data: {} });
+    assert.equal(invalid.status(), 422);
+    const errors = [];
+    const writes = [];
+    const submissions = [];
+    await page.route("**/api/enquiries", async route => {
+      submissions.push(route.request().postDataJSON());
+      if (submissions.length === 1) await route.fulfill({ status: 502, json: { message: "Your answers are still here." } });
+      else await route.fulfill({ json: { ok: true } });
+    });
+    page.on("pageerror", e => errors.push(e.message));
+    page.on("console", m => { if (m.type() === "error") errors.push(m.text()); });
+    page.on("request", req => { if (req.method() !== "GET" && req.method() !== "HEAD") writes.push(req.url()); });
+    await page.goto(base + "/contact#discovery");
+    const button = name => page.getByRole("button", {name, exact: true});
+    const next = () => button("Continue").click();
+    const radio = name => page.getByRole("radio", {name, exact: true});
+    const fill = (name, value) => page.locator('[name="' + name + '"]').fill(value);
+    await next();
+    await page.getByText("Choose a project type.", {exact:true}).waitFor();
+    await page.waitForFunction(() => document.activeElement?.name === "type");
+    await radio("Web application").check();
+    await next();
+    await next();
+    await page.getByText("Describe the problem you want to solve.").waitFor();
+    await fill("problem","Help patients find an appointment");
+    await fill("features","Calendar and appointment reminders");
+    await fill("audience","Clinic staff");
+    await next();
+    await page.getByLabel("Estimated budget (INR)").selectOption({label:"Still deciding"});
+    await radio("MVP").check();
+    await radio("Existing project").check();
+    await next();
+    await page.getByText("Describe the existing project or platform.").waitFor();
+    await fill("existing","A shared spreadsheet");
+    await next();
+    await button("Back").click();
+    assert.equal(await page.locator('[name="existing"]').inputValue(), "A shared spreadsheet");
+    await next();
+    await radio("Within one month").check();
+    await next();
+    await button("Review brief").click();
+    await page.getByText("Enter your full name.").waitFor();
+    await fill("fullName","Example Visitor");
+    await fill("email","invalid");
+    await fill("whatsapp","abc");
+    await button("Review brief").click();
+    await page.getByText("Enter a valid email address.").waitFor();
+    await fill("email","visitor@example.com");
+    await fill("whatsapp","+91 98765 43210");
+    await button("Review brief").click();
+    await page.getByRole("heading",{name:"Review your project brief."}).waitFor();
+    await button("Edit Budget and scope").click();
+    await radio("New development").check();
+    await button("Save changes").click();
+    assert.equal(await page.getByText("A shared spreadsheet").count(),0);
+    await checkAccessibility(page);
+    assert.equal(await page.getByRole("link", {name:/balajinarayanadas@gmail/}).first().getAttribute("href"), "mailto:balajinarayanadas@gmail.com");
+    assert.equal(await page.getByRole("link", {name:/WhatsApp \+91/}).first().getAttribute("href"), "https://wa.me/919640040089");
+    assert.equal(submissions.length, 0);
+    await button("Send enquiry").click();
+    await page.getByRole("alert").getByText("Your answers are still here.").waitFor();
+    assert.equal(await page.getByText("visitor@example.com",{exact:true}).count(),1);
+    await button("Send enquiry").click();
+    await page.getByRole("heading",{name:"Your enquiry was sent."}).waitFor();
+    assert.equal(await page.getByText("visitor@example.com",{exact:true}).count(),0);
+    await button("Start another brief").click();
+    assert.equal(await radio("Web application").isChecked(),false);
+    assert.deepEqual(writes, [base + "/api/enquiries", base + "/api/enquiries"]);
+    assert.deepEqual(submissions[0], submissions[1]);
+    assert.equal(submissions[1].email, "visitor@example.com");
+    assert.equal(submissions[1].whatsapp, "+91 98765 43210");
+    assert.equal(submissions[1].existing, "");
+    assert.deepEqual(errors.filter(e => !e.includes("502")), []);
+  } finally { await context.close(); }
+});
+
+test("navigation, disclosures, project filters and responsive layouts", async () => {
+  const context = await browser.newContext({viewport:{width:1440,height:900}});
+  const page = await context.newPage();
+  try {
+    await page.goto(base);
+    const nav = page.getByRole("navigation",{name:"Main",exact:true});
+    await nav.locator("[aria-current]").waitFor();
+    assert.equal(await nav.locator("[aria-current]").innerText(),"Home");
+    assert.equal(await nav.locator("svg").count(),0);
+    await nav.getByRole("link",{name:"Services"}).click();
+    await page.waitForURL("**/services");
+    await page.locator(".desktop-nav[data-lit]").waitFor();
+    assert.equal(await nav.locator("[aria-current]").innerText(),"Services");
+    await page.waitForFunction(() => {
+      const nav = document.querySelector(".desktop-nav");
+      const active = nav.querySelector("[aria-current]");
+      const beam = getComputedStyle(nav, "::before");
+      const centre = new DOMMatrix(beam.transform).m41 + parseFloat(beam.width) / 2;
+      return Math.abs(centre - active.offsetLeft - active.offsetWidth / 2) < 1;
+    });
+    for (const summary of await page.locator(".service-row summary").all()) {
+      await summary.focus();
+      await page.keyboard.press("Enter");
+      assert.equal(await summary.locator("..").getAttribute("open"),"");
+    }
+    await page.locator(".service-expanded a").first().click();
+    await page.waitForURL("**/services/website-development");
+    assert.equal(await nav.locator("[aria-current]").getAttribute("aria-current"),"location");
+    await page.goto(base + "/#work");
+    assert.deepEqual(await page.locator(".work-card h3").allTextContents(), [
+      "Rraynex Pharmaceuticals", "StrangerLoop", "Elysian HITAM", "TEDxHITAM",
+    ]);
+    const projectCounts = {
+      "All work": 4, "Website Development": 1, "Web Application": 1, "Event Platforms": 2,
+    };
+    for (const filter of await page.locator(".filter-button").all()) {
+      await filter.click();
+      assert.equal(await page.locator(".work-card").count(), projectCounts[await filter.innerText()]);
+    }
+    await page.getByRole("link", {name:/TEDxHITAM/}).click();
+    await page.waitForURL("**/work/tedx-hitam");
+    await page.goto(base);
+    for (const summary of await page.locator(".principle summary").all()) {
+      const open = await summary.locator("..").getAttribute("open");
+      await summary.click();
+      assert.notEqual(await summary.locator("..").getAttribute("open"),open);
+    }
+    for (const [selector, fragment] of [
+      [".hero-scroll","#studio"], [".hero-actions .action--text","#work"],
+      [".project-cta .action","#discovery"], [".hero-actions .action--primary","#discovery"],
+    ]) {
+      await page.locator(selector).click();
+      await page.waitForURL(url => url.hash === fragment);
+    }
+    await checkAccessibility(page);
+    for (const width of [320,390,650,768,880,881,1024,1440,1920]) {
+      await page.setViewportSize({width,height:900});
+      await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth), "Overflow at " + width);
+    }
+    await page.setViewportSize({width:390,height:844});
+    const menu = page.getByRole("button",{name:"Open menu"});
+    await menu.click(); await page.keyboard.press("Escape");
+    assert.equal(await menu.getAttribute("aria-expanded"),"false");
+    await menu.click();
+    await page.getByRole("navigation",{name:"Mobile"}).getByRole("link",{name:"Contact",exact:true}).click();
+    await page.waitForURL("**/contact");
+  } finally {await context.close();}
+});
+
+test("server content and service links remain available without JavaScript", async () => {
+  const context = await browser.newContext({javaScriptEnabled:false});
+  try {
+    const page = await context.newPage();
+    await page.goto(base);
+    assert.equal(await page.getByRole("heading",{level:1}).innerText(),"Ideas deserve to become something extraordinary.");
+    assert.equal(await page.getByRole("button",{name:"Continue",exact:true}).isDisabled(),true);
+    await page.getByText("Enable JavaScript to send an enquiry through this form.").waitFor();
+    await page.locator(".service-row summary").first().click();
+    await page.locator(".service-expanded a").first().click();
+    await page.waitForURL("**/services/website-development");
+  } finally {await context.close();}
+});
+
+test("all sitemap routes render HTML, unique metadata, working images and internal destinations", async () => {
+  const page = await browser.newPage({reducedMotion:"reduce"});
+  try {
+    const xml = await (await page.request.get(base+"/sitemap.xml")).text();
+    const paths = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match=>new URL(match[1]).pathname);
+    assert.equal(new Set(paths).size, paths.length);
+    assert.equal(paths.length, 30);
+    assert.ok(paths.includes("/blog"));
+    assert.equal(paths.filter(path => path.startsWith("/blog/")).length, 10);
+    for (const slug of ["rraynex", "strangerloop", "elysian-hitam", "tedx-hitam"]) {
+      assert.ok(paths.includes("/work/" + slug));
+    }
+    const destinations = new Set();
+    const titles = new Set();
+    const descriptions = new Set();
+    for (const path of paths) {
+      const response = await page.goto(base+path);
+      assert.equal(response.status(),200,path);
+      assert.match(await response.text(),/<h1[ >]/);
+      assert.equal(await page.locator("h1").count(),1,path);
+      titles.add(await page.title());
+      const description = await page.locator('meta[name="description"]').getAttribute("content");
+      assert.ok(description?.trim(),path);
+      descriptions.add(description);
+      assert.equal(new URL(await page.locator('link[rel="canonical"]').getAttribute("href")).pathname,path);
+      assert.equal(await page.locator('meta[property="og:title"]').count(),1,path);
+      if (path.startsWith("/blog/")) {
+        assert.equal(await page.locator('meta[property="og:type"]').getAttribute("content"), "article");
+        const schema = await page.locator('script[type="application/ld+json"]').evaluateAll(scripts =>
+          scripts.map(script => JSON.parse(script.textContent))
+        );
+        assert.ok(schema.some(item => item["@type"] === "BlogPosting" && new URL(item.url).pathname === path));
+        assert.ok(schema.some(item => item["@type"] === "BreadcrumbList"));
+        assert.ok(await page.locator("img.article-cover").getAttribute("alt"));
+        assert.equal(await page.locator('main a[href="/contact#discovery"]').count(), 1);
+      }
+      for (const href of await page.locator('a[href]').evaluateAll(links=>links.map(a=>a.href))) {
+        const url=new URL(href);
+        if(url.origin===new URL(base).origin) destinations.add(url.pathname+url.hash);
+      }
+      for (const image of await page.locator("img").all()) {
+        assert.notEqual(await image.getAttribute("alt"), null, path);
+        await image.evaluate(async img=>{img.loading="eager"; await img.decode();});
+      }
+    }
+    assert.equal(titles.size,paths.length);
+    assert.equal(descriptions.size,paths.length);
+    for (const destination of destinations) {
+      const url=new URL(destination,base);
+      assert.ok(paths.includes(url.pathname),"Unlisted link "+destination);
+      if(url.hash) {
+        await page.goto(url.href);
+        assert.ok(await page.locator(url.hash).count(),"Missing fragment "+destination);
+      }
+    }
+    for (const slug of ["forma", "signal", "monograph", "relay", "missing-project"]) {
+      assert.equal((await page.request.get(base+"/work/"+slug)).status(),404);
+    }
+    assert.equal((await page.request.get(base+"/services/missing-service")).status(),404);
+    assert.equal((await page.request.get(base+"/blog/missing-article")).status(),404);
+    assert.match(await (await page.request.get(base+"/robots.txt")).text(),/Sitemap:/i);
+  } finally {await page.close();}
+});

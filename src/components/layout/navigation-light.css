@@ -1,0 +1,15 @@
+.desktop-nav::before {
+  content: ""; position: absolute; top: calc(50% + 14px); left: 0;
+  width: var(--light-width, 0px); height: 2px; pointer-events: none;
+  transform: translateX(calc(var(--light-center, 0px) - 50%));
+  background: linear-gradient(90deg, transparent, #c7773f85 22%, #ffca91 50%, #c7773f85 78%, transparent);
+  opacity: 0;
+  /* Motion spring sampled at 32 ms: stiffness 250, damping 25, mass .8. */
+  transition: transform .48s linear(0, .115, .332, .543, .711, .830, .907, .954, .980, .994, 1, 1.002, 1.002, 1.002, 1.001, 1),
+    width .4s var(--ease), opacity var(--duration);
+}
+.desktop-nav[data-lit]::before { opacity: 1; }
+.desktop-nav a:is(:hover,:focus-visible), .mobile-nav-inner > a:is(:hover,:focus-visible) { color: var(--peach); }
+.desktop-nav a[aria-current], .mobile-nav-inner > a[aria-current] { color: #f8d7ba; }
+.mobile-nav-inner > a[aria-current] { box-shadow: inset 2px 0 #d49e78; padding-inline-start: .75rem; }
+@media (prefers-reduced-motion: reduce) { .desktop-nav::before { transition: none; } }

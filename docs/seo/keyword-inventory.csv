@@ -1,0 +1,298 @@
+﻿ID,Keyword,Brief sections,Cluster,Cluster primary,Keyword role,Intent,Assignment,Target path,Related service path,Funnel stage,Priority
+K001,website developer,A,Website development services,website development company,Secondary,Commercial,Service page,/services/website-development,/services/website-development,Decision,High
+K002,website development company,A,Website development services,website development company,Primary,Commercial,Service page,/services/website-development,/services/website-development,Decision,High
+K003,website development service,A,Website development services,website development company,Secondary,Commercial,Service page,/services/website-development,/services/website-development,Decision,High
+K004,website development services,A,Website development services,website development company,Secondary,Commercial,Service page,/services/website-development,/services/website-development,Decision,High
+K005,website development costs,A,Website budgeting,website development cost,Secondary,Informational,Article,/blog/website-development-cost,/services/website-development,Consideration,High
+K006,website development cost,A,Website budgeting,website development cost,Primary,Informational,Article,/blog/website-development-cost,/services/website-development,Consideration,High
+K007,website design,A,Web design services,website design services,Secondary,Commercial,Service page section,/services/website-development,/services/website-development,Decision,High
+K008,website designer,A,Web design services,website design services,Secondary,Commercial,Service page section,/services/website-development,/services/website-development,Decision,High
+K009,website design company,A,Web design services,website design services,Secondary,Commercial,Service page section,/services/website-development,/services/website-development,Decision,High
+K010,website design agency,A,Web design services,website design services,Secondary,Commercial,Service page section,/services/website-development,/services/website-development,Decision,High
+K011,website design services,A,Web design services,website design services,Primary,Commercial,Service page section,/services/website-development,/services/website-development,Decision,High
+K012,website design cost,A,Website budgeting,website development cost,Secondary,Informational,Article,/blog/website-development-cost,/services/website-development,Consideration,High
+K013,website design prices,A,Website budgeting,website development cost,Secondary,Transactional,Article,/blog/website-development-cost,/services/website-development,Consideration,High
+K014,website design packages,A,Website quotes and packages,website design quote,Secondary,Transactional,Service page section,/services/website-development,/services/website-development,Decision,High
+K015,website design and development,A,Web design services,website design services,Secondary,Commercial,Service page section,/services/website-development,/services/website-development,Decision,High
+K016,website design and development services,A,Web design services,website design services,Secondary,Commercial,Service page section,/services/website-development,/services/website-development,Decision,High
+K017,web development company,A,Website development services,website development company,Secondary,Commercial,Service page,/services/website-development,/services/website-development,Decision,High
+K018,web development agency,A,Website development services,website development company,Secondary,Commercial,Service page,/services/website-development,/services/website-development,Decision,High
+K019,web development services,A,Website development services,website development company,Secondary,Commercial,Service page,/services/website-development,/services/website-development,Decision,High
+K020,web development cost,A,Website budgeting,website development cost,Secondary,Informational,Article,/blog/website-development-cost,/services/website-development,Consideration,High
+K021,web developer,A,Website development services,website development company,Secondary,Commercial,Service page,/services/website-development,/services/website-development,Decision,High
+K022,website developers,A,Website development services,website development company,Secondary,Commercial,Service page,/services/website-development,/services/website-development,Decision,High
+K023,website creators,A,Website development services,website development company,Secondary,Commercial,Service page,/services/website-development,/services/website-development,Decision,High
+K024,website building agency,A,Website development services,website development company,Secondary,Commercial,Service page,/services/website-development,/services/website-development,Decision,High
+K025,website making company,A,Website development services,website development company,Secondary,Commercial,Service page,/services/website-development,/services/website-development,Decision,High
+K026,website making cost,A,Website budgeting,website development cost,Secondary,Informational,Article,/blog/website-development-cost,/services/website-development,Consideration,High
+K027,cost to build a website,A,Website budgeting,website development cost,Secondary,Informational,Article,/blog/website-development-cost,/services/website-development,Consideration,High
+K028,cost of creating a website,A,Website budgeting,website development cost,Secondary,Informational,Article,/blog/website-development-cost,/services/website-development,Consideration,High
+K029,website and app development cost,A,Application discovery,web based development,Secondary,Informational,Article support,/blog/web-application-development-guide,/services/web-application-development,Consideration,High
+K030,custom website development,A,Custom websites,custom website development,Primary,Commercial,Service page section,/services/website-development,/services/website-development,Decision,High
+K031,custom website design,A,Custom websites,custom website development,Secondary,Commercial,Service page section,/services/website-development,/services/website-development,Decision,High
+K032,custom websites,A,Custom websites,custom website development,Secondary,Commercial,Service page section,/services/website-development,/services/website-development,Decision,High
+K033,custom web design,A,Custom websites,custom website development,Secondary,Commercial,Service page section,/services/website-development,/services/website-development,Decision,High
+K034,build custom website,A,Custom websites,custom website development,Secondary,Commercial,Service page section,/services/website-development,/services/website-development,Decision,High
+K035,business website design,A,Web design services,website design services,Secondary,Commercial,Service page section,/services/website-development,/services/website-development,Decision,High
+K036,corporate website design,A,Web design services,website design services,Secondary,Commercial,Service page section,/services/website-development,/services/website-development,Decision,High
+K037,website design for small business,A,Small business websites,website design for small business,Primary,Informational,Article,/blog/website-design-for-small-business,/services/website-development,Consideration,High
+K038,small business website cost,A,Website budgeting,website development cost,Secondary,Informational,Article,/blog/website-development-cost,/services/website-development,Consideration,High
+K039,small business website design services,A,Small business websites,website design for small business,Secondary,Commercial,Service page section,/services/website-development,/services/website-development,Decision,High
+K040,affordable website design,A,Web design services,website design services,Secondary,Commercial,Service page section,/services/website-development,/services/website-development,Decision,High
+K041,affordable website design packages,A,Website quotes and packages,website design quote,Secondary,Transactional,Service page section,/services/website-development,/services/website-development,Decision,High
+K042,low cost website design,A,Website budgeting,website development cost,Secondary,Informational,Article,/blog/website-development-cost,/services/website-development,Consideration,High
+K043,cheap website design,A,Web design services,website design services,Secondary,Commercial,Service page section,/services/website-development,/services/website-development,Decision,High
+K044,website redesign,A,Website redesign,website redesign,Primary,Informational,Article,/blog/website-redesign,/services/website-development,Consideration,High
+K045,website redesign services,A,Website redesign,website redesign,Secondary,Commercial,Service page section,/services/website-development,/services/website-development,Decision,High
+K046,website maintenance cost,A,Website maintenance,website maintenance cost,Primary,Informational,Article,/blog/website-maintenance,/services/website-development,Consideration,Medium
+K047,website packages,A,Website quotes and packages,website design quote,Secondary,Transactional,Service page section,/services/website-development,/services/website-development,Decision,High
+K048,website development near me,A,Local web providers,website development near me,Primary,Local,Review location evidence,,/services/website-development,Decision,Hold
+K049,web development near me,A,Local web providers,website development near me,Secondary,Local,Review location evidence,,/services/website-development,Decision,Hold
+K050,web development business,A,Software delivery process,SDLC,Secondary,Informational,Article support,/blog/website-development-process,/services/web-application-development,Consideration,Medium
+K051,web design company,A,Web design services,website design services,Secondary,Commercial,Service page section,/services/website-development,/services/website-development,Decision,High
+K052,web design agency,A,Web design services,website design services,Secondary,Commercial,Service page section,/services/website-development,/services/website-development,Decision,High
+K053,web design studio,A,Web design services,website design services,Secondary,Commercial,Service page section,/services/website-development,/services/website-development,Decision,High
+K054,web design and development agency,A,Web design services,website design services,Secondary,Commercial,Service page section,/services/website-development,/services/website-development,Decision,High
+K055,web design cost,A,Website budgeting,website development cost,Secondary,Informational,Article,/blog/website-development-cost,/services/website-development,Consideration,High
+K056,web design services,A,Web design services,website design services,Secondary,Commercial,Service page section,/services/website-development,/services/website-development,Decision,High
+K057,web design portfolio,"A, E",Design inspiration,website design inspiration,Secondary,Informational,Backlog,,/services/ui-ux-design,Awareness,Low
+K058,responsive web design,A,Responsive design,responsive website design,Secondary,Informational,Article section,/blog/website-design-for-small-business,/services/ui-ux-design,Consideration,High
+K059,responsive website design,"A, E",Responsive design,responsive website design,Primary,Informational,Article section,/blog/website-design-for-small-business,/services/ui-ux-design,Consideration,High
+K060,responsive web development,A,Responsive design,responsive website design,Secondary,Informational,Article section,/blog/website-design-for-small-business,/services/ui-ux-design,Consideration,High
+K061,responsive design,A,Responsive design,responsive website design,Secondary,Informational,Article section,/blog/website-design-for-small-business,/services/ui-ux-design,Consideration,High
+K062,modern website design,"A, E",Website design and conversion,modern website design,Primary,Informational,Article,/blog/modern-website-design-conversion,/services/ui-ux-design,Consideration,High
+K063,minimalist website design,"A, E",Website design and conversion,modern website design,Secondary,Informational,Article,/blog/modern-website-design-conversion,/services/ui-ux-design,Consideration,High
+K064,creative website design,A,Website design and conversion,modern website design,Secondary,Informational,Article,/blog/modern-website-design-conversion,/services/ui-ux-design,Consideration,High
+K065,unique website designs,A,Design inspiration,website design inspiration,Secondary,Informational,Backlog,,/services/ui-ux-design,Awareness,Low
+K066,website landing page design,A,Website design and conversion,modern website design,Secondary,Informational,Article,/blog/modern-website-design-conversion,/services/ui-ux-design,Consideration,High
+K067,landing page designer,A,Website design and conversion,modern website design,Secondary,Informational,Article,/blog/modern-website-design-conversion,/services/ui-ux-design,Consideration,High
+K068,homepage design,A,Website design and conversion,modern website design,Secondary,Informational,Article,/blog/modern-website-design-conversion,/services/ui-ux-design,Consideration,High
+K069,website layout,A,Website design and conversion,modern website design,Secondary,Informational,Article,/blog/modern-website-design-conversion,/services/ui-ux-design,Consideration,High
+K070,web page design,A,Website design and conversion,modern website design,Secondary,Informational,Article,/blog/modern-website-design-conversion,/services/ui-ux-design,Consideration,High
+K071,web page development,A,Website development services,website development company,Secondary,Commercial,Service page,/services/website-development,/services/website-development,Decision,High
+K072,website page design,A,Website design and conversion,modern website design,Secondary,Informational,Article,/blog/modern-website-design-conversion,/services/ui-ux-design,Consideration,High
+K073,website layout design,"A, E",Website design and conversion,modern website design,Secondary,Informational,Article,/blog/modern-website-design-conversion,/services/ui-ux-design,Consideration,High
+K074,website contact us page,A,Website design and conversion,modern website design,Secondary,Informational,Article,/blog/modern-website-design-conversion,/services/ui-ux-design,Consideration,High
+K075,SEO website design,"A, G",SEO and site architecture,SEO website design,Primary,Informational,Article,/blog/seo-friendly-website-architecture,/services/digital-marketing,Consideration,High
+K076,WordPress website designer,B,WordPress services,WordPress development services,Secondary,Commercial,Service page section,/services/website-development,/services/website-development,Decision,High
+K077,WordPress website developer,B,WordPress services,WordPress development services,Secondary,Commercial,Service page section,/services/website-development,/services/website-development,Decision,High
+K078,WordPress web developer,B,WordPress services,WordPress development services,Secondary,Commercial,Service page section,/services/website-development,/services/website-development,Decision,High
+K079,WordPress website designers,B,WordPress services,WordPress development services,Secondary,Commercial,Service page section,/services/website-development,/services/website-development,Decision,High
+K080,WordPress web designer,B,WordPress services,WordPress development services,Secondary,Commercial,Service page section,/services/website-development,/services/website-development,Decision,High
+K081,WordPress development companies,B,WordPress services,WordPress development services,Secondary,Commercial,Service page section,/services/website-development,/services/website-development,Decision,High
+K082,WordPress development services,B,WordPress services,WordPress development services,Primary,Commercial,Service page section,/services/website-development,/services/website-development,Decision,High
+K083,WordPress site development,B,WordPress services,WordPress development services,Secondary,Commercial,Service page section,/services/website-development,/services/website-development,Decision,High
+K084,WordPress design services,B,WordPress services,WordPress development services,Secondary,Commercial,Service page section,/services/website-development,/services/website-development,Decision,High
+K085,WordPress website pricing,B,WordPress budgeting,WordPress website cost,Secondary,Transactional,Article section,/blog/website-development-cost,/services/website-development,Consideration,High
+K086,WordPress website cost,B,WordPress budgeting,WordPress website cost,Primary,Informational,Article section,/blog/website-development-cost,/services/website-development,Consideration,High
+K087,WordPress design agency,B,WordPress services,WordPress development services,Secondary,Commercial,Service page section,/services/website-development,/services/website-development,Decision,High
+K088,WordPress designer,B,WordPress services,WordPress development services,Secondary,Commercial,Service page section,/services/website-development,/services/website-development,Decision,High
+K089,ecommerce website development,C,E-commerce services,ecommerce website development,Primary,Commercial,Service page,/services/ecommerce-development,/services/ecommerce-development,Decision,High
+K090,ecommerce website design,C,E-commerce services,ecommerce website development,Secondary,Commercial,Service page,/services/ecommerce-development,/services/ecommerce-development,Decision,High
+K091,ecommerce website developer,C,E-commerce services,ecommerce website development,Secondary,Commercial,Service page,/services/ecommerce-development,/services/ecommerce-development,Decision,High
+K092,ecommerce website designers,C,E-commerce services,ecommerce website development,Secondary,Commercial,Service page,/services/ecommerce-development,/services/ecommerce-development,Decision,High
+K093,ecommerce website development cost,C,E-commerce budgeting,ecommerce website development cost,Primary,Informational,Article,/blog/ecommerce-website-cost,/services/ecommerce-development,Consideration,High
+K094,ecommerce website cost,C,E-commerce budgeting,ecommerce website development cost,Secondary,Informational,Article,/blog/ecommerce-website-cost,/services/ecommerce-development,Consideration,High
+K095,ecommerce website price,C,E-commerce budgeting,ecommerce website development cost,Secondary,Transactional,Article,/blog/ecommerce-website-cost,/services/ecommerce-development,Consideration,High
+K096,ecommerce development company,C,E-commerce services,ecommerce website development,Secondary,Commercial,Service page,/services/ecommerce-development,/services/ecommerce-development,Decision,High
+K097,ecommerce development agency,C,E-commerce services,ecommerce website development,Secondary,Commercial,Service page,/services/ecommerce-development,/services/ecommerce-development,Decision,High
+K098,ecommerce website agency,C,E-commerce services,ecommerce website development,Secondary,Commercial,Service page,/services/ecommerce-development,/services/ecommerce-development,Decision,High
+K099,ecommerce web developer,C,E-commerce services,ecommerce website development,Secondary,Commercial,Service page,/services/ecommerce-development,/services/ecommerce-development,Decision,High
+K100,ecommerce developer,C,E-commerce services,ecommerce website development,Secondary,Commercial,Service page,/services/ecommerce-development,/services/ecommerce-development,Decision,High
+K101,ecommerce app development company,C,E-commerce services,ecommerce website development,Secondary,Commercial,Service page,/services/ecommerce-development,/services/ecommerce-development,Decision,High
+K102,ecommerce web development,C,E-commerce services,ecommerce website development,Secondary,Commercial,Service page,/services/ecommerce-development,/services/ecommerce-development,Decision,High
+K103,e-commerce development,C,E-commerce services,ecommerce website development,Secondary,Commercial,Service page,/services/ecommerce-development,/services/ecommerce-development,Decision,High
+K104,e-commerce web design,C,E-commerce services,ecommerce website development,Secondary,Commercial,Service page,/services/ecommerce-development,/services/ecommerce-development,Decision,High
+K105,e-commerce web developer,C,E-commerce services,ecommerce website development,Secondary,Commercial,Service page,/services/ecommerce-development,/services/ecommerce-development,Decision,High
+K106,e-commerce websites,C,E-commerce planning,creating an ecommerce website,Secondary,Informational,Article,/blog/ecommerce-website-planning,/services/ecommerce-development,Consideration,Medium
+K107,ecommerce websites,C,E-commerce planning,creating an ecommerce website,Secondary,Informational,Article,/blog/ecommerce-website-planning,/services/ecommerce-development,Consideration,Medium
+K108,ecommerce site development,C,E-commerce services,ecommerce website development,Secondary,Commercial,Service page,/services/ecommerce-development,/services/ecommerce-development,Decision,High
+K109,ecommerce site design,C,E-commerce services,ecommerce website development,Secondary,Commercial,Service page,/services/ecommerce-development,/services/ecommerce-development,Decision,High
+K110,ecommerce website design services,C,E-commerce services,ecommerce website development,Secondary,Commercial,Service page,/services/ecommerce-development,/services/ecommerce-development,Decision,High
+K111,custom ecommerce website,C,Custom e-commerce,custom ecommerce website,Primary,Commercial,Service page section,/services/ecommerce-development,/services/ecommerce-development,Decision,High
+K112,build ecommerce website,C,E-commerce planning,creating an ecommerce website,Secondary,Informational,Article,/blog/ecommerce-website-planning,/services/ecommerce-development,Consideration,Medium
+K113,creating an ecommerce website,C,E-commerce planning,creating an ecommerce website,Primary,Informational,Article,/blog/ecommerce-website-planning,/services/ecommerce-development,Consideration,Medium
+K114,Shopify website design,C,Shopify services,Shopify website development,Secondary,Commercial,Service page section,/services/ecommerce-development,/services/ecommerce-development,Decision,High
+K115,Shopify website development,C,Shopify services,Shopify website development,Primary,Commercial,Service page section,/services/ecommerce-development,/services/ecommerce-development,Decision,High
+K116,Shopify website developer,C,Shopify services,Shopify website development,Secondary,Commercial,Service page section,/services/ecommerce-development,/services/ecommerce-development,Decision,High
+K117,Shopify web developer,C,Shopify services,Shopify website development,Secondary,Commercial,Service page section,/services/ecommerce-development,/services/ecommerce-development,Decision,High
+K118,Shopify web designer,C,Shopify services,Shopify website development,Secondary,Commercial,Service page section,/services/ecommerce-development,/services/ecommerce-development,Decision,High
+K119,Shopify web development company,C,Shopify services,Shopify website development,Secondary,Commercial,Service page section,/services/ecommerce-development,/services/ecommerce-development,Decision,High
+K120,Shopify website development company,C,Shopify services,Shopify website development,Secondary,Commercial,Service page section,/services/ecommerce-development,/services/ecommerce-development,Decision,High
+K121,Shopify web design agency,C,Shopify services,Shopify website development,Secondary,Commercial,Service page section,/services/ecommerce-development,/services/ecommerce-development,Decision,High
+K122,Shopify website design services,C,Shopify services,Shopify website development,Secondary,Commercial,Service page section,/services/ecommerce-development,/services/ecommerce-development,Decision,High
+K123,build Shopify website,C,Shopify services,Shopify website development,Secondary,Commercial,Service page section,/services/ecommerce-development,/services/ecommerce-development,Decision,High
+K124,Shopify website pricing,C,Shopify budgeting,Shopify website pricing,Primary,Transactional,Article section,/blog/ecommerce-website-cost,/services/ecommerce-development,Consideration,High
+K125,Magento web developers,C,E-commerce platform fit,Magento web developers,Primary,Commercial,Review service fit,,/services/ecommerce-development,Decision,Hold
+K126,web ecommerce development,C,E-commerce services,ecommerce website development,Secondary,Commercial,Service page,/services/ecommerce-development,/services/ecommerce-development,Decision,High
+K127,ecommerce website redesign,C,E-commerce services,ecommerce website development,Secondary,Commercial,Service page,/services/ecommerce-development,/services/ecommerce-development,Decision,High
+K128,web application development,"D, F",Web applications,web application development,Primary,Commercial,Service page,/services/web-application-development,/services/web-application-development,Decision,High
+K129,web application developers,D,Web applications,web application development,Secondary,Commercial,Service page,/services/web-application-development,/services/web-application-development,Decision,High
+K130,web app development,D,Web applications,web application development,Secondary,Commercial,Service page,/services/web-application-development,/services/web-application-development,Decision,High
+K131,web app developers,D,Web applications,web application development,Secondary,Commercial,Service page,/services/web-application-development,/services/web-application-development,Decision,High
+K132,web app development agency,D,Web applications,web application development,Secondary,Commercial,Service page,/services/web-application-development,/services/web-application-development,Decision,High
+K133,web app development companies,D,Web applications,web application development,Secondary,Commercial,Service page,/services/web-application-development,/services/web-application-development,Decision,High
+K134,web and app development,D,Web applications,web application development,Secondary,Commercial,Service page,/services/web-application-development,/services/web-application-development,Decision,High
+K135,web and app development company,D,Web applications,web application development,Secondary,Commercial,Service page,/services/web-application-development,/services/web-application-development,Decision,High
+K136,web and mobile app development companies,D,Mobile development,mobile application development,Secondary,Commercial,Service page,/services/mobile-app-development,/services/mobile-app-development,Decision,Medium
+K137,website and app development,D,Web applications,web application development,Secondary,Commercial,Service page,/services/web-application-development,/services/web-application-development,Decision,High
+K138,custom software,"D, F",Custom software,custom software development,Secondary,Commercial,Service page section,/services/web-application-development,/services/web-application-development,Decision,High
+K139,custom software development,D,Custom software,custom software development,Primary,Commercial,Service page section,/services/web-application-development,/services/web-application-development,Decision,High
+K140,software development company,D,Software buying,software development company,Primary,Commercial,Service page,/services,/services/web-application-development,Decision,Medium
+K141,software developers,D,Software buying,software development company,Secondary,Commercial,Service page,/services,/services/web-application-development,Decision,Medium
+K142,software development services,D,Software buying,software development company,Secondary,Commercial,Service page,/services,/services/web-application-development,Decision,Medium
+K143,software development solutions,D,Software buying,software development company,Secondary,Commercial,Service page,/services,/services/web-application-development,Decision,Medium
+K144,full stack web development,D,Frontend and backend,full stack web development,Primary,Commercial,Service page section,/services/web-application-development,/services/web-application-development,Decision,Medium
+K145,full stack web developer,D,Frontend and backend,full stack web development,Secondary,Commercial,Service page section,/services/web-application-development,/services/web-application-development,Decision,Medium
+K146,fullstack web developer,D,Frontend and backend,full stack web development,Secondary,Commercial,Service page section,/services/web-application-development,/services/web-application-development,Decision,Medium
+K147,frontend web development,D,Frontend and backend,full stack web development,Secondary,Commercial,Service page section,/services/web-application-development,/services/web-application-development,Decision,Medium
+K148,front end web developer,D,Frontend and backend,full stack web development,Secondary,Commercial,Service page section,/services/web-application-development,/services/web-application-development,Decision,Medium
+K149,front end website development,D,Frontend and backend,full stack web development,Secondary,Commercial,Service page section,/services/web-application-development,/services/web-application-development,Decision,Medium
+K150,backend development,D,Frontend and backend,full stack web development,Secondary,Commercial,Service page section,/services/web-application-development,/services/web-application-development,Decision,Medium
+K153,PHP web development,D,Frontend and backend,full stack web development,Secondary,Commercial,Service page section,/services/web-application-development,/services/web-application-development,Decision,Medium
+K154,React web development,D,React and rendering,React web development,Primary,Comparative,Article,/blog/react-vs-traditional-web-development,/services/web-application-development,Consideration,High
+K155,web portal development,D,Web applications,web application development,Secondary,Commercial,Service page,/services/web-application-development,/services/web-application-development,Decision,High
+K156,web based development,D,Application discovery,web based development,Primary,Informational,Article support,/blog/web-application-development-guide,/services/web-application-development,Consideration,High
+K159,app building software,"D, F",Application builders,app building software,Primary,Comparative,Article support,/blog/custom-software-vs-ready-made,/services/web-application-development,Consideration,Low
+K161,android app developer,D,Mobile development,mobile application development,Secondary,Commercial,Service page,/services/mobile-app-development,/services/mobile-app-development,Decision,Medium
+K162,mobile application development,D,Mobile development,mobile application development,Primary,Commercial,Service page,/services/mobile-app-development,/services/mobile-app-development,Decision,Medium
+K163,agile software,D,Software delivery process,SDLC,Secondary,Informational,Article support,/blog/website-development-process,/services/web-application-development,Consideration,Medium
+K164,SDLC,D,Software delivery process,SDLC,Primary,Informational,Article support,/blog/website-development-process,/services/web-application-development,Consideration,Medium
+K165,UI UX design,E,Design services,UI UX design,Primary,Commercial,Service page,/services/ui-ux-design,/services/ui-ux-design,Decision,High
+K167,UI UX companies,E,Design services,UI UX design,Secondary,Commercial,Service page,/services/ui-ux-design,/services/ui-ux-design,Decision,High
+K168,UI design website,E,Design services,UI UX design,Secondary,Commercial,Service page,/services/ui-ux-design,/services/ui-ux-design,Decision,High
+K169,UI design,E,Design services,UI UX design,Secondary,Commercial,Service page,/services/ui-ux-design,/services/ui-ux-design,Decision,High
+K170,web UI design,E,Design services,UI UX design,Secondary,Commercial,Service page,/services/ui-ux-design,/services/ui-ux-design,Decision,High
+K171,UX design website,E,Design services,UI UX design,Secondary,Commercial,Service page,/services/ui-ux-design,/services/ui-ux-design,Decision,High
+K172,UX design,E,Design services,UI UX design,Secondary,Commercial,Service page,/services/ui-ux-design,/services/ui-ux-design,Decision,High
+K173,design UI,E,Design services,UI UX design,Secondary,Commercial,Service page,/services/ui-ux-design,/services/ui-ux-design,Decision,High
+K175,web layout design,E,Website design and conversion,modern website design,Secondary,Informational,Article,/blog/modern-website-design-conversion,/services/ui-ux-design,Consideration,High
+K177,Figma web design,E,Design production,Figma to website,Secondary,Commercial,Review service fit,,/services/ui-ux-design,Consideration,Hold
+K178,Figma to website,E,Design production,Figma to website,Primary,Commercial,Review service fit,,/services/ui-ux-design,Consideration,Hold
+K179,Figma to Webflow,E,Design production,Figma to website,Secondary,Commercial,Review service fit,,/services/ui-ux-design,Consideration,Hold
+K180,creative websites,E,Design inspiration,website design inspiration,Secondary,Informational,Backlog,,/services/ui-ux-design,Awareness,Low
+K181,best website design,"E, J",Design inspiration,website design inspiration,Secondary,Informational,Backlog,,/services/ui-ux-design,Awareness,Low
+K182,good website design,E,Design inspiration,website design inspiration,Secondary,Informational,Backlog,,/services/ui-ux-design,Awareness,Low
+K183,3D website design,E,Design inspiration,website design inspiration,Secondary,Informational,Backlog,,/services/ui-ux-design,Awareness,Low
+K184,creative agency website,E,Design inspiration,website design inspiration,Secondary,Informational,Backlog,,/services/ui-ux-design,Awareness,Low
+K185,graphic design website,E,Design inspiration,website design inspiration,Secondary,Informational,Backlog,,/services/ui-ux-design,Awareness,Low
+K186,website design inspiration,E,Design inspiration,website design inspiration,Primary,Informational,Backlog,,/services/ui-ux-design,Awareness,Low
+K187,AI website design,F,AI-assisted web design,AI web design,Secondary,Informational,Article,/blog/ai-website-design,/services/website-development,Consideration,High
+K188,AI web design,F,AI-assisted web design,AI web design,Primary,Informational,Article,/blog/ai-website-design,/services/website-development,Consideration,High
+K189,digital agents,F,Business automation and AI,AI automation,Secondary,Commercial,Service page,/services/ai-automation,/services/ai-automation,Decision,High
+K190,application development,F,Application discovery,web based development,Secondary,Informational,Article support,/blog/web-application-development-guide,/services/web-application-development,Consideration,High
+K191,business automation,F,Business automation and AI,AI automation,Secondary,Commercial,Service page,/services/ai-automation,/services/ai-automation,Decision,High
+K192,AI automation,F,Business automation and AI,AI automation,Primary,Commercial,Service page,/services/ai-automation,/services/ai-automation,Decision,High
+K193,AI integration,F,Business automation and AI,AI automation,Secondary,Commercial,Service page,/services/ai-automation,/services/ai-automation,Decision,High
+K194,intelligent applications,F,Business automation and AI,AI automation,Secondary,Commercial,Service page,/services/ai-automation,/services/ai-automation,Decision,High
+K195,SEO and digital marketing,G,Digital growth,digital marketing strategy,Secondary,Informational,Article support,/blog/website-lead-generation,/services/digital-marketing,Consideration,Medium
+K196,SEO digital marketing,G,Digital growth,digital marketing strategy,Secondary,Informational,Article support,/blog/website-lead-generation,/services/digital-marketing,Consideration,Medium
+K197,search engine optimization in digital marketing,G,Digital growth,digital marketing strategy,Secondary,Informational,Article support,/blog/website-lead-generation,/services/digital-marketing,Consideration,Medium
+K198,search engine optimization and search engine marketing,G,Digital growth,digital marketing strategy,Secondary,Informational,Article support,/blog/website-lead-generation,/services/digital-marketing,Consideration,Medium
+K199,search engine optimization agencies,G,SEO services,SEO services,Secondary,Commercial,Service page,/services/digital-marketing,/services/digital-marketing,Decision,High
+K200,search engine optimisation companies,G,SEO services,SEO services,Secondary,Commercial,Service page,/services/digital-marketing,/services/digital-marketing,Decision,High
+K201,best search engine optimization agency,G,SEO services,SEO services,Secondary,Commercial,Service page,/services/digital-marketing,/services/digital-marketing,Decision,High
+K202,website design and SEO,G,SEO and site architecture,SEO website design,Secondary,Informational,Article,/blog/seo-friendly-website-architecture,/services/digital-marketing,Consideration,High
+K203,SEO marketing digital,G,Digital growth,digital marketing strategy,Secondary,Informational,Article support,/blog/website-lead-generation,/services/digital-marketing,Consideration,Medium
+K204,SEO agency,G,SEO services,SEO services,Secondary,Commercial,Service page,/services/digital-marketing,/services/digital-marketing,Decision,High
+K205,local SEO agency,G,Local SEO providers,local SEO agency,Primary,Local,Review location evidence,,/services/digital-marketing,Decision,Hold
+K206,digital marketing strategy,"G, H",Digital growth,digital marketing strategy,Primary,Informational,Article support,/blog/website-lead-generation,/services/digital-marketing,Consideration,Medium
+K207,marketing and SEO,G,Digital growth,digital marketing strategy,Secondary,Informational,Article support,/blog/website-lead-generation,/services/digital-marketing,Consideration,Medium
+K208,SEO services,G,SEO services,SEO services,Primary,Commercial,Service page,/services/digital-marketing,/services/digital-marketing,Decision,High
+K209,website marketing,G,Digital growth,digital marketing strategy,Secondary,Informational,Article support,/blog/website-lead-generation,/services/digital-marketing,Consideration,Medium
+K210,digital marketing,H,Digital growth,digital marketing strategy,Secondary,Informational,Article support,/blog/website-lead-generation,/services/digital-marketing,Consideration,Medium
+K211,digital marketing agency,H,Digital marketing services,digital marketing services,Secondary,Commercial,Service page section,/services/digital-marketing,/services/digital-marketing,Decision,Medium
+K212,digital marketing company,H,Digital marketing services,digital marketing services,Secondary,Commercial,Service page section,/services/digital-marketing,/services/digital-marketing,Decision,Medium
+K213,digital marketing service,H,Digital marketing services,digital marketing services,Secondary,Commercial,Service page section,/services/digital-marketing,/services/digital-marketing,Decision,Medium
+K214,digital marketing services,H,Digital marketing services,digital marketing services,Primary,Commercial,Service page section,/services/digital-marketing,/services/digital-marketing,Decision,Medium
+K215,digital marketing services for small business,H,Digital marketing services,digital marketing services,Secondary,Commercial,Service page section,/services/digital-marketing,/services/digital-marketing,Decision,Medium
+K216,digital marketing for small businesses,H,Digital marketing services,digital marketing services,Secondary,Commercial,Service page section,/services/digital-marketing,/services/digital-marketing,Decision,Medium
+K217,digital marketing agency for small business,H,Digital marketing services,digital marketing services,Secondary,Commercial,Service page section,/services/digital-marketing,/services/digital-marketing,Decision,Medium
+K218,digital marketing solutions,H,Digital marketing services,digital marketing services,Secondary,Commercial,Service page section,/services/digital-marketing,/services/digital-marketing,Decision,Medium
+K219,digital marketing consultant,H,Digital marketing services,digital marketing services,Secondary,Commercial,Service page section,/services/digital-marketing,/services/digital-marketing,Decision,Medium
+K220,digital marketing packages,H,Marketing package pricing,digital marketing pricing packages,Secondary,Transactional,Review service fit,,/services/digital-marketing,Decision,Hold
+K221,digital marketing pricing packages,H,Marketing package pricing,digital marketing pricing packages,Primary,Transactional,Review service fit,,/services/digital-marketing,Decision,Hold
+K222,digital marketing services list,H,Digital marketing services,digital marketing services,Secondary,Commercial,Service page section,/services/digital-marketing,/services/digital-marketing,Decision,Medium
+K223,online marketing,H,Digital marketing services,digital marketing services,Secondary,Commercial,Service page section,/services/digital-marketing,/services/digital-marketing,Decision,Medium
+K224,online marketing agency,H,Digital marketing services,digital marketing services,Secondary,Commercial,Service page section,/services/digital-marketing,/services/digital-marketing,Decision,Medium
+K225,online marketing company,H,Digital marketing services,digital marketing services,Secondary,Commercial,Service page section,/services/digital-marketing,/services/digital-marketing,Decision,Medium
+K226,online marketing for small businesses,H,Digital marketing services,digital marketing services,Secondary,Commercial,Service page section,/services/digital-marketing,/services/digital-marketing,Decision,Medium
+K227,internet marketing,H,Digital marketing services,digital marketing services,Secondary,Commercial,Service page section,/services/digital-marketing,/services/digital-marketing,Decision,Medium
+K228,internet marketing service,H,Digital marketing services,digital marketing services,Secondary,Commercial,Service page section,/services/digital-marketing,/services/digital-marketing,Decision,Medium
+K229,digital media marketing,H,Digital marketing services,digital marketing services,Secondary,Commercial,Service page section,/services/digital-marketing,/services/digital-marketing,Decision,Medium
+K230,digital marketing advertising,H,Social media and advertising,social media marketing,Secondary,Commercial,Review service fit,,/services/digital-marketing,Consideration,Hold
+K231,digital advertising,H,Social media and advertising,social media marketing,Secondary,Commercial,Review service fit,,/services/digital-marketing,Consideration,Hold
+K232,digital advertising company,H,Social media and advertising,social media marketing,Secondary,Commercial,Review service fit,,/services/digital-marketing,Consideration,Hold
+K233,digital advertising agencies,"H, I",Social media and advertising,social media marketing,Secondary,Commercial,Review service fit,,/services/digital-marketing,Consideration,Hold
+K234,marketing agency,H,Broad creative agency intent,creative agency,Secondary,Commercial,Backlog,,/services/ui-ux-design,Awareness,Low
+K235,creative agency,H,Broad creative agency intent,creative agency,Primary,Commercial,Backlog,,/services/ui-ux-design,Awareness,Low
+K236,digital agency services,H,Broad creative agency intent,creative agency,Secondary,Commercial,Backlog,,/services/ui-ux-design,Awareness,Low
+K237,digital agency website,H,Broad creative agency intent,creative agency,Secondary,Commercial,Backlog,,/services/ui-ux-design,Awareness,Low
+K238,full service digital marketing agencies,H,Digital marketing services,digital marketing services,Secondary,Commercial,Service page section,/services/digital-marketing,/services/digital-marketing,Decision,Medium
+K239,digital marketing outsourcing,H,Digital marketing services,digital marketing services,Secondary,Commercial,Service page section,/services/digital-marketing,/services/digital-marketing,Decision,Medium
+K240,lead generation digital marketing,H,Lead generation,lead generation digital marketing,Primary,Informational,Article,/blog/website-lead-generation,/services/digital-marketing,Consideration,Medium
+K241,lead generation,H,Lead generation,lead generation digital marketing,Secondary,Informational,Article,/blog/website-lead-generation,/services/digital-marketing,Consideration,Medium
+K242,digital content strategy,H,Digital growth,digital marketing strategy,Secondary,Informational,Article support,/blog/website-lead-generation,/services/digital-marketing,Consideration,Medium
+K243,digital marketing content,H,Digital growth,digital marketing strategy,Secondary,Informational,Article support,/blog/website-lead-generation,/services/digital-marketing,Consideration,Medium
+K244,digital marketing and ecommerce,H,Digital growth,digital marketing strategy,Secondary,Informational,Article support,/blog/website-lead-generation,/services/digital-marketing,Consideration,Medium
+K245,ecommerce digital marketing,H,Digital growth,digital marketing strategy,Secondary,Informational,Article support,/blog/website-lead-generation,/services/digital-marketing,Consideration,Medium
+K246,social media marketing,H,Social media and advertising,social media marketing,Primary,Commercial,Review service fit,,/services/digital-marketing,Consideration,Hold
+K247,social media digital marketing,H,Social media and advertising,social media marketing,Secondary,Commercial,Review service fit,,/services/digital-marketing,Consideration,Hold
+K248,digital and social media marketing,H,Social media and advertising,social media marketing,Secondary,Commercial,Review service fit,,/services/digital-marketing,Consideration,Hold
+K249,social media marketing agency,H,Social media and advertising,social media marketing,Secondary,Commercial,Review service fit,,/services/digital-marketing,Consideration,Hold
+K250,social media marketing agency for small business,H,Social media and advertising,social media marketing,Secondary,Commercial,Review service fit,,/services/digital-marketing,Consideration,Hold
+K251,social media advertising agencies,H,Social media and advertising,social media marketing,Secondary,Commercial,Review service fit,,/services/digital-marketing,Consideration,Hold
+K252,social media ads agency,H,Social media and advertising,social media marketing,Secondary,Commercial,Review service fit,,/services/digital-marketing,Consideration,Hold
+K253,digital display advertising,H,Social media and advertising,social media marketing,Secondary,Commercial,Review service fit,,/services/digital-marketing,Consideration,Hold
+K254,paid social media advertising,H,Social media and advertising,social media marketing,Secondary,Commercial,Review service fit,,/services/digital-marketing,Consideration,Hold
+K255,performance marketing,H,Social media and advertising,social media marketing,Secondary,Commercial,Review service fit,,/services/digital-marketing,Consideration,Hold
+K256,performance marketing agencies,H,Social media and advertising,social media marketing,Secondary,Commercial,Review service fit,,/services/digital-marketing,Consideration,Hold
+K257,branding website,H,Broad creative agency intent,creative agency,Secondary,Commercial,Backlog,,/services/ui-ux-design,Awareness,Low
+K258,web branding,H,Broad creative agency intent,creative agency,Secondary,Commercial,Backlog,,/services/ui-ux-design,Awareness,Low
+K259,PPC agency,I,PPC and advertising providers,PPC management services,Secondary,Commercial,Review service fit,,/services/digital-marketing,Decision,Hold
+K260,PPC management,I,PPC and advertising providers,PPC management services,Secondary,Commercial,Review service fit,,/services/digital-marketing,Decision,Hold
+K261,PPC management services,I,PPC and advertising providers,PPC management services,Primary,Commercial,Review service fit,,/services/digital-marketing,Decision,Hold
+K262,PPC advertising management,I,PPC and advertising providers,PPC management services,Secondary,Commercial,Review service fit,,/services/digital-marketing,Decision,Hold
+K263,PPC marketing agencies,I,PPC and advertising providers,PPC management services,Secondary,Commercial,Review service fit,,/services/digital-marketing,Decision,Hold
+K264,PPC advertising,I,PPC and advertising providers,PPC management services,Secondary,Commercial,Review service fit,,/services/digital-marketing,Decision,Hold
+K265,Google PPC management,I,PPC and advertising providers,PPC management services,Secondary,Commercial,Review service fit,,/services/digital-marketing,Decision,Hold
+K266,Google PPC agency,I,PPC and advertising providers,PPC management services,Secondary,Commercial,Review service fit,,/services/digital-marketing,Decision,Hold
+K267,Google AdWords PPC,I,PPC and advertising providers,PPC management services,Secondary,Commercial,Review service fit,,/services/digital-marketing,Decision,Hold
+K268,paid advertising agency,I,PPC and advertising providers,PPC management services,Secondary,Commercial,Review service fit,,/services/digital-marketing,Decision,Hold
+K269,advertising agency,I,PPC and advertising providers,PPC management services,Secondary,Commercial,Review service fit,,/services/digital-marketing,Decision,Hold
+K270,advertising agency near me,I,PPC and advertising providers,PPC management services,Secondary,Local,Review service fit,,/services/digital-marketing,Decision,Hold
+K271,Google advertising agency,I,PPC and advertising providers,PPC management services,Secondary,Commercial,Review service fit,,/services/digital-marketing,Decision,Hold
+K272,Google digital advertising,I,PPC and advertising providers,PPC management services,Secondary,Commercial,Review service fit,,/services/digital-marketing,Decision,Hold
+K273,online marketing and advertising,I,PPC and advertising providers,PPC management services,Secondary,Commercial,Review service fit,,/services/digital-marketing,Decision,Hold
+K274,best website development company,J,Website vendor comparison,best website developers,Secondary,Comparative,Article support,/blog/choose-website-development-company,/services/website-development,Decision,High
+K275,best website developers,J,Website vendor comparison,best website developers,Primary,Comparative,Article support,/blog/choose-website-development-company,/services/website-development,Decision,High
+K276,best web developers,J,Website vendor comparison,best website developers,Secondary,Comparative,Article support,/blog/choose-website-development-company,/services/website-development,Decision,High
+K277,best web development companies,J,Website vendor comparison,best website developers,Secondary,Comparative,Article support,/blog/choose-website-development-company,/services/website-development,Decision,High
+K278,top web development companies,J,Website vendor comparison,best website developers,Secondary,Comparative,Article support,/blog/choose-website-development-company,/services/website-development,Decision,High
+K279,top web development agencies,J,Website vendor comparison,best website developers,Secondary,Comparative,Article support,/blog/choose-website-development-company,/services/website-development,Decision,High
+K280,top website developers,J,Website vendor comparison,best website developers,Secondary,Comparative,Article support,/blog/choose-website-development-company,/services/website-development,Decision,High
+K281,best website design companies,J,Website vendor comparison,best website developers,Secondary,Comparative,Article support,/blog/choose-website-development-company,/services/website-development,Decision,High
+K282,best web design companies,J,Website vendor comparison,best website developers,Secondary,Comparative,Article support,/blog/choose-website-development-company,/services/website-development,Decision,High
+K283,best web design agencies,J,Website vendor comparison,best website developers,Secondary,Comparative,Article support,/blog/choose-website-development-company,/services/website-development,Decision,High
+K284,best web designers,J,Website vendor comparison,best website developers,Secondary,Comparative,Article support,/blog/choose-website-development-company,/services/website-development,Decision,High
+K285,best website designers,J,Website vendor comparison,best website developers,Secondary,Comparative,Article support,/blog/choose-website-development-company,/services/website-development,Decision,High
+K286,best website makers,J,Website vendor comparison,best website developers,Secondary,Comparative,Article support,/blog/choose-website-development-company,/services/website-development,Decision,High
+K287,best website creators,J,Website vendor comparison,best website developers,Secondary,Comparative,Article support,/blog/choose-website-development-company,/services/website-development,Decision,High
+K288,best website building platform,J,Website builders,best website builders,Secondary,Comparative,Article support,/blog/custom-website-vs-wordpress,/services/website-development,Consideration,Medium
+K289,best website builders,J,Website builders,best website builders,Primary,Comparative,Article support,/blog/custom-website-vs-wordpress,/services/website-development,Consideration,Medium
+K290,best ecommerce website,J,E-commerce planning,creating an ecommerce website,Secondary,Informational,Article,/blog/ecommerce-website-planning,/services/ecommerce-development,Consideration,Medium
+K291,best ecommerce website design,J,E-commerce planning,creating an ecommerce website,Secondary,Informational,Article,/blog/ecommerce-website-planning,/services/ecommerce-development,Consideration,Medium
+K292,best looking websites,J,Design inspiration,website design inspiration,Secondary,Informational,Backlog,,/services/ui-ux-design,Awareness,Low
+K293,best website designs,J,Design inspiration,website design inspiration,Secondary,Informational,Backlog,,/services/ui-ux-design,Awareness,Low
+K294,best web design websites,J,Design inspiration,website design inspiration,Secondary,Informational,Backlog,,/services/ui-ux-design,Awareness,Low
+K295,best homepage design,J,Design inspiration,website design inspiration,Secondary,Informational,Backlog,,/services/ui-ux-design,Awareness,Low
+K296,best UI websites,J,Design inspiration,website design inspiration,Secondary,Informational,Backlog,,/services/ui-ux-design,Awareness,Low
+K297,website design quote,J,Website quotes and packages,website design quote,Primary,Transactional,Service page section,/services/website-development,/services/website-development,Decision,High
+K298,website design pricing,J,Website budgeting,website development cost,Secondary,Transactional,Article,/blog/website-development-cost,/services/website-development,Consideration,High
+K299,website development pricing,J,Website budgeting,website development cost,Secondary,Transactional,Article,/blog/website-development-cost,/services/website-development,Consideration,High
+K300,website design packages prices,J,Website budgeting,website development cost,Secondary,Transactional,Article,/blog/website-development-cost,/services/website-development,Consideration,High
+K301,website development company near me,J,Local web providers,website development near me,Secondary,Local,Review location evidence,,/services/website-development,Decision,Hold
+K302,web development agency near me,J,Local web providers,website development near me,Secondary,Local,Review location evidence,,/services/website-development,Decision,Hold
+K303,website developer near me,J,Local web providers,website development near me,Secondary,Local,Review location evidence,,/services/website-development,Decision,Hold
+K304,web developers near me,J,Local web providers,website development near me,Secondary,Local,Review location evidence,,/services/website-development,Decision,Hold
+K305,web design companies near me,J,Local web providers,website development near me,Secondary,Local,Review location evidence,,/services/website-development,Decision,Hold
