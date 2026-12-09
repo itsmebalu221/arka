@@ -193,7 +193,10 @@ test("all sitemap routes render HTML, unique metadata, working images and intern
   const page = await context.newPage();
   try {
     const canonicalOrigin = "https://arkaonline.live";
-    const robots = await (await page.request.get(base+"/robots.txt")).text();
+    const robotsResponse = await page.request.get(base+"/robots.txt", { maxRedirects: 0 });
+    assert.equal(robotsResponse.status(), 200);
+    assert.match(robotsResponse.headers()["content-type"] ?? "", /^text\/plain(?:;|$)/i);
+    const robots = await robotsResponse.text();
     const indexable = /^Allow: \/\s*$/m.test(robots);
     if (indexable) {
       assert.ok(robots.includes(`Sitemap: ${canonicalOrigin}/sitemap.xml`));
@@ -202,7 +205,11 @@ test("all sitemap routes render HTML, unique metadata, working images and intern
       assert.match(robots, /^Disallow: \/\s*$/m);
       assert.doesNotMatch(robots, /^Sitemap:/m);
     }
-    const xml = await (await page.request.get(base+"/sitemap.xml")).text();
+    const sitemapResponse = await page.request.get(base+"/sitemap.xml", { maxRedirects: 0 });
+    assert.equal(sitemapResponse.status(), 200);
+    assert.match(sitemapResponse.headers()["content-type"] ?? "", /^(?:application|text)\/xml(?:;|$)/i);
+    const xml = await sitemapResponse.text();
+    assert.match(xml, /<urlset xmlns="http:\/\/www\.sitemaps\.org\/schemas\/sitemap\/0\.9">/);
     const paths = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => {
       const url = new URL(match[1]);
       assert.equal(url.origin, canonicalOrigin);
@@ -221,6 +228,10 @@ test("all sitemap routes render HTML, unique metadata, working images and intern
     for (const path of paths) {
       const response = await page.goto(base+path);
       assert.equal(response.status(),200,path);
+      assert.equal(response.url(), new URL(path, base).href, path);
+      if (indexable) {
+        assert.doesNotMatch(response.headers()["x-robots-tag"] ?? "", /\b(noindex|nofollow|none)\b/i, path);
+      }
       assert.match(await response.text(),/<h1[ >]/);
       assert.equal(await page.locator("h1").count(),1,path);
       titles.add(await page.title());
@@ -233,11 +244,19 @@ test("all sitemap routes render HTML, unique metadata, working images and intern
       assert.equal(new URL(await page.locator('meta[property="og:image"]').getAttribute("content")).origin, canonicalOrigin);
       assert.equal(await page.locator('meta[name="robots"]').getAttribute("content"), indexable ? "index, follow" : "noindex, nofollow");
       assert.equal(await page.locator('meta[property="og:title"]').count(),1,path);
+      const schema = await page.locator('script[type="application/ld+json"]').evaluateAll(scripts =>
+        scripts.map(script => JSON.parse(script.textContent))
+      );
+      if (path === "/") {
+        const organization = schema.find(item => item["@type"] === "Organization");
+        const website = schema.find(item => item["@type"] === "WebSite");
+        assert.equal(organization?.url, expectedUrl);
+        assert.equal(website?.url, expectedUrl);
+        assert.equal(website?.name, "ARKA Technospace");
+        assert.equal(website?.publisher["@id"], organization?.["@id"]);
+      }
       if (path.startsWith("/blog/")) {
         assert.equal(await page.locator('meta[property="og:type"]').getAttribute("content"), "article");
-        const schema = await page.locator('script[type="application/ld+json"]').evaluateAll(scripts =>
-          scripts.map(script => JSON.parse(script.textContent))
-        );
         assert.ok(schema.some(item => item["@type"] === "BlogPosting" && item.url === expectedUrl));
         assert.ok(schema.some(item => item["@type"] === "BreadcrumbList"));
         assert.ok(await page.locator("img.article-cover").getAttribute("alt"));

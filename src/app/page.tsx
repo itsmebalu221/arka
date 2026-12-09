@@ -22,6 +22,14 @@ export default function Home() {
       logo: absoluteUrl("/logos/arka.webp"),
       sameAs: site.socials.flatMap(({ href }) => href?.startsWith("https://") ? [href] : []),
     }} />
+    <JsonLd data={{
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "@id": absoluteUrl("/#website"),
+      name: site.name,
+      url: absoluteUrl("/"),
+      publisher: { "@id": absoluteUrl("/#organization") },
+    }} />
     <HeroSection />
     <section className="studio-overview" id="studio" aria-labelledby="studio-title">
       <Reveal className="shell studio-overview-inner">
