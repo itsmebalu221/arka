@@ -2,7 +2,7 @@ const deploymentEnvironment = process.env.VERCEL_ENV;
 
 export const site = {
   name: "ARKA Technospace",
-  origin: "https://www.arkaonline.live",
+  origin: "https://arkaonline.live",
   indexable: process.env.NODE_ENV === "production" &&
     (!deploymentEnvironment || deploymentEnvironment === "production"),
   contact: {

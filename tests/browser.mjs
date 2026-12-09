@@ -192,7 +192,7 @@ test("all sitemap routes render HTML, unique metadata, working images and intern
   const context = await createTestContext({reducedMotion:"reduce"});
   const page = await context.newPage();
   try {
-    const canonicalOrigin = "https://www.arkaonline.live";
+    const canonicalOrigin = "https://arkaonline.live";
     const robots = await (await page.request.get(base+"/robots.txt")).text();
     const indexable = /^Allow: \/\s*$/m.test(robots);
     if (indexable) {
