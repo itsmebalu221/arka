@@ -48,7 +48,7 @@ Both the home page and contact page use the same enquiry form at `#discovery`. T
 
 The form sends JSON to `POST /api/enquiries`. The route limits the request size, validates the complete brief with Zod, checks the honeypot, and forwards only the validated fields to the configured Formspree endpoint. Confirmation requires acceptance from Formspree. The Formspree dashboard controls the notification recipient, spam settings, and submission limits.
 
-Set `SITE_URL` in the production build environment to the verified HTTPS origin, then rebuild to regenerate canonical links, metadata, sitemap and robots. Set verified social profiles with the values in `.env.example`.
+The canonical origin is `https://www.arkaonline.live`. Canonical links, structured data, social metadata, and the XML sitemap all use that address. Production builds permit indexing. The development server and Vercel preview builds block indexing. Set verified social profiles with the values in `.env.example`.
 
 ## Handover verification
 

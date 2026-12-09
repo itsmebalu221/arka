@@ -10,13 +10,21 @@ before(async () => {
 });
 after(async () => { await browser?.close(); });
 
+async function createTestContext(options) {
+  const context = await browser.newContext(options);
+  await context.route("https://www.googletagmanager.com/gtm.js?*", route =>
+    route.fulfill({ contentType: "application/javascript", body: "" })
+  );
+  return context;
+}
+
 async function checkAccessibility(page) {
   const scan = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
   assert.deepEqual(scan.violations.map(v => [v.id, v.nodes.map(n => n.target)]), []);
 }
 
 test("a visitor can validate, revise and send a project enquiry", async () => {
-  const context = await browser.newContext({ viewport: {width: 390, height: 844}, reducedMotion: "reduce" });
+  const context = await createTestContext({ viewport: {width: 390, height: 844}, reducedMotion: "reduce" });
   const page = await context.newPage();
   try {
     const invalid = await context.request.post(base + "/api/enquiries", { headers: { Origin: new URL(base).origin }, data: {} });
@@ -97,7 +105,7 @@ test("a visitor can validate, revise and send a project enquiry", async () => {
 });
 
 test("navigation, disclosures, project filters and responsive layouts", async () => {
-  const context = await browser.newContext({viewport:{width:1440,height:900}});
+  const context = await createTestContext({viewport:{width:1440,height:900}});
   const page = await context.newPage();
   try {
     await page.goto(base);
@@ -167,7 +175,7 @@ test("navigation, disclosures, project filters and responsive layouts", async ()
 });
 
 test("server content and service links remain available without JavaScript", async () => {
-  const context = await browser.newContext({javaScriptEnabled:false});
+  const context = await createTestContext({javaScriptEnabled:false});
   try {
     const page = await context.newPage();
     await page.goto(base);
@@ -181,10 +189,25 @@ test("server content and service links remain available without JavaScript", asy
 });
 
 test("all sitemap routes render HTML, unique metadata, working images and internal destinations", async () => {
-  const page = await browser.newPage({reducedMotion:"reduce"});
+  const context = await createTestContext({reducedMotion:"reduce"});
+  const page = await context.newPage();
   try {
+    const canonicalOrigin = "https://www.arkaonline.live";
+    const robots = await (await page.request.get(base+"/robots.txt")).text();
+    const indexable = /^Allow: \/\s*$/m.test(robots);
+    if (indexable) {
+      assert.ok(robots.includes(`Sitemap: ${canonicalOrigin}/sitemap.xml`));
+      assert.doesNotMatch(robots, /^Disallow: \/\s*$/m);
+    } else {
+      assert.match(robots, /^Disallow: \/\s*$/m);
+      assert.doesNotMatch(robots, /^Sitemap:/m);
+    }
     const xml = await (await page.request.get(base+"/sitemap.xml")).text();
-    const paths = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match=>new URL(match[1]).pathname);
+    const paths = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => {
+      const url = new URL(match[1]);
+      assert.equal(url.origin, canonicalOrigin);
+      return url.pathname;
+    });
     assert.equal(new Set(paths).size, paths.length);
     assert.equal(paths.length, 30);
     assert.ok(paths.includes("/blog"));
@@ -204,14 +227,18 @@ test("all sitemap routes render HTML, unique metadata, working images and intern
       const description = await page.locator('meta[name="description"]').getAttribute("content");
       assert.ok(description?.trim(),path);
       descriptions.add(description);
-      assert.equal(new URL(await page.locator('link[rel="canonical"]').getAttribute("href")).pathname,path);
+      const expectedUrl = new URL(path, canonicalOrigin).href;
+      assert.equal(new URL(await page.locator('link[rel="canonical"]').getAttribute("href")).href, expectedUrl);
+      assert.equal(new URL(await page.locator('meta[property="og:url"]').getAttribute("content")).href, expectedUrl);
+      assert.equal(new URL(await page.locator('meta[property="og:image"]').getAttribute("content")).origin, canonicalOrigin);
+      assert.equal(await page.locator('meta[name="robots"]').getAttribute("content"), indexable ? "index, follow" : "noindex, nofollow");
       assert.equal(await page.locator('meta[property="og:title"]').count(),1,path);
       if (path.startsWith("/blog/")) {
         assert.equal(await page.locator('meta[property="og:type"]').getAttribute("content"), "article");
         const schema = await page.locator('script[type="application/ld+json"]').evaluateAll(scripts =>
           scripts.map(script => JSON.parse(script.textContent))
         );
-        assert.ok(schema.some(item => item["@type"] === "BlogPosting" && new URL(item.url).pathname === path));
+        assert.ok(schema.some(item => item["@type"] === "BlogPosting" && item.url === expectedUrl));
         assert.ok(schema.some(item => item["@type"] === "BreadcrumbList"));
         assert.ok(await page.locator("img.article-cover").getAttribute("alt"));
         assert.equal(await page.locator('main a[href="/contact#discovery"]').count(), 1);
@@ -240,6 +267,5 @@ test("all sitemap routes render HTML, unique metadata, working images and intern
     }
     assert.equal((await page.request.get(base+"/services/missing-service")).status(),404);
     assert.equal((await page.request.get(base+"/blog/missing-article")).status(),404);
-    assert.match(await (await page.request.get(base+"/robots.txt")).text(),/Sitemap:/i);
-  } finally {await page.close();}
+  } finally {await context.close();}
 });

@@ -3,8 +3,12 @@ import { absoluteUrl } from "@/lib/seo/metadata";
 import { site } from "@/lib/site";
 
 export default function robots(): MetadataRoute.Robots {
+  if (!site.indexable) {
+    return { rules: { userAgent: "*", disallow: "/" } };
+  }
+
   return {
-    rules: site.indexable ? { userAgent: "*", allow: "/" } : { userAgent: "*", disallow: "/" },
+    rules: { userAgent: "*", allow: "/" },
     sitemap: absoluteUrl("/sitemap.xml"),
   };
 }

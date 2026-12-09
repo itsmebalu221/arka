@@ -1,9 +1,10 @@
-const configuredOrigin = process.env.SITE_URL?.trim();
+const deploymentEnvironment = process.env.VERCEL_ENV;
 
 export const site = {
   name: "ARKA Technospace",
-  origin: new URL(configuredOrigin || "https://arka.example").origin,
-  indexable: Boolean(configuredOrigin),
+  origin: "https://www.arkaonline.live",
+  indexable: process.env.NODE_ENV === "production" &&
+    (!deploymentEnvironment || deploymentEnvironment === "production"),
   contact: {
     email: "balajinarayanadas@gmail.com",
     whatsapp: "+91 96400 40089",
