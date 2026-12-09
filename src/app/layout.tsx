@@ -3,6 +3,7 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { site } from "@/lib/site";
 import localFont from "next/font/local";
+import Script from "next/script";
 import "./globals.css";
 
 const display = localFont({ src: "../../node_modules/@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2", weight: "300 700", variable: "--font-display", display: "swap" });
@@ -22,6 +23,18 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en" className={`${display.variable} ${body.variable}`}>
       <body>
+        <Script id="google-tag-manager" strategy="afterInteractive">
+          {`(() => {
+            window.dataLayer = window.dataLayer || [];
+            window.gtag = function gtag() { window.dataLayer.push(arguments); };
+            window.gtag('js', new Date());
+
+            const container = document.createElement('script');
+            container.async = true;
+            container.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-PQKR78C2';
+            document.head.appendChild(container);
+          })();`}
+        </Script>
         <a className="skip-link" href="#main-content">Skip to content</a>
         <Navbar />
         <main id="main-content">{children}</main>
