@@ -37,7 +37,10 @@ export default async function ProjectPage({ params }: Props) {
         <div>
           <h2>Project overview</h2><p>{project.brief}</p>
           <p className="project-domain">{project.domain}</p>
-          <Action href={`/services/${project.service}`} variant="text">Explore the related service</Action>
+          <div className="project-references">
+            <Action href={`/services/${project.service}`} variant="text">Discuss a similar project</Action>
+            {project.guide && <Action href={project.guide.href} variant="text">{project.guide.label}</Action>}
+          </div>
         </div>
         <div>
           <h2>ARKA’s scope</h2>
@@ -49,6 +52,14 @@ export default async function ProjectPage({ params }: Props) {
         </div>
       </div>
     </section>
+    {project.decisions && <section className="section section--inner">
+      <div className="shell detail-layout">
+        <div><h2>How the project was scoped</h2></div>
+        <div className="detail-list">
+          {project.decisions.map(({ title, detail }) => <article key={title}><h3>{title}</h3><p>{detail}</p></article>)}
+        </div>
+      </div>
+    </section>}
     <ProjectCTA />
   </>;
 }

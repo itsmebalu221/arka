@@ -14,7 +14,7 @@ export function Footer() {
           <div>
             <Link href="/"><Brand width={137} /></Link>
             <p>We turn your ideas into what’s next.</p>
-            <ContactLinks />
+            <ContactLinks location="footer" />
           </div>
           <div className="footer-controls">
             <nav aria-label="Footer" className="footer-links">

@@ -61,6 +61,7 @@
   inset: var(--header-height) 0 0;
   width: 100%;
   height: calc(100% - var(--header-height));
+  background: url("/images/hero-stardust.webp") center / 100% 100% no-repeat;
   mask-image: linear-gradient(#000 70%, transparent 94%);
   animation: hero-dust-drift 29s ease-in-out infinite alternate;
 }

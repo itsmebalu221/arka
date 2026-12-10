@@ -2,12 +2,12 @@ import { InnerHero } from "@/components/common/InnerPage";
 import { PrinciplesSection, ProcessSection, ProjectCTA } from "@/components/sections/StudioSections";
 import { pageMetadata } from "@/lib/seo/metadata";
 
-const description = "ARKA is an independent software development studio. We shape ideas into digital products through strategy, design and engineering.";
-export const metadata = pageMetadata("About Our Studio", description, "/about");
+const description = "Get to know ARKA Technospace, an independent software development studio building business websites, custom applications and workflow automation.";
+export const metadata = pageMetadata("About the Software Development Studio", description, "/about");
 
 export default function AboutPage() {
   return <>
-    <InnerHero crumbs={[{ label: "About", href: "/about" }]} title="We turn your ideas into what’s next." description={description} />
+    <InnerHero crumbs={[{ label: "About", href: "/about" }]} title="About ARKA Technospace" description={description} />
     <PrinciplesSection />
     <ProcessSection />
     <ProjectCTA />

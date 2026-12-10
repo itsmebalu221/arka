@@ -12,6 +12,8 @@ export type Project = {
   image: string;
   alt: string;
   references: readonly { label: string; href: string }[];
+  decisions?: readonly { title: string; detail: string }[];
+  guide?: { label: string; href: string };
 };
 
 export const projects: readonly Project[] = [
@@ -27,6 +29,11 @@ export const projects: readonly Project[] = [
       "Social media post creation for the Rraynex brand",
     ],
     references: [{ label: "Rraynex company website", href: "https://rraynex.com/" }],
+    decisions: [
+      { title: "Separate the information buyers look for", detail: "The public site separates products, manufacturing facilities and company information. A visitor can go directly to the relevant section instead of having to work through the company overview." },
+      { title: "Match search work to the website’s content", detail: "The SEO engagement covered company and product content. The scope also included social media posts, which were a separate deliverable from the website and search work." },
+    ],
+    guide: { label: "How to plan a business website", href: "/blog/website-design-for-small-business" },
   },
   {
     slug: "strangerloop", name: "StrangerLoop",
@@ -40,6 +47,7 @@ export const projects: readonly Project[] = [
       "Integration of the browser experience with matching and chat services",
     ],
     references: [{ label: "StrangerLoop website", href: "https://strangerloop.online/" }],
+    guide: { label: "How to scope a web application", href: "/blog/web-application-development-guide" },
   },
   {
     slug: "elysian-hitam", name: "Elysian HITAM",
@@ -56,6 +64,11 @@ export const projects: readonly Project[] = [
       { label: "Elysian 2026 programme", href: "https://elysianhitam.com/" },
       { label: "Elysian registration portal", href: "https://elysianhitam.com/login.html" },
     ],
+    decisions: [
+      { title: "Tie bookings to the participant", detail: "The registration portal handled different entry paths for students, alumni and external participants. ARKA’s backend tied each booking to the participant’s account so event selections and payment status could be presented in the registration journey." },
+      { title: "Account for several events in one registration flow", detail: "ARKA integrated a payment gateway into the multi-event booking system. An attendee could manage event selections and see their payment status through the portal." },
+    ],
+    guide: { label: "Plan a multi-event ticketing workflow", href: "/blog/event-ticketing-requirements" },
   },
   {
     slug: "tedx-hitam", name: "TEDxHITAM",
@@ -72,5 +85,10 @@ export const projects: readonly Project[] = [
       label: "HITAM’s TEDxHITAM 2025 recap",
       href: "https://www.linkedin.com/posts/hitamhyderabad_ted-tedx-hitam-activity-7377346866000211968-BDgQ",
     }],
+    decisions: [
+      { title: "Join the event site and the seat selection flow", detail: "The event site gave attendees a place to learn about the programme and choose a seat. ARKA’s scope included the frontend journey and the backend that handled the booking." },
+      { title: "Give attendees a seat-specific booking", detail: "The booking flow was built around choosing a seat rather than only registering interest in the event. The related checklist covers inventory, availability and booking states to agree before scoping a similar system." },
+    ],
+    guide: { label: "Plan seat selection and event registration", href: "/blog/event-ticketing-requirements" },
   },
 ];

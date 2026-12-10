@@ -20,6 +20,16 @@ export const webApplicationDevelopmentGuide: ArticleContent = {
       <h3>Write roles and data boundaries</h3>
       <p>Specify what an attendee, organiser and administrator can see and change. For each action that changes money, stock or private information, record the expected approval and confirmation. Identify the system that owns the record and agree which access should expire after the project. Use a defensive verification checklist to review permissions, sensitive data and authentication with the development team. <a href="https://owasp.org/www-project-application-security-verification-standard/">OWASP Application Security Verification Standard</a></p>
     </> },
+    { id: "mvp-brief", title: "Write a first-release brief", body: <>
+      <p>Give the team a one-page brief it can use to compare scope with user needs. Name one primary role and the specific job the first release must support. Add a scenario that shows what success looks like and one exception that needs a human or technical response.</p>
+      <ul>
+        <li>Who completes the workflow and who supports it?</li>
+        <li>Which existing data and integrations are essential?</li>
+        <li>How will you observe whether the first release works?</li>
+        <li>Which features, roles and integrations can wait for the next release?</li>
+      </ul>
+      <p>For an events product, the <Link href="/blog/event-ticketing-requirements">ticketing requirements checklist</Link> adds the inventory, payment and organizer scenarios to include in this brief.</p>
+    </> },
     { id: "cost", title: "Estimate complexity and operating cost", body: <>
       <p>Use the workflow to ask for an estimate that names assumptions. Cost depends on how many roles and state changes the app needs, how many systems it must integrate, what data it will migrate and which risks the team has to manage. A small number of screens can still involve significant work behind the scenes.</p>
       <p>Include build, hosting, third-party charges, monitoring, backup and ongoing support. Ask which costs change with usage and what happens during peak activity. If a payment or identity integration is uncertain, fund a short discovery task to verify behaviours and responsibilities before requesting a fixed estimate.</p>

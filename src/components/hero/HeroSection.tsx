@@ -10,7 +10,7 @@ export function HeroSection() {
         <div className="hero-content">
           <h1 className="hero-reveal" id="hero-title">Ideas deserve to become <span className="hero-emphasis">something extraordinary.</span></h1>
           <div className="hero-support">
-            <p className="hero-description hero-reveal">We design and develop digital experiences, intelligent applications and technology that move businesses forward.</p>
+            <p className="hero-description hero-reveal">ARKA Technospace designs and builds business websites, custom web applications and workflow automation.</p>
             <div className="hero-actions hero-reveal">
               <Action href="#discovery">Start a Project</Action>
               <Action href="#work" variant="text">Explore Our Work</Action>

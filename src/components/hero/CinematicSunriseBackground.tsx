@@ -1,5 +1,4 @@
 import type { CSSProperties } from "react";
-import { Stardust } from "./Stardust";
 import "./cinematic-sunrise.css";
 
 const stars: readonly [x: number, y: number, opacity: number, size: number, phase?: number][] = [
@@ -36,7 +35,7 @@ export function CinematicSunriseBackground() {
         <div className="horizon-diffusion" />
         <div className="horizon-line" />
       </div>
-      <Stardust />
+      <div className="hero-stardust" />
       <div className="hero-night-sky">
         {stars.map(([x, y, opacity, size, phase]) => (
           <span

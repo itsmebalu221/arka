@@ -3,6 +3,7 @@
 import { ArrowLeft, ArrowRight, Check } from "lucide-react";
 import { useEffect, useRef, useState, useSyncExternalStore, type FormEvent } from "react";
 import { emptyDraft, fieldLabels, stageFields, stages, type Draft, type Field } from "@/features/project-discovery/brief";
+import { trackLeadEvent } from "@/lib/analytics";
 import { DiscoveryFields } from "./DiscoveryFields";
 import "./discovery.css";
 
@@ -82,6 +83,10 @@ export function ProjectDiscovery() {
           setFailure(response.message);
           return;
         }
+        trackLeadEvent({
+          event: "arka_enquiry_success",
+          form_location: window.location.pathname === "/" ? "home" : "contact",
+        });
         setDraft(emptyDraft);
         go(stages.length + 1);
       } else {

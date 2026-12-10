@@ -33,10 +33,10 @@ export default function Home() {
     <HeroSection />
     <section className="studio-overview" id="studio" aria-labelledby="studio-title">
       <Reveal className="shell studio-overview-inner">
-        <div><p className="eyebrow">About ARKA</p><h2 id="studio-title">A software company for what comes next.</h2></div>
+          <div><p className="eyebrow">The studio</p><h2 id="studio-title">About ARKA Technospace</h2></div>
         <div>
-          <p>ARKA brings design and engineering together to build websites, applications and practical automation. We help you work out what to build and take it from the first conversation to launch.</p>
-          <Action href="/about" variant="text">About ARKA</Action>
+          <p>We bring design and engineering together to plan, build and launch software. Start with the work your customers or staff need to do, then agree on what the site or application should deliver.</p>
+          <Action href="/about" variant="text">Meet ARKA Technospace</Action>
         </div>
       </Reveal>
     </section>

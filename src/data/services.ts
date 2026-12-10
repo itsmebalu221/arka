@@ -4,7 +4,7 @@ export const services = [
   {
     slug: "website-development", name: "Website Development", icon: AppWindow,
     short: "Fast, distinctive websites that make the right first impression.",
-    description: "Give people a clear reason to choose you with a website that is easy to find, easy to use and easy for your team to maintain.",
+    description: "ARKA Technospace builds and redesigns business websites with clear service pages, editable content and a straightforward path to enquiry.",
     outcomes: [
       { title: "Tell a clearer story", body: "Plan a site structure around what visitors need to know, with focused landing pages and clear paths to enquiry." },
       { title: "Go live with a solid foundation", body: "Build responsive, accessible pages with careful image handling, semantic markup and search-friendly rendering." },
@@ -15,7 +15,7 @@ export const services = [
   {
     slug: "web-application-development", name: "Web Application Development", icon: CodeXml,
     short: "Purpose-built platforms that turn complex work into simpler workflows.",
-    description: "Build a browser-based product around the work people actually do, from the first useful release to the systems that support growth.",
+    description: "ARKA Technospace builds custom web applications, including startup MVPs, customer portals and internal tools. Start with the workflow users need to complete.",
     outcomes: [
       { title: "Define the core workflow", body: "Map user roles and essential journeys to decide what belongs in the first release." },
       { title: "Design for everyday use", body: "Make dashboards, search, uploads and collaboration easy to navigate, including slow connections and empty states." },
@@ -59,7 +59,7 @@ export const services = [
   {
     slug: "ai-automation", name: "AI and Business Automation", icon: Workflow,
     short: "Practical automation that gives your team time for higher-value work.",
-    description: "Connect the tools you already use and automate well-understood tasks, with clear ownership of the decisions that need human review.",
+    description: "ARKA Technospace builds workflow automation and internal AI tools for teams handling repetitive intake, approvals and data updates across systems.",
     outcomes: [
       { title: "Choose the right task", body: "Map a repetitive workflow, understand the inputs and agree on what a successful run looks like." },
       { title: "Build sensible controls", body: "Set clear rules for retries, exceptions and human approvals before expanding what gets automated." },

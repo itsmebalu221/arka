@@ -1,12 +1,12 @@
 # ARKA Technospace
 
-ARKA is a statically rendered software company website with a five-stage project enquiry form. Its 30 content routes include eight services, four client projects, the blog index and ten guides, the company and contact pages, and the legal pages.
+ARKA is a statically rendered software company website with a five-stage project enquiry form. Its 31 content routes include eight services, four client projects, the blog index and eleven guides, the company and contact pages, and the legal pages.
 
 ## Run and verify
 
 Use Node.js 22 or newer. Install with `npm ci`, then use `npm run dev`. The default preview is [localhost on port 3000](http://localhost:3000). For a production preview, run `npm run build` and `npm start`. Use `npm run lint`, `npm run typecheck`, and `npm test` for code checks.
 
-For browser acceptance tests, install Chromium with `npx playwright-core install chromium`, start the production preview, and run `npm run test:browser`. To use an installed browser, set `CHROMIUM_PATH` to its executable. To test another preview, set `ARKA_TEST_URL` to its origin. Playwright Core and the axe adapter are development dependencies and stay outside the application bundle.
+For browser acceptance tests, install Chromium with `npx playwright-core install chromium`, start the production preview, and run `npm run test:browser`. To use an installed browser, set `CHROMIUM_PATH` to its executable. To test another preview, set `ARKA_TEST_URL` to its origin. Set `VERCEL_ENV=production` for the browser test process when the preview is intended to allow indexing. Playwright Core and the axe adapter are development dependencies and stay outside the application bundle.
 
 ## Audit and implementation decisions
 
@@ -52,6 +52,6 @@ The canonical origin is `https://arkaonline.live`. Canonical links, structured d
 
 ## Handover verification
 
-The browser suite covers all 30 content routes, metadata, internal destinations, image decoding, project filters, native service disclosures and missing-page responses. It exercises invalid answers, back navigation, editing a completed stage, conditional fields, server acceptance, failure, retry and restart. Browser and unit tests stub submission calls so test enquiries do not reach Formspree.
+The browser suite covers all 31 content routes, metadata, internal destinations, image decoding, project filters, native service disclosures and missing-page responses. It exercises invalid answers, back navigation, editing a completed stage, conditional fields, server acceptance, failure, retry and restart. It also verifies that successful submissions and WhatsApp clicks produce separate analytics events. Browser and unit tests stub submission calls so test enquiries do not reach Formspree.
 
 The homepage was inspected at desktop, tablet and phone sizes. The responsive checks cover widths from 320 to 1,920 px. Automated axe checks passed on the homepage and the mobile brief review screen. A local mobile Lighthouse run against the production build scored 97 for performance, 100 for accessibility and 100 for best practices, with a 0.9 s largest contentful paint and zero cumulative layout shift. These are Chromium lab measurements. Safari, Firefox, physical-device and deployed field measurements remain unverified.

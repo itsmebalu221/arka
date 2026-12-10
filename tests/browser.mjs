@@ -41,6 +41,7 @@ test("a visitor can validate, revise and send a project enquiry", async () => {
     page.on("console", m => { if (m.type() === "error") errors.push(m.text()); });
     page.on("request", req => { if (req.method() !== "GET" && req.method() !== "HEAD") writes.push(req.url()); });
     await page.goto(base + "/contact#discovery");
+    const leadEvents = () => page.evaluate(() => (window.dataLayer ?? []).filter(entry => entry?.event?.startsWith("arka_")));
     const button = name => page.getByRole("button", {name, exact: true});
     const next = () => button("Continue").click();
     const radio = name => page.getByRole("radio", {name, exact: true});
@@ -87,11 +88,14 @@ test("a visitor can validate, revise and send a project enquiry", async () => {
     assert.equal(await page.getByRole("link", {name:/balajinarayanadas@gmail/}).first().getAttribute("href"), "mailto:balajinarayanadas@gmail.com");
     assert.equal(await page.getByRole("link", {name:/WhatsApp \+91/}).first().getAttribute("href"), "https://wa.me/919640040089");
     assert.equal(submissions.length, 0);
+    assert.deepEqual(await leadEvents(), []);
     await button("Send enquiry").click();
     await page.getByRole("alert").getByText("Your answers are still here.").waitFor();
+    assert.deepEqual(await leadEvents(), []);
     assert.equal(await page.getByText("visitor@example.com",{exact:true}).count(),1);
     await button("Send enquiry").click();
     await page.getByRole("heading",{name:"Your enquiry was sent."}).waitFor();
+    assert.deepEqual(await leadEvents(), [{ event: "arka_enquiry_success", form_location: "contact" }]);
     assert.equal(await page.getByText("visitor@example.com",{exact:true}).count(),0);
     await button("Start another brief").click();
     assert.equal(await radio("Web application").isChecked(),false);
@@ -101,6 +105,16 @@ test("a visitor can validate, revise and send a project enquiry", async () => {
     assert.equal(submissions[1].whatsapp, "+91 98765 43210");
     assert.equal(submissions[1].existing, "");
     assert.deepEqual(errors.filter(e => !e.includes("502")), []);
+    await page.evaluate(() => {
+      document.addEventListener("click", event => {
+        if (event.target.closest?.('a[href^="https://wa.me/"]')) event.preventDefault();
+      });
+    });
+    await page.getByRole("link", {name:/WhatsApp \+91/}).first().click();
+    assert.deepEqual(await leadEvents(), [
+      { event: "arka_enquiry_success", form_location: "contact" },
+      { event: "arka_whatsapp_click", link_location: "contact" },
+    ]);
   } finally { await context.close(); }
 });
 
@@ -198,6 +212,9 @@ test("all sitemap routes render HTML, unique metadata, working images and intern
     assert.match(robotsResponse.headers()["content-type"] ?? "", /^text\/plain(?:;|$)/i);
     const robots = await robotsResponse.text();
     const indexable = /^Allow: \/\s*$/m.test(robots);
+    if (new URL(base).origin === canonicalOrigin || process.env.VERCEL_ENV === "production") {
+      assert.ok(indexable, "Production robots.txt must allow crawling");
+    }
     if (indexable) {
       assert.ok(robots.includes(`Sitemap: ${canonicalOrigin}/sitemap.xml`));
       assert.doesNotMatch(robots, /^Disallow: \/\s*$/m);
@@ -216,9 +233,10 @@ test("all sitemap routes render HTML, unique metadata, working images and intern
       return url.pathname;
     });
     assert.equal(new Set(paths).size, paths.length);
-    assert.equal(paths.length, 30);
+    assert.equal(paths.length, 31);
     assert.ok(paths.includes("/blog"));
-    assert.equal(paths.filter(path => path.startsWith("/blog/")).length, 10);
+    assert.equal(paths.filter(path => path.startsWith("/blog/")).length, 11);
+    assert.ok(paths.includes("/blog/event-ticketing-requirements"));
     for (const slug of ["rraynex", "strangerloop", "elysian-hitam", "tedx-hitam"]) {
       assert.ok(paths.includes("/work/" + slug));
     }
@@ -244,6 +262,11 @@ test("all sitemap routes render HTML, unique metadata, working images and intern
       assert.equal(new URL(await page.locator('meta[property="og:image"]').getAttribute("content")).origin, canonicalOrigin);
       assert.equal(await page.locator('meta[name="robots"]').getAttribute("content"), indexable ? "index, follow" : "noindex, nofollow");
       assert.equal(await page.locator('meta[property="og:title"]').count(),1,path);
+      if (["website-development", "web-application-development", "ai-automation"].some(slug => path === "/services/" + slug)) {
+        assert.equal(await page.getByRole("link", {name:"Request a consultation", exact:true}).getAttribute("href"), "/contact#discovery");
+        assert.equal(await page.getByRole("heading", {name:"Common questions", exact:true}).count(), 1);
+        assert.ok(await page.locator('main a[href^="/work/"]').count(), path);
+      }
       const schema = await page.locator('script[type="application/ld+json"]').evaluateAll(scripts =>
         scripts.map(script => JSON.parse(script.textContent))
       );
