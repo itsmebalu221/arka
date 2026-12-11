@@ -9,7 +9,7 @@ import { ServicesGrid } from "@/components/services/ServicesGrid";
 import { absoluteUrl, pageMetadata } from "@/lib/seo/metadata";
 import { site } from "@/lib/site";
 
-export const metadata = pageMetadata("ARKA Technospace | Software Development Studio", "ARKA Technospace designs and builds websites, web and mobile apps, e-commerce, and business automation. Explore our work or start a project.", "/");
+export const metadata = pageMetadata("ARKA Technospace | Software Development Studio", "ARKA Technospace builds business websites, custom web applications, and workflow automation. Explore our projects and discuss what you need to build.", "/");
 
 export default function Home() {
   return <>
@@ -45,8 +45,8 @@ export default function Home() {
     <section className="section work-section" id="work">
       <div className="shell">
         <Reveal className="section-heading section-heading--split">
-          <div><p className="eyebrow">Selected work</p><h2>Ideas made tangible.</h2></div>
-          <p>Client projects across website development, real-time chat and event booking.</p>
+          <h2>Selected Projects</h2>
+          <p>Explore the Rraynex business website, StrangerLoop’s real-time chat application, and event booking platforms for TEDxHITAM and Elysian HITAM.</p>
         </Reveal>
         <Portfolio homepage />
         <div className="section-link"><Action href="/work" variant="text">Explore the portfolio</Action></div>

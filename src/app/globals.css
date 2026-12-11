@@ -182,6 +182,14 @@ p { line-height: 1.68; }
 .inner-hero h1 { max-width: 900px; font-size: clamp(3.2rem, 6.3vw, 6.1rem); line-height: 1.015; letter-spacing: -.052em; text-wrap: balance; }
 .inner-description { margin-top: 1.14rem; max-width: 565px; color: #c8bfbd; font-size: clamp(1.025rem, 1.8vw, 1.2rem); text-wrap: pretty; }
 .inner-hero .action { margin-top: 1.45rem; }
+.service-topic-nav { margin-top: 1.5rem; }
+.service-topic-nav ul { display: flex; flex-wrap: wrap; gap: .45rem 1.2rem; }
+.service-topic-nav a { display: inline-block; padding-block: .45rem; color: var(--peach); text-decoration: underline; text-underline-offset: .18em; }
+.service-intent + .service-intent { margin-top: 2rem; }
+.service-intent h2, .detail-layout .service-topics h2 { font-size: clamp(1.55rem, 2.7vw, 2.35rem); }
+.service-intent p { margin-top: .5rem; color: var(--muted); }
+.service-intent .action { margin-top: .35rem; }
+.service-topics h3 { margin-top: 1rem; }
 .detail-layout .eyebrow { margin-bottom: .77rem; }
 .detail-layout h2, .prose-section h2 { font-size: clamp(2rem, 3.5vw, 3.05rem); text-wrap: pretty; }
 .detail-layout p, .detail-layout ul, .prose-section p { margin-top: .75rem; color: var(--muted); }

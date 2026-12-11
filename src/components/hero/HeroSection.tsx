@@ -8,7 +8,7 @@ export function HeroSection() {
       <CinematicSunriseBackground />
       <div className="shell hero-inner">
         <div className="hero-content">
-          <h1 className="hero-reveal" id="hero-title">Ideas deserve to become <span className="hero-emphasis">something extraordinary.</span></h1>
+          <h1 className="hero-reveal" id="hero-title">Software Development <span className="hero-emphasis">Studio</span></h1>
           <div className="hero-support">
             <p className="hero-description hero-reveal">ARKA Technospace designs and builds business websites, custom web applications and workflow automation.</p>
             <div className="hero-actions hero-reveal">

@@ -4,35 +4,20 @@ export const services = [
   {
     slug: "website-development", name: "Website Development", icon: AppWindow,
     short: "Fast, distinctive websites that make the right first impression.",
-    description: "ARKA Technospace builds and redesigns business websites with clear service pages, editable content and a straightforward path to enquiry.",
-    outcomes: [
-      { title: "Tell a clearer story", body: "Plan a site structure around what visitors need to know, with focused landing pages and clear paths to enquiry." },
-      { title: "Go live with a solid foundation", body: "Build responsive, accessible pages with careful image handling, semantic markup and search-friendly rendering." },
-      { title: "Publish on your terms", body: "Connect a CMS when your team needs to manage content, and define reusable page sections for common updates." },
-    ],
+    description: "Build or redesign your business website with editable CMS pages, a responsive layout, and a migration plan for your important URLs.",
     scope: "Marketing websites, company sites, landing pages, redesigns and content migrations.",
   },
   {
     slug: "web-application-development", name: "Web Application Development", icon: CodeXml,
     short: "Purpose-built platforms that turn complex work into simpler workflows.",
-    description: "ARKA Technospace builds custom web applications, including startup MVPs, customer portals and internal tools. Start with the workflow users need to complete.",
-    outcomes: [
-      { title: "Define the core workflow", body: "Map user roles and essential journeys to decide what belongs in the first release." },
-      { title: "Design for everyday use", body: "Make dashboards, search, uploads and collaboration easy to navigate, including slow connections and empty states." },
-      { title: "Plan for change", body: "Define an API and data model that can evolve as the team adds roles, integrations and new workflows." },
-    ],
+    description: "Build a startup MVP, customer portal, or internal dashboard with ARKA Technospace. Scope your first release, integrations, and handover.",
     scope: "SaaS products, dashboards, customer portals, internal tools and custom integrations.",
   },
   {
-    slug: "ecommerce-development", name: "E-commerce Solutions", icon: ShoppingBag,
+    slug: "ecommerce-development", name: "E-commerce Website Development", icon: ShoppingBag,
     short: "Online stores designed around how people discover, decide and buy.",
-    description: "Create a storefront with clear product discovery and a straightforward checkout, backed by tools that fit how your team runs the business.",
-    outcomes: [
-      { title: "Help people find the right product", body: "Shape collections, search, filters and product pages around the buying questions shoppers need answered." },
-      { title: "Simplify the path to payment", body: "Design a responsive cart and checkout and connect payment providers appropriate to your market." },
-      { title: "Support day-to-day operations", body: "Plan catalog ownership, stock updates, fulfilment and order management before launch." },
-    ],
-    scope: "Catalogs, direct-to-consumer stores, checkout integrations and storefront redesigns.",
+    description: "Build or redesign an e-commerce storefront with product search, payment integration, and a checkout that fits how your customers buy.",
+    scope: "Product catalogues, direct-to-consumer stores, checkout integrations and storefront redesigns.",
   },
   {
     slug: "mobile-app-development", name: "Mobile App Development", icon: Smartphone,
@@ -59,12 +44,7 @@ export const services = [
   {
     slug: "ai-automation", name: "AI and Business Automation", icon: Workflow,
     short: "Practical automation that gives your team time for higher-value work.",
-    description: "ARKA Technospace builds workflow automation and internal AI tools for teams handling repetitive intake, approvals and data updates across systems.",
-    outcomes: [
-      { title: "Choose the right task", body: "Map a repetitive workflow, understand the inputs and agree on what a successful run looks like." },
-      { title: "Build sensible controls", body: "Set clear rules for retries, exceptions and human approvals before expanding what gets automated." },
-      { title: "Measure what matters", body: "Define how to evaluate results, track failures and monitor changes once the workflow is in regular use." },
-    ],
+    description: "ARKA builds workflow automation for enquiry routing, approvals, and data updates, with human review where your team needs it.",
     scope: "Workflow automation, data routing, document assistance and internal AI tools.",
   },
   {

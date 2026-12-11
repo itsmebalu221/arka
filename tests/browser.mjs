@@ -193,13 +193,44 @@ test("server content and service links remain available without JavaScript", asy
   try {
     const page = await context.newPage();
     await page.goto(base);
-    assert.equal(await page.getByRole("heading",{level:1}).innerText(),"Ideas deserve to become something extraordinary.");
+    assert.equal(await page.getByRole("heading",{level:1}).innerText(),"Software Development Studio");
     assert.equal(await page.getByRole("button",{name:"Continue",exact:true}).isDisabled(),true);
     await page.getByText("Enable JavaScript to send an enquiry through this form.").waitFor();
     await page.locator(".service-row summary").first().click();
     await page.locator(".service-expanded a").first().click();
     await page.waitForURL("**/services/website-development");
   } finally {await context.close();}
+});
+
+test("service topic links focus their answers on mobile without JavaScript", async () => {
+  const context = await createTestContext({
+    javaScriptEnabled: false, viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, reducedMotion: "reduce",
+  });
+  try {
+    const page = await context.newPage();
+    const service = base + "/services/web-application-development";
+    await page.goto(service + "?from=topic-test");
+    const topics = page.getByRole("navigation", { name: "On this page" });
+    const links = topics.getByRole("link");
+    assert.equal(await links.count(), 3);
+    await links.first().focus();
+    await page.keyboard.press("Tab");
+    assert.equal(await page.evaluate(() => document.activeElement.getAttribute("href")), "#customer-portals");
+    await page.keyboard.press("Enter");
+    await page.waitForURL(url => url.hash === "#customer-portals");
+    assert.equal(new URL(page.url()).hash, "#customer-portals");
+    assert.equal(await page.evaluate(() => document.activeElement.id), "customer-portals");
+    await links.first().tap();
+    assert.equal(new URL(page.url()).hash, "#startup-mvp");
+    await links.last().tap();
+    assert.equal(new URL(page.url()).hash, "#web-app-cost");
+    assert.ok(await page.locator("#web-app-cost").evaluate(heading => {
+      const top = heading.getBoundingClientRect().top;
+      return top >= document.querySelector(".site-header").getBoundingClientRect().bottom && top < innerHeight;
+    }));
+    assert.equal(await page.locator('link[rel="canonical"]').getAttribute("href"), "https://arkaonline.live/services/web-application-development");
+    assert.equal(await page.title(), "Custom Web Application Development | ARKA Technospace");
+  } finally { await context.close(); }
 });
 
 test("all sitemap routes render HTML, unique metadata, working images and internal destinations", async () => {
@@ -243,6 +274,13 @@ test("all sitemap routes render HTML, unique metadata, working images and intern
     const destinations = new Set();
     const titles = new Set();
     const descriptions = new Set();
+    const brief = {
+      "/": ["ARKA Technospace | Software Development Studio", "Business Website Development", "Custom Web Applications", "Workflow Automation", "Selected Projects"],
+      "/services/website-development": ["Business Website Development | ARKA Technospace", "New Websites and Redesigns", "What Affects Website Development Cost?", "CMS Handover and Content Ownership"],
+      "/services/web-application-development": ["Custom Web Application Development | ARKA Technospace", "What Goes Into a Startup MVP?", "Customer Portals and Internal Dashboards", "What Affects Web App Cost?"],
+      "/services/ai-automation": ["AI and Business Workflow Automation | ARKA Technospace", "Workflows We Can Automate", "When Does a Workflow Need AI?", "What Affects Automation Cost?"],
+      "/services/ecommerce-development": ["E-commerce Website Development | ARKA Technospace", "Product Catalogues and Search", "Checkout and Payment Integration", "Stock and Order Management"],
+    };
     for (const path of paths) {
       const response = await page.goto(base+path);
       assert.equal(response.status(),200,path);
@@ -252,6 +290,9 @@ test("all sitemap routes render HTML, unique metadata, working images and intern
       }
       assert.match(await response.text(),/<h1[ >]/);
       assert.equal(await page.locator("h1").count(),1,path);
+      assert.equal(await page.locator("head > title").count(),1,path);
+      assert.equal(await page.locator('meta[name="description"]').count(),1,path);
+      assert.equal(await page.locator('link[rel="canonical"]').count(),1,path);
       titles.add(await page.title());
       const description = await page.locator('meta[name="description"]').getAttribute("content");
       assert.ok(description?.trim(),path);
@@ -262,6 +303,20 @@ test("all sitemap routes render HTML, unique metadata, working images and intern
       assert.equal(new URL(await page.locator('meta[property="og:image"]').getAttribute("content")).origin, canonicalOrigin);
       assert.equal(await page.locator('meta[name="robots"]').getAttribute("content"), indexable ? "index, follow" : "noindex, nofollow");
       assert.equal(await page.locator('meta[property="og:title"]').count(),1,path);
+      if (brief[path]) {
+        const [title, ...headings] = brief[path];
+        assert.equal(await page.title(), title, path);
+        for (const heading of headings) {
+          assert.equal(await page.getByRole("heading", { level: 2, name: heading, exact: true }).count(), 1, path);
+        }
+        for (const selector of ['meta[property="og:title"]', 'meta[name="twitter:title"]']) {
+          assert.equal(await page.locator(selector).getAttribute("content"), title, path);
+        }
+        for (const selector of ['meta[property="og:description"]', 'meta[name="twitter:description"]']) {
+          assert.equal(await page.locator(selector).getAttribute("content"), description, path);
+        }
+        assert.equal(await page.locator('meta[name="twitter:image"]').getAttribute("content"), await page.locator('meta[property="og:image"]').getAttribute("content"), path);
+      }
       if (["website-development", "web-application-development", "ai-automation"].some(slug => path === "/services/" + slug)) {
         assert.equal(await page.getByRole("link", {name:"Request a consultation", exact:true}).getAttribute("href"), "/contact#discovery");
         assert.equal(await page.getByRole("heading", {name:"Common questions", exact:true}).count(), 1);

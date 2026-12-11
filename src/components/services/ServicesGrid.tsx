@@ -3,14 +3,24 @@ import { Action } from "@/components/common/Action";
 import { Reveal } from "@/components/common/Reveal";
 import { services } from "@/data/services";
 
+const featuredServices = [
+  { slug: "website-development", title: "Business Website Development", answer: "We build and redesign responsive business websites with editable content, clear service pages, and a path to enquiry." },
+  { slug: "web-application-development", title: "Custom Web Applications", answer: "We build startup MVPs, customer portals, and internal dashboards around the workflow your users need to complete." },
+  { slug: "ai-automation", title: "Workflow Automation", answer: "We connect your tools to automate enquiry routing, approvals, and data updates, with human review for decisions your team needs to own." },
+] as const;
+
 export function ServicesGrid({ homepage = false }: { homepage?: boolean }) {
   return (
     <section className={`section services-section ${homepage ? "" : "section--inner"}`} id="services" aria-label="Our services">
       <div className={`shell service-layout ${homepage ? "service-layout--editorial" : ""}`}>
         {homepage && <Reveal className="service-intro section-heading">
-          <p className="eyebrow">What we do</p><h2>Technology built around your vision.</h2>
-          <p>From the first sketch to the final line of code, we design and build digital products around what your business needs next.</p>
-          <Action href="/services" variant="text">Explore all services</Action>
+          {featuredServices.map(({ slug, title, answer }) => (
+            <div className="service-intent" key={slug}>
+              <h2>{title}</h2>
+              <p>{answer}</p>
+              <Action href={`/services/${slug}`} variant="text">Explore {title.toLowerCase()}</Action>
+            </div>
+          ))}
         </Reveal>}
         <div className="services-list">
           {services.map(({ slug, name, icon: Icon, short, scope, description }) => (

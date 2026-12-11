@@ -7,6 +7,7 @@ import { projects } from "@/data/projects";
 import { services } from "@/data/services";
 import { serviceBuyerContent } from "@/data/service-buyers";
 import { absoluteUrl, pageMetadata } from "@/lib/seo/metadata";
+import { site } from "@/lib/site";
 
 type Props = { params: Promise<{ slug: string }> };
 export const dynamicParams = false;
@@ -24,7 +25,9 @@ async function getService(params: Props["params"]) {
 
 export async function generateMetadata({ params }: Props) {
   const service = await getService(params);
-  return pageMetadata(serviceBuyerContent[service.slug]?.title ?? service.name, service.description, `/services/${service.slug}`);
+  const buyer = serviceBuyerContent[service.slug];
+  const title = buyer ? { absolute: `${buyer.title ?? service.name} | ${site.name}` } : service.name;
+  return pageMetadata(title, service.description, `/services/${service.slug}`);
 }
 
 export default async function ServicePage({ params }: Props) {
@@ -32,11 +35,16 @@ export default async function ServicePage({ params }: Props) {
   const href = `/services/${service.slug}`;
   const buyer = serviceBuyerContent[service.slug];
   const title = buyer?.title ?? service.name;
-  const related = projects.find((project) => buyer ? project.slug === buyer.project.slug : project.service === service.slug);
+  const related = projects.find((project) => buyer?.project ? project.slug === buyer.project.slug : project.service === service.slug);
   const guides = blogArticles.filter(article => article.service === service.slug);
   return <>
     <InnerHero crumbs={[{ label: "Services", href: "/services" }, { label: title, href }]} title={title} description={service.description}>
       <Action href="/contact#discovery">{buyer ? "Request a consultation" : "Tell us about your project"}</Action>
+      {buyer && <nav className="service-topic-nav" aria-label="On this page">
+        <ul>
+          {buyer.topics.map(({ id, heading }) => <li key={id}><a href={`#${id}`}>{heading}</a></li>)}
+        </ul>
+      </nav>}
     </InnerHero>
     <JsonLd data={{ "@context": "https://schema.org", "@type": "Service", name: title, serviceType: title, description: service.description, url: absoluteUrl(href), provider: { "@id": absoluteUrl("/#organization") } }} />
     <section className="section section--inner">
@@ -45,8 +53,7 @@ export default async function ServicePage({ params }: Props) {
           <p className="eyebrow">How we help</p>
           <h2>What we can build together.</h2>
           <p>{service.scope}</p>
-          {buyer && <p>{buyer.problems}</p>}
-          {buyer && related && <p>{buyer.project.context}</p>}
+          {buyer?.project && related && <p>{buyer.project.context}</p>}
           {related && <Action href={`/work/${related.slug}`} variant="text">View the {related.name} case study</Action>}
           {service.slug === "web-application-development" && <div className="project-references">
             <h3>Event booking projects</h3>
@@ -58,24 +65,29 @@ export default async function ServicePage({ params }: Props) {
             {guides.map(guide => <Action variant="text" key={guide.slug} href={articlePath(guide.slug)}>{guide.title}</Action>)}
           </div>}
         </div>
-        <div className="detail-list">
-          {service.outcomes.map(({ title, body }) => <article key={title}><h3>{title}</h3><p>{body}</p></article>)}
+        <div className={buyer ? "detail-list service-topics" : "detail-list"}>
+          {buyer ? buyer.topics.map(({ id, heading, answer, subtopic }) => (
+            <article key={id}>
+              <h2 id={id} tabIndex={-1}>{heading}</h2>
+              <p>{answer}</p>
+              {subtopic && <><h3>{subtopic.heading}</h3><p>{subtopic.answer}</p></>}
+            </article>
+          )) : service.outcomes?.map(({ title, body }) => <article key={title}><h3>{title}</h3><p>{body}</p></article>)}
         </div>
       </div>
     </section>
-    {buyer && <section className="section section--inner">
+    {buyer?.deliverables && <section className="section section--inner">
       <div className="shell detail-layout">
         <div>
           <h2>What you can ask for</h2>
           <ul>{buyer.deliverables.map(deliverable => <li key={deliverable}>{deliverable}</li>)}</ul>
-          <div className="detail-list">
-            <article><h3>Timeline and cost</h3><p>{buyer.estimate}</p></article>
+          {buyer.handover && <div className="detail-list">
             <article><h3>Handover and ownership</h3><p>{buyer.handover}</p></article>
-          </div>
+          </div>}
         </div>
         <div>
           <h2>Common questions</h2>
-          <div className="detail-list">{buyer.questions.map(({ question, answer }) => (
+          <div className="detail-list">{buyer.questions?.map(({ question, answer }) => (
             <article key={question}><h3>{question}</h3><p>{answer}</p></article>
           ))}</div>
         </div>
