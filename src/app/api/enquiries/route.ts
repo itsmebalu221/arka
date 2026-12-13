@@ -1,5 +1,7 @@
 import { briefSchema } from "@/features/project-discovery/brief-schema";
 
+import { allowEnquiry } from "@/features/project-discovery/limit";
+
 const formEndpoint = "https://formspree.io/f/xqpbekqy";
 const maxBodyBytes = 16_384;
 
@@ -44,6 +46,12 @@ export async function POST(request: Request) {
   }
   const honeypot = (input as { _gotcha?: unknown })._gotcha;
   if (honeypot) return Response.json({ message: "The enquiry could not be accepted." }, { status: 400 });
+
+  const client = process.env.VERCEL === "1" && request.headers.get("x-vercel-forwarded-for")?.split(",")[0].trim();
+  if (client && !allowEnquiry(client)) {
+    return Response.json({ message: "Please wait a minute before sending another enquiry." },
+      { status: 429, headers: { "Retry-After": "60" } });
+  }
 
   try {
     const response = await fetch(formEndpoint, {

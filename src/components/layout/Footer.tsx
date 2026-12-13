@@ -18,7 +18,7 @@ export function Footer() {
           </div>
           <div className="footer-controls">
             <nav aria-label="Footer" className="footer-links">
-              <Link href="/services" prefetch={false}>Services</Link><Link href="/work" prefetch={false}>Portfolio</Link><Link href="/blog" prefetch={false}>Blog</Link><Link href="/about" prefetch={false}>About</Link><Link href="/contact" prefetch={false}>Contact</Link>
+              <Link href="/services" prefetch={false}>Services</Link><Link href="/pricing" prefetch={false}>Pricing</Link><Link href="/work" prefetch={false}>Portfolio</Link><Link href="/blog" prefetch={false}>Blog</Link><Link href="/about" prefetch={false}>About</Link><Link href="/contact" prefetch={false}>Contact</Link>
             </nav>
             {site.socials.some(({ href }) => href?.startsWith("https://")) && <div className="socials" aria-label="Social profiles">
               {site.socials.map(({ name, href }, index) => {

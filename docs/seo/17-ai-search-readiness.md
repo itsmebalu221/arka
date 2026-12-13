@@ -1,0 +1,5 @@
+# Search and answer readiness
+
+Keep the core answer in the initial response. A buyer can read about website costs, WordPress tradeoffs, selecting a partner, MVP workflow boundaries, event payment complexity and proposal contents through linked pages. Keep bylines, dates, examples and references visible. Test periodically by comparing the cited source passage against the actual page.
+
+[Google’s AI search guidance](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide) and [crawler controls](https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers) inform ordinary crawlability. [OpenAI](https://developers.openai.com/api/docs/bots) distinguishes OAI-SearchBot for search from GPTBot for model development. Review Google-Extended independently of Googlebot and [Bing crawler access](https://www.bing.com/webmasters/help/which-crawlers-does-bing-use-8c184ec0) separately. Current production wildcard access remains unchanged. Ask the owner to decide training preferences before any rule change. Do not add user-agent authentication exceptions, speculative schema, hidden prompts or an unvalidated llms.txt dependency.

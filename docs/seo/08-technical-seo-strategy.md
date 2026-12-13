@@ -1,0 +1,9 @@
+# Release controls
+
+1. Use the typed service, project and published article catalogs. Add static public routes to src/lib/seo/routes.ts. Keep preview noindex and production on the HTTPS apex. No alternate language pages exist. Add self and reciprocal language alternates only after equivalent localized pages are reviewed.
+2. Run npm ci, npm test, npm run lint, npm run typecheck and npm run build. The build runs scripts/seo-audit.mjs against Next output before deployment. It checks required routes and prerender coverage, crawl rules, canonical URLs, titles, descriptions, headings, main content, social image files, JSON-LD identities, links and fragments. A critical finding sets a nonzero exit code. It relies on the existing Next output layout, so review on framework upgrades. parse5 is a development-only HTML parser.
+3. Run npm run seo:report to regenerate .next/seo-report.md and .json. Warnings about snippet length and pages without a contextual commercial link need editorial judgement. Never add filler for a score.
+4. With a production build running, set ARKA_TEST_URL to the server origin, CHROMIUM_PATH to a Chrome executable and VERCEL_ENV to the build’s environment. Run npm run seo:validate. This includes browser tests and a deliberately invalid POST, so use an isolated server. Verify the deployment routing and authentication independently. A build cannot see later DNS, WAF or alias changes.
+5. After explicit approval use the established main deployment. Confirm Vercel invokes npm run build with development dependencies available. Verify public HTTP status, redirects, assets and Search Console separately. Roll back by promoting the previous verified deployment if public checks fail.
+
+Keep static generation. The new tool calculates in the browser, and the enquiry API remains the only application POST. No public dynamic estimate URLs, robots exemptions, personal data in search tags or additional indexing endpoints.

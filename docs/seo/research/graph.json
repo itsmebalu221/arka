@@ -1,0 +1,1559 @@
+{
+  "environment": "production build",
+  "errors": [],
+  "warnings": [
+    "/blog/website-development-cost review search snippet",
+    "/blog/custom-website-vs-wordpress review search snippet",
+    "/blog/shopify-vs-custom-ecommerce review search snippet",
+    "/blog/website-design-for-small-business review search snippet",
+    "/blog/modern-website-design-conversion review search snippet",
+    "/blog/web-application-development-guide review search snippet",
+    "/blog/ai-website-design review search snippet",
+    "/blog/website-redesign review search snippet",
+    "/contact no contextual commercial link",
+    "/privacy no contextual commercial link",
+    "/terms no contextual commercial link"
+  ],
+  "graph": [
+    {
+      "path": "/",
+      "title": "ARKA Technospace | Software Development Studio",
+      "h1": "Software Development  Studio",
+      "types": [
+        "Organization",
+        "WebSite",
+        "WebPage"
+      ],
+      "commercial": [
+        "#discovery",
+        "/pricing",
+        "/services/website-development",
+        "/services/web-application-development",
+        "/services/ai-automation",
+        "/services/ecommerce-development",
+        "/services/mobile-app-development",
+        "/services/ui-ux-design",
+        "/services/cloud-solutions",
+        "/services/digital-marketing"
+      ],
+      "depth": 0,
+      "fragmentCount": 13,
+      "incoming": [
+        "/services",
+        "/work",
+        "/blog",
+        "/about",
+        "/contact",
+        "/privacy",
+        "/terms",
+        "/pricing",
+        "/tools/project-cost-estimator",
+        "/services/website-development",
+        "/services/web-application-development",
+        "/services/ecommerce-development",
+        "/services/mobile-app-development",
+        "/services/ui-ux-design",
+        "/services/ai-automation",
+        "/services/cloud-solutions",
+        "/services/digital-marketing",
+        "/work/rraynex",
+        "/work/strangerloop",
+        "/work/elysian-hitam",
+        "/work/tedx-hitam",
+        "/blog/website-development-cost",
+        "/blog/custom-website-vs-wordpress",
+        "/blog/choose-website-development-company",
+        "/blog/shopify-vs-custom-ecommerce",
+        "/blog/website-design-for-small-business",
+        "/blog/modern-website-design-conversion",
+        "/blog/web-application-development-guide",
+        "/blog/ai-website-design",
+        "/blog/react-vs-traditional-web-development",
+        "/blog/event-ticketing-requirements",
+        "/blog/website-redesign"
+      ],
+      "outgoing": [
+        "/services",
+        "/work",
+        "/blog",
+        "/about",
+        "/contact",
+        "/pricing",
+        "/services/website-development",
+        "/services/web-application-development",
+        "/services/ai-automation",
+        "/services/ecommerce-development",
+        "/services/mobile-app-development",
+        "/services/ui-ux-design",
+        "/services/cloud-solutions",
+        "/services/digital-marketing",
+        "/work/rraynex",
+        "/work/strangerloop",
+        "/work/elysian-hitam",
+        "/work/tedx-hitam",
+        "/privacy",
+        "/terms"
+      ]
+    },
+    {
+      "path": "/services",
+      "title": "Software Development Services | ARKA Technospace",
+      "h1": "Technology built around your vision.",
+      "types": [
+        "WebPage",
+        "BreadcrumbList"
+      ],
+      "commercial": [
+        "/services/website-development",
+        "/services/web-application-development",
+        "/services/ecommerce-development",
+        "/services/mobile-app-development",
+        "/services/ui-ux-design",
+        "/services/ai-automation",
+        "/services/cloud-solutions",
+        "/services/digital-marketing",
+        "/contact#discovery"
+      ],
+      "depth": 1,
+      "fragmentCount": 4,
+      "incoming": [
+        "/",
+        "/work",
+        "/blog",
+        "/about",
+        "/contact",
+        "/privacy",
+        "/terms",
+        "/pricing",
+        "/tools/project-cost-estimator",
+        "/services/website-development",
+        "/services/web-application-development",
+        "/services/ecommerce-development",
+        "/services/mobile-app-development",
+        "/services/ui-ux-design",
+        "/services/ai-automation",
+        "/services/cloud-solutions",
+        "/services/digital-marketing",
+        "/work/rraynex",
+        "/work/strangerloop",
+        "/work/elysian-hitam",
+        "/work/tedx-hitam",
+        "/blog/website-development-cost",
+        "/blog/custom-website-vs-wordpress",
+        "/blog/choose-website-development-company",
+        "/blog/shopify-vs-custom-ecommerce",
+        "/blog/website-design-for-small-business",
+        "/blog/modern-website-design-conversion",
+        "/blog/web-application-development-guide",
+        "/blog/ai-website-design",
+        "/blog/react-vs-traditional-web-development",
+        "/blog/event-ticketing-requirements",
+        "/blog/website-redesign"
+      ],
+      "outgoing": [
+        "/",
+        "/work",
+        "/blog",
+        "/about",
+        "/contact",
+        "/services/website-development",
+        "/services/web-application-development",
+        "/services/ecommerce-development",
+        "/services/mobile-app-development",
+        "/services/ui-ux-design",
+        "/services/ai-automation",
+        "/services/cloud-solutions",
+        "/services/digital-marketing",
+        "/pricing",
+        "/privacy",
+        "/terms"
+      ]
+    },
+    {
+      "path": "/work",
+      "title": "Client Work | ARKA Technospace",
+      "h1": "Explore our work.",
+      "types": [
+        "WebPage",
+        "BreadcrumbList"
+      ],
+      "commercial": [
+        "/services/web-application-development",
+        "/contact#discovery"
+      ],
+      "depth": 1,
+      "fragmentCount": 3,
+      "incoming": [
+        "/",
+        "/services",
+        "/blog",
+        "/about",
+        "/contact",
+        "/privacy",
+        "/terms",
+        "/pricing",
+        "/tools/project-cost-estimator",
+        "/services/website-development",
+        "/services/web-application-development",
+        "/services/ecommerce-development",
+        "/services/mobile-app-development",
+        "/services/ui-ux-design",
+        "/services/ai-automation",
+        "/services/cloud-solutions",
+        "/services/digital-marketing",
+        "/work/rraynex",
+        "/work/strangerloop",
+        "/work/elysian-hitam",
+        "/work/tedx-hitam",
+        "/blog/website-development-cost",
+        "/blog/custom-website-vs-wordpress",
+        "/blog/choose-website-development-company",
+        "/blog/shopify-vs-custom-ecommerce",
+        "/blog/website-design-for-small-business",
+        "/blog/modern-website-design-conversion",
+        "/blog/web-application-development-guide",
+        "/blog/ai-website-design",
+        "/blog/react-vs-traditional-web-development",
+        "/blog/event-ticketing-requirements",
+        "/blog/website-redesign"
+      ],
+      "outgoing": [
+        "/",
+        "/services",
+        "/blog",
+        "/about",
+        "/contact",
+        "/work/rraynex",
+        "/work/strangerloop",
+        "/work/elysian-hitam",
+        "/work/tedx-hitam",
+        "/blog/event-ticketing-requirements",
+        "/services/web-application-development",
+        "/pricing",
+        "/privacy",
+        "/terms"
+      ]
+    },
+    {
+      "path": "/blog",
+      "title": "Blog | ARKA Technospace",
+      "h1": "The ARKA Blog",
+      "types": [
+        "WebPage",
+        "BreadcrumbList"
+      ],
+      "commercial": [
+        "/pricing"
+      ],
+      "depth": 1,
+      "fragmentCount": 13,
+      "incoming": [
+        "/",
+        "/services",
+        "/work",
+        "/about",
+        "/contact",
+        "/privacy",
+        "/terms",
+        "/pricing",
+        "/tools/project-cost-estimator",
+        "/services/website-development",
+        "/services/web-application-development",
+        "/services/ecommerce-development",
+        "/services/mobile-app-development",
+        "/services/ui-ux-design",
+        "/services/ai-automation",
+        "/services/cloud-solutions",
+        "/services/digital-marketing",
+        "/work/rraynex",
+        "/work/strangerloop",
+        "/work/elysian-hitam",
+        "/work/tedx-hitam",
+        "/blog/website-development-cost",
+        "/blog/custom-website-vs-wordpress",
+        "/blog/choose-website-development-company",
+        "/blog/shopify-vs-custom-ecommerce",
+        "/blog/website-design-for-small-business",
+        "/blog/modern-website-design-conversion",
+        "/blog/web-application-development-guide",
+        "/blog/ai-website-design",
+        "/blog/react-vs-traditional-web-development",
+        "/blog/event-ticketing-requirements",
+        "/blog/website-redesign"
+      ],
+      "outgoing": [
+        "/",
+        "/services",
+        "/work",
+        "/about",
+        "/contact",
+        "/pricing",
+        "/blog/website-development-cost",
+        "/blog/custom-website-vs-wordpress",
+        "/blog/choose-website-development-company",
+        "/blog/website-design-for-small-business",
+        "/blog/website-redesign",
+        "/blog/shopify-vs-custom-ecommerce",
+        "/blog/web-application-development-guide",
+        "/blog/react-vs-traditional-web-development",
+        "/blog/event-ticketing-requirements",
+        "/blog/modern-website-design-conversion",
+        "/blog/ai-website-design",
+        "/privacy",
+        "/terms"
+      ]
+    },
+    {
+      "path": "/about",
+      "title": "About the Software Development Studio | ARKA Technospace",
+      "h1": "About ARKA Technospace",
+      "types": [
+        "WebPage",
+        "BreadcrumbList"
+      ],
+      "commercial": [
+        "/contact#discovery"
+      ],
+      "depth": 1,
+      "fragmentCount": 5,
+      "incoming": [
+        "/",
+        "/services",
+        "/work",
+        "/blog",
+        "/contact",
+        "/privacy",
+        "/terms",
+        "/pricing",
+        "/tools/project-cost-estimator",
+        "/services/website-development",
+        "/services/web-application-development",
+        "/services/ecommerce-development",
+        "/services/mobile-app-development",
+        "/services/ui-ux-design",
+        "/services/ai-automation",
+        "/services/cloud-solutions",
+        "/services/digital-marketing",
+        "/work/rraynex",
+        "/work/strangerloop",
+        "/work/elysian-hitam",
+        "/work/tedx-hitam",
+        "/blog/website-development-cost",
+        "/blog/custom-website-vs-wordpress",
+        "/blog/choose-website-development-company",
+        "/blog/shopify-vs-custom-ecommerce",
+        "/blog/website-design-for-small-business",
+        "/blog/modern-website-design-conversion",
+        "/blog/web-application-development-guide",
+        "/blog/ai-website-design",
+        "/blog/react-vs-traditional-web-development",
+        "/blog/event-ticketing-requirements",
+        "/blog/website-redesign"
+      ],
+      "outgoing": [
+        "/",
+        "/services",
+        "/work",
+        "/blog",
+        "/contact",
+        "/pricing",
+        "/privacy",
+        "/terms"
+      ]
+    },
+    {
+      "path": "/contact",
+      "title": "Start a Project | ARKA Technospace",
+      "h1": "Let’s build something.",
+      "types": [
+        "WebPage",
+        "BreadcrumbList"
+      ],
+      "commercial": [],
+      "depth": 1,
+      "fragmentCount": 6,
+      "incoming": [
+        "/",
+        "/services",
+        "/work",
+        "/blog",
+        "/about",
+        "/privacy",
+        "/terms",
+        "/pricing",
+        "/tools/project-cost-estimator",
+        "/services/website-development",
+        "/services/web-application-development",
+        "/services/ecommerce-development",
+        "/services/mobile-app-development",
+        "/services/ui-ux-design",
+        "/services/ai-automation",
+        "/services/cloud-solutions",
+        "/services/digital-marketing",
+        "/work/rraynex",
+        "/work/strangerloop",
+        "/work/elysian-hitam",
+        "/work/tedx-hitam",
+        "/blog/website-development-cost",
+        "/blog/custom-website-vs-wordpress",
+        "/blog/choose-website-development-company",
+        "/blog/shopify-vs-custom-ecommerce",
+        "/blog/website-design-for-small-business",
+        "/blog/modern-website-design-conversion",
+        "/blog/web-application-development-guide",
+        "/blog/ai-website-design",
+        "/blog/react-vs-traditional-web-development",
+        "/blog/event-ticketing-requirements",
+        "/blog/website-redesign"
+      ],
+      "outgoing": [
+        "/",
+        "/services",
+        "/work",
+        "/blog",
+        "/about",
+        "/pricing",
+        "/privacy",
+        "/terms"
+      ]
+    },
+    {
+      "path": "/privacy",
+      "title": "Privacy Policy | ARKA Technospace",
+      "h1": "Privacy Policy",
+      "types": [
+        "WebPage",
+        "BreadcrumbList"
+      ],
+      "commercial": [],
+      "depth": 1,
+      "fragmentCount": 3,
+      "incoming": [
+        "/",
+        "/services",
+        "/work",
+        "/blog",
+        "/about",
+        "/contact",
+        "/terms",
+        "/pricing",
+        "/tools/project-cost-estimator",
+        "/services/website-development",
+        "/services/web-application-development",
+        "/services/ecommerce-development",
+        "/services/mobile-app-development",
+        "/services/ui-ux-design",
+        "/services/ai-automation",
+        "/services/cloud-solutions",
+        "/services/digital-marketing",
+        "/work/rraynex",
+        "/work/strangerloop",
+        "/work/elysian-hitam",
+        "/work/tedx-hitam",
+        "/blog/website-development-cost",
+        "/blog/custom-website-vs-wordpress",
+        "/blog/choose-website-development-company",
+        "/blog/shopify-vs-custom-ecommerce",
+        "/blog/website-design-for-small-business",
+        "/blog/modern-website-design-conversion",
+        "/blog/web-application-development-guide",
+        "/blog/ai-website-design",
+        "/blog/react-vs-traditional-web-development",
+        "/blog/event-ticketing-requirements",
+        "/blog/website-redesign"
+      ],
+      "outgoing": [
+        "/",
+        "/services",
+        "/work",
+        "/blog",
+        "/about",
+        "/contact",
+        "/pricing",
+        "/terms"
+      ]
+    },
+    {
+      "path": "/terms",
+      "title": "Terms and Conditions | ARKA Technospace",
+      "h1": "Terms and Conditions",
+      "types": [
+        "WebPage",
+        "BreadcrumbList"
+      ],
+      "commercial": [],
+      "depth": 1,
+      "fragmentCount": 3,
+      "incoming": [
+        "/",
+        "/services",
+        "/work",
+        "/blog",
+        "/about",
+        "/contact",
+        "/privacy",
+        "/pricing",
+        "/tools/project-cost-estimator",
+        "/services/website-development",
+        "/services/web-application-development",
+        "/services/ecommerce-development",
+        "/services/mobile-app-development",
+        "/services/ui-ux-design",
+        "/services/ai-automation",
+        "/services/cloud-solutions",
+        "/services/digital-marketing",
+        "/work/rraynex",
+        "/work/strangerloop",
+        "/work/elysian-hitam",
+        "/work/tedx-hitam",
+        "/blog/website-development-cost",
+        "/blog/custom-website-vs-wordpress",
+        "/blog/choose-website-development-company",
+        "/blog/shopify-vs-custom-ecommerce",
+        "/blog/website-design-for-small-business",
+        "/blog/modern-website-design-conversion",
+        "/blog/web-application-development-guide",
+        "/blog/ai-website-design",
+        "/blog/react-vs-traditional-web-development",
+        "/blog/event-ticketing-requirements",
+        "/blog/website-redesign"
+      ],
+      "outgoing": [
+        "/",
+        "/services",
+        "/work",
+        "/blog",
+        "/about",
+        "/contact",
+        "/pricing",
+        "/privacy"
+      ]
+    },
+    {
+      "path": "/pricing",
+      "title": "Website and Software Project Pricing | ARKA Technospace",
+      "h1": "What shapes your project cost?",
+      "types": [
+        "WebPage",
+        "BreadcrumbList"
+      ],
+      "commercial": [
+        "/tools/project-cost-estimator",
+        "/services/website-development",
+        "/services/web-application-development",
+        "/services/ecommerce-development",
+        "/contact#discovery"
+      ],
+      "depth": 1,
+      "fragmentCount": 6,
+      "incoming": [
+        "/",
+        "/services",
+        "/work",
+        "/blog",
+        "/about",
+        "/contact",
+        "/privacy",
+        "/terms",
+        "/tools/project-cost-estimator",
+        "/services/website-development",
+        "/services/web-application-development",
+        "/services/ecommerce-development",
+        "/services/mobile-app-development",
+        "/services/ui-ux-design",
+        "/services/ai-automation",
+        "/services/cloud-solutions",
+        "/services/digital-marketing",
+        "/work/rraynex",
+        "/work/strangerloop",
+        "/work/elysian-hitam",
+        "/work/tedx-hitam",
+        "/blog/website-development-cost",
+        "/blog/custom-website-vs-wordpress",
+        "/blog/choose-website-development-company",
+        "/blog/shopify-vs-custom-ecommerce",
+        "/blog/website-design-for-small-business",
+        "/blog/modern-website-design-conversion",
+        "/blog/web-application-development-guide",
+        "/blog/ai-website-design",
+        "/blog/react-vs-traditional-web-development",
+        "/blog/event-ticketing-requirements",
+        "/blog/website-redesign"
+      ],
+      "outgoing": [
+        "/",
+        "/services",
+        "/work",
+        "/blog",
+        "/about",
+        "/contact",
+        "/tools/project-cost-estimator",
+        "/blog/website-development-cost",
+        "/services/website-development",
+        "/services/web-application-development",
+        "/blog/event-ticketing-requirements",
+        "/services/ecommerce-development",
+        "/blog/choose-website-development-company",
+        "/privacy",
+        "/terms"
+      ]
+    },
+    {
+      "path": "/tools/project-cost-estimator",
+      "title": "Website and App Cost Estimator | ARKA Technospace",
+      "h1": "Project cost estimator",
+      "types": [
+        "WebPage",
+        "BreadcrumbList"
+      ],
+      "commercial": [
+        "/pricing",
+        "/services/website-development"
+      ],
+      "depth": 2,
+      "fragmentCount": 4,
+      "incoming": [
+        "/pricing",
+        "/services/website-development",
+        "/services/web-application-development",
+        "/services/ecommerce-development",
+        "/services/mobile-app-development",
+        "/services/ui-ux-design",
+        "/services/ai-automation",
+        "/services/cloud-solutions",
+        "/services/digital-marketing",
+        "/work/rraynex",
+        "/work/strangerloop",
+        "/work/elysian-hitam",
+        "/work/tedx-hitam",
+        "/blog/website-development-cost",
+        "/blog/custom-website-vs-wordpress",
+        "/blog/choose-website-development-company",
+        "/blog/shopify-vs-custom-ecommerce",
+        "/blog/website-design-for-small-business",
+        "/blog/modern-website-design-conversion",
+        "/blog/web-application-development-guide",
+        "/blog/ai-website-design",
+        "/blog/react-vs-traditional-web-development",
+        "/blog/event-ticketing-requirements",
+        "/blog/website-redesign"
+      ],
+      "outgoing": [
+        "/",
+        "/services",
+        "/work",
+        "/blog",
+        "/about",
+        "/contact",
+        "/pricing",
+        "/services/website-development",
+        "/privacy",
+        "/terms"
+      ]
+    },
+    {
+      "path": "/services/website-development",
+      "title": "Business Website Development | ARKA Technospace",
+      "h1": "Business Website Development",
+      "types": [
+        "WebPage",
+        "BreadcrumbList",
+        "Service"
+      ],
+      "commercial": [
+        "/services",
+        "/contact?service=website-development#discovery",
+        "/pricing",
+        "/tools/project-cost-estimator",
+        "/contact#discovery"
+      ],
+      "depth": 1,
+      "fragmentCount": 6,
+      "incoming": [
+        "/",
+        "/services",
+        "/pricing",
+        "/tools/project-cost-estimator",
+        "/work/rraynex",
+        "/blog/website-development-cost",
+        "/blog/custom-website-vs-wordpress",
+        "/blog/choose-website-development-company",
+        "/blog/website-design-for-small-business",
+        "/blog/website-redesign"
+      ],
+      "outgoing": [
+        "/",
+        "/services",
+        "/work",
+        "/blog",
+        "/about",
+        "/contact",
+        "/pricing",
+        "/tools/project-cost-estimator",
+        "/work/rraynex",
+        "/blog/website-development-cost",
+        "/blog/custom-website-vs-wordpress",
+        "/blog/choose-website-development-company",
+        "/blog/website-design-for-small-business",
+        "/blog/website-redesign",
+        "/privacy",
+        "/terms"
+      ]
+    },
+    {
+      "path": "/services/web-application-development",
+      "title": "Custom Web Application Development | ARKA Technospace",
+      "h1": "Custom Web Application Development",
+      "types": [
+        "WebPage",
+        "BreadcrumbList",
+        "Service"
+      ],
+      "commercial": [
+        "/services",
+        "/contact?service=web-application-development#discovery",
+        "/pricing",
+        "/tools/project-cost-estimator",
+        "/contact#discovery"
+      ],
+      "depth": 1,
+      "fragmentCount": 6,
+      "incoming": [
+        "/",
+        "/services",
+        "/work",
+        "/pricing",
+        "/work/strangerloop",
+        "/work/elysian-hitam",
+        "/work/tedx-hitam",
+        "/blog/web-application-development-guide",
+        "/blog/react-vs-traditional-web-development",
+        "/blog/event-ticketing-requirements"
+      ],
+      "outgoing": [
+        "/",
+        "/services",
+        "/work",
+        "/blog",
+        "/about",
+        "/contact",
+        "/pricing",
+        "/tools/project-cost-estimator",
+        "/work/strangerloop",
+        "/work/tedx-hitam",
+        "/work/elysian-hitam",
+        "/blog/web-application-development-guide",
+        "/blog/react-vs-traditional-web-development",
+        "/blog/event-ticketing-requirements",
+        "/privacy",
+        "/terms"
+      ]
+    },
+    {
+      "path": "/services/ecommerce-development",
+      "title": "E-commerce Website Development | ARKA Technospace",
+      "h1": "E-commerce Website Development",
+      "types": [
+        "WebPage",
+        "BreadcrumbList",
+        "Service"
+      ],
+      "commercial": [
+        "/services",
+        "/contact?service=ecommerce-development#discovery",
+        "/pricing",
+        "/tools/project-cost-estimator",
+        "/contact#discovery"
+      ],
+      "depth": 1,
+      "fragmentCount": 6,
+      "incoming": [
+        "/",
+        "/services",
+        "/pricing",
+        "/blog/shopify-vs-custom-ecommerce"
+      ],
+      "outgoing": [
+        "/",
+        "/services",
+        "/work",
+        "/blog",
+        "/about",
+        "/contact",
+        "/pricing",
+        "/tools/project-cost-estimator",
+        "/blog/shopify-vs-custom-ecommerce",
+        "/privacy",
+        "/terms"
+      ]
+    },
+    {
+      "path": "/services/mobile-app-development",
+      "title": "Mobile App Development | ARKA Technospace",
+      "h1": "Mobile App Development",
+      "types": [
+        "WebPage",
+        "BreadcrumbList",
+        "Service"
+      ],
+      "commercial": [
+        "/services",
+        "/contact?service=mobile-app-development#discovery",
+        "/pricing",
+        "/tools/project-cost-estimator",
+        "/contact#discovery"
+      ],
+      "depth": 1,
+      "fragmentCount": 3,
+      "incoming": [
+        "/",
+        "/services"
+      ],
+      "outgoing": [
+        "/",
+        "/services",
+        "/work",
+        "/blog",
+        "/about",
+        "/contact",
+        "/pricing",
+        "/tools/project-cost-estimator",
+        "/privacy",
+        "/terms"
+      ]
+    },
+    {
+      "path": "/services/ui-ux-design",
+      "title": "UI/UX Design | ARKA Technospace",
+      "h1": "UI/UX Design",
+      "types": [
+        "WebPage",
+        "BreadcrumbList",
+        "Service"
+      ],
+      "commercial": [
+        "/services",
+        "/contact?service=ui-ux-design#discovery",
+        "/pricing",
+        "/tools/project-cost-estimator",
+        "/contact#discovery"
+      ],
+      "depth": 1,
+      "fragmentCount": 3,
+      "incoming": [
+        "/",
+        "/services",
+        "/blog/modern-website-design-conversion"
+      ],
+      "outgoing": [
+        "/",
+        "/services",
+        "/work",
+        "/blog",
+        "/about",
+        "/contact",
+        "/pricing",
+        "/tools/project-cost-estimator",
+        "/blog/modern-website-design-conversion",
+        "/privacy",
+        "/terms"
+      ]
+    },
+    {
+      "path": "/services/ai-automation",
+      "title": "AI and Business Workflow Automation | ARKA Technospace",
+      "h1": "AI and Business Workflow Automation",
+      "types": [
+        "WebPage",
+        "BreadcrumbList",
+        "Service"
+      ],
+      "commercial": [
+        "/services",
+        "/contact?service=ai-automation#discovery",
+        "/pricing",
+        "/tools/project-cost-estimator",
+        "/contact#discovery"
+      ],
+      "depth": 1,
+      "fragmentCount": 6,
+      "incoming": [
+        "/",
+        "/services",
+        "/blog/ai-website-design"
+      ],
+      "outgoing": [
+        "/",
+        "/services",
+        "/work",
+        "/blog",
+        "/about",
+        "/contact",
+        "/pricing",
+        "/tools/project-cost-estimator",
+        "/work/elysian-hitam",
+        "/blog/ai-website-design",
+        "/privacy",
+        "/terms"
+      ]
+    },
+    {
+      "path": "/services/cloud-solutions",
+      "title": "Cloud Solutions | ARKA Technospace",
+      "h1": "Cloud Solutions",
+      "types": [
+        "WebPage",
+        "BreadcrumbList",
+        "Service"
+      ],
+      "commercial": [
+        "/services",
+        "/contact?service=cloud-solutions#discovery",
+        "/pricing",
+        "/tools/project-cost-estimator",
+        "/contact#discovery"
+      ],
+      "depth": 1,
+      "fragmentCount": 3,
+      "incoming": [
+        "/",
+        "/services"
+      ],
+      "outgoing": [
+        "/",
+        "/services",
+        "/work",
+        "/blog",
+        "/about",
+        "/contact",
+        "/pricing",
+        "/tools/project-cost-estimator",
+        "/privacy",
+        "/terms"
+      ]
+    },
+    {
+      "path": "/services/digital-marketing",
+      "title": "Digital Growth and SEO | ARKA Technospace",
+      "h1": "Digital Growth and SEO",
+      "types": [
+        "WebPage",
+        "BreadcrumbList",
+        "Service"
+      ],
+      "commercial": [
+        "/services",
+        "/contact?service=digital-marketing#discovery",
+        "/pricing",
+        "/tools/project-cost-estimator",
+        "/contact#discovery"
+      ],
+      "depth": 1,
+      "fragmentCount": 3,
+      "incoming": [
+        "/",
+        "/services"
+      ],
+      "outgoing": [
+        "/",
+        "/services",
+        "/work",
+        "/blog",
+        "/about",
+        "/contact",
+        "/pricing",
+        "/tools/project-cost-estimator",
+        "/privacy",
+        "/terms"
+      ]
+    },
+    {
+      "path": "/work/rraynex",
+      "title": "Rraynex Pharmaceuticals Case Study | ARKA Technospace",
+      "h1": "Rraynex Pharmaceuticals",
+      "types": [
+        "WebPage",
+        "BreadcrumbList"
+      ],
+      "commercial": [
+        "/services/website-development",
+        "/tools/project-cost-estimator",
+        "/contact#discovery"
+      ],
+      "depth": 1,
+      "fragmentCount": 3,
+      "incoming": [
+        "/",
+        "/work",
+        "/services/website-development"
+      ],
+      "outgoing": [
+        "/",
+        "/services",
+        "/work",
+        "/blog",
+        "/about",
+        "/contact",
+        "/services/website-development",
+        "/tools/project-cost-estimator",
+        "/blog/website-design-for-small-business",
+        "/pricing",
+        "/privacy",
+        "/terms"
+      ]
+    },
+    {
+      "path": "/work/strangerloop",
+      "title": "StrangerLoop Case Study | ARKA Technospace",
+      "h1": "StrangerLoop",
+      "types": [
+        "WebPage",
+        "BreadcrumbList"
+      ],
+      "commercial": [
+        "/services/web-application-development",
+        "/tools/project-cost-estimator",
+        "/contact#discovery"
+      ],
+      "depth": 1,
+      "fragmentCount": 3,
+      "incoming": [
+        "/",
+        "/work",
+        "/services/web-application-development",
+        "/blog/react-vs-traditional-web-development"
+      ],
+      "outgoing": [
+        "/",
+        "/services",
+        "/work",
+        "/blog",
+        "/about",
+        "/contact",
+        "/services/web-application-development",
+        "/tools/project-cost-estimator",
+        "/blog/web-application-development-guide",
+        "/pricing",
+        "/privacy",
+        "/terms"
+      ]
+    },
+    {
+      "path": "/work/elysian-hitam",
+      "title": "Elysian HITAM Case Study | ARKA Technospace",
+      "h1": "Elysian HITAM",
+      "types": [
+        "WebPage",
+        "BreadcrumbList"
+      ],
+      "commercial": [
+        "/services/web-application-development",
+        "/tools/project-cost-estimator",
+        "/contact#discovery"
+      ],
+      "depth": 1,
+      "fragmentCount": 3,
+      "incoming": [
+        "/",
+        "/work",
+        "/services/web-application-development",
+        "/services/ai-automation",
+        "/blog/web-application-development-guide",
+        "/blog/event-ticketing-requirements"
+      ],
+      "outgoing": [
+        "/",
+        "/services",
+        "/work",
+        "/blog",
+        "/about",
+        "/contact",
+        "/services/web-application-development",
+        "/tools/project-cost-estimator",
+        "/blog/event-ticketing-requirements",
+        "/pricing",
+        "/privacy",
+        "/terms"
+      ]
+    },
+    {
+      "path": "/work/tedx-hitam",
+      "title": "TEDxHITAM Case Study | ARKA Technospace",
+      "h1": "TEDxHITAM",
+      "types": [
+        "WebPage",
+        "BreadcrumbList"
+      ],
+      "commercial": [
+        "/services/web-application-development",
+        "/tools/project-cost-estimator",
+        "/contact#discovery"
+      ],
+      "depth": 1,
+      "fragmentCount": 3,
+      "incoming": [
+        "/",
+        "/work",
+        "/services/web-application-development",
+        "/blog/event-ticketing-requirements"
+      ],
+      "outgoing": [
+        "/",
+        "/services",
+        "/work",
+        "/blog",
+        "/about",
+        "/contact",
+        "/services/web-application-development",
+        "/tools/project-cost-estimator",
+        "/blog/event-ticketing-requirements",
+        "/pricing",
+        "/privacy",
+        "/terms"
+      ]
+    },
+    {
+      "path": "/blog/website-development-cost",
+      "title": "Website Development Cost in India: A Scope-Based Guide | ARKA Technospace",
+      "h1": "How Much Does It Cost to Build a Website?",
+      "types": [
+        "WebPage",
+        "BreadcrumbList",
+        "BlogPosting"
+      ],
+      "commercial": [
+        "/services/website-development",
+        "/pricing",
+        "/tools/project-cost-estimator",
+        "/contact#discovery"
+      ],
+      "depth": 2,
+      "fragmentCount": 10,
+      "incoming": [
+        "/blog",
+        "/pricing",
+        "/services/website-development",
+        "/blog/custom-website-vs-wordpress",
+        "/blog/choose-website-development-company",
+        "/blog/shopify-vs-custom-ecommerce",
+        "/blog/website-design-for-small-business",
+        "/blog/website-redesign"
+      ],
+      "outgoing": [
+        "/",
+        "/services",
+        "/work",
+        "/blog",
+        "/about",
+        "/contact",
+        "/blog/choose-website-development-company",
+        "/blog/website-design-for-small-business",
+        "/services/website-development",
+        "/pricing",
+        "/tools/project-cost-estimator",
+        "/privacy",
+        "/terms"
+      ]
+    },
+    {
+      "path": "/blog/custom-website-vs-wordpress",
+      "title": "Custom Website Development vs WordPress: How to Choose | ARKA Technospace",
+      "h1": "Custom Website Development vs WordPress",
+      "types": [
+        "WebPage",
+        "BreadcrumbList",
+        "BlogPosting"
+      ],
+      "commercial": [
+        "/services/website-development",
+        "/pricing",
+        "/tools/project-cost-estimator",
+        "/contact#discovery"
+      ],
+      "depth": 2,
+      "fragmentCount": 9,
+      "incoming": [
+        "/blog",
+        "/services/website-development",
+        "/blog/ai-website-design",
+        "/blog/react-vs-traditional-web-development"
+      ],
+      "outgoing": [
+        "/",
+        "/services",
+        "/work",
+        "/blog",
+        "/about",
+        "/contact",
+        "/blog/website-development-cost",
+        "/blog/react-vs-traditional-web-development",
+        "/services/website-development",
+        "/pricing",
+        "/tools/project-cost-estimator",
+        "/privacy",
+        "/terms"
+      ]
+    },
+    {
+      "path": "/blog/choose-website-development-company",
+      "title": "How to Choose a Website Development Company | ARKA Technospace",
+      "h1": "How to Choose the Right Website Development Company",
+      "types": [
+        "WebPage",
+        "BreadcrumbList",
+        "BlogPosting"
+      ],
+      "commercial": [
+        "/services/website-development",
+        "/pricing",
+        "/tools/project-cost-estimator",
+        "/contact#discovery"
+      ],
+      "depth": 2,
+      "fragmentCount": 9,
+      "incoming": [
+        "/blog",
+        "/pricing",
+        "/services/website-development",
+        "/blog/website-development-cost",
+        "/blog/web-application-development-guide",
+        "/blog/event-ticketing-requirements"
+      ],
+      "outgoing": [
+        "/",
+        "/services",
+        "/work",
+        "/blog",
+        "/about",
+        "/contact",
+        "/blog/website-development-cost",
+        "/services/website-development",
+        "/pricing",
+        "/tools/project-cost-estimator",
+        "/blog/website-redesign",
+        "/privacy",
+        "/terms"
+      ]
+    },
+    {
+      "path": "/blog/shopify-vs-custom-ecommerce",
+      "title": "Shopify vs Custom E-commerce Development: Which Fits? | ARKA Technospace",
+      "h1": "Shopify vs Custom E-commerce Development",
+      "types": [
+        "WebPage",
+        "BreadcrumbList",
+        "BlogPosting"
+      ],
+      "commercial": [
+        "/services/ecommerce-development",
+        "/pricing",
+        "/tools/project-cost-estimator",
+        "/contact#discovery"
+      ],
+      "depth": 2,
+      "fragmentCount": 10,
+      "incoming": [
+        "/blog",
+        "/services/ecommerce-development"
+      ],
+      "outgoing": [
+        "/",
+        "/services",
+        "/work",
+        "/blog",
+        "/about",
+        "/contact",
+        "/services/ecommerce-development",
+        "/pricing",
+        "/tools/project-cost-estimator",
+        "/blog/website-development-cost",
+        "/blog/web-application-development-guide",
+        "/privacy",
+        "/terms"
+      ]
+    },
+    {
+      "path": "/blog/website-design-for-small-business",
+      "title": "Website Design for Small Businesses: Pages and Priorities | ARKA Technospace",
+      "h1": "Website Design for Small Businesses",
+      "types": [
+        "WebPage",
+        "BreadcrumbList",
+        "BlogPosting"
+      ],
+      "commercial": [
+        "/services/website-development",
+        "/pricing",
+        "/tools/project-cost-estimator",
+        "/contact#discovery"
+      ],
+      "depth": 2,
+      "fragmentCount": 9,
+      "incoming": [
+        "/blog",
+        "/services/website-development",
+        "/work/rraynex",
+        "/blog/website-development-cost",
+        "/blog/modern-website-design-conversion"
+      ],
+      "outgoing": [
+        "/",
+        "/services",
+        "/work",
+        "/blog",
+        "/about",
+        "/contact",
+        "/blog/website-development-cost",
+        "/blog/modern-website-design-conversion",
+        "/services/website-development",
+        "/pricing",
+        "/tools/project-cost-estimator",
+        "/privacy",
+        "/terms"
+      ]
+    },
+    {
+      "path": "/blog/modern-website-design-conversion",
+      "title": "Modern Website Design That Turns Visits Into Enquiries | ARKA Technospace",
+      "h1": "What Makes a Modern Website Convert Visitors Into Customers?",
+      "types": [
+        "WebPage",
+        "BreadcrumbList",
+        "BlogPosting"
+      ],
+      "commercial": [
+        "/services/ui-ux-design",
+        "/pricing",
+        "/tools/project-cost-estimator",
+        "/contact#discovery"
+      ],
+      "depth": 2,
+      "fragmentCount": 9,
+      "incoming": [
+        "/blog",
+        "/services/ui-ux-design",
+        "/blog/website-design-for-small-business",
+        "/blog/ai-website-design",
+        "/blog/website-redesign"
+      ],
+      "outgoing": [
+        "/",
+        "/services",
+        "/work",
+        "/blog",
+        "/about",
+        "/contact",
+        "/blog/website-redesign",
+        "/services/ui-ux-design",
+        "/pricing",
+        "/tools/project-cost-estimator",
+        "/blog/website-design-for-small-business",
+        "/privacy",
+        "/terms"
+      ]
+    },
+    {
+      "path": "/blog/web-application-development-guide",
+      "title": "Web Application Development: Process, Costs and Technology | ARKA Technospace",
+      "h1": "Web Application Development: Process, Costs and Technologies",
+      "types": [
+        "WebPage",
+        "BreadcrumbList",
+        "BlogPosting"
+      ],
+      "commercial": [
+        "/services/web-application-development",
+        "/pricing",
+        "/tools/project-cost-estimator",
+        "/contact#discovery"
+      ],
+      "depth": 2,
+      "fragmentCount": 10,
+      "incoming": [
+        "/blog",
+        "/services/web-application-development",
+        "/work/strangerloop",
+        "/blog/shopify-vs-custom-ecommerce",
+        "/blog/react-vs-traditional-web-development",
+        "/blog/event-ticketing-requirements"
+      ],
+      "outgoing": [
+        "/",
+        "/services",
+        "/work",
+        "/blog",
+        "/about",
+        "/contact",
+        "/work/elysian-hitam",
+        "/blog/event-ticketing-requirements",
+        "/blog/react-vs-traditional-web-development",
+        "/services/web-application-development",
+        "/pricing",
+        "/tools/project-cost-estimator",
+        "/blog/choose-website-development-company",
+        "/privacy",
+        "/terms"
+      ]
+    },
+    {
+      "path": "/blog/ai-website-design",
+      "title": "AI Website Design: Where It Helps and What to Review | ARKA Technospace",
+      "h1": "How AI Is Changing Website Design and Development",
+      "types": [
+        "WebPage",
+        "BreadcrumbList",
+        "BlogPosting"
+      ],
+      "commercial": [
+        "/services/ai-automation",
+        "/pricing",
+        "/tools/project-cost-estimator",
+        "/contact#discovery"
+      ],
+      "depth": 2,
+      "fragmentCount": 9,
+      "incoming": [
+        "/blog",
+        "/services/ai-automation"
+      ],
+      "outgoing": [
+        "/",
+        "/services",
+        "/work",
+        "/blog",
+        "/about",
+        "/contact",
+        "/blog/custom-website-vs-wordpress",
+        "/services/ai-automation",
+        "/pricing",
+        "/tools/project-cost-estimator",
+        "/blog/modern-website-design-conversion",
+        "/privacy",
+        "/terms"
+      ]
+    },
+    {
+      "path": "/blog/react-vs-traditional-web-development",
+      "title": "React vs Traditional Web Development: How to Choose | ARKA Technospace",
+      "h1": "React vs Traditional Web Development: What Should Businesses Choose?",
+      "types": [
+        "WebPage",
+        "BreadcrumbList",
+        "BlogPosting"
+      ],
+      "commercial": [
+        "/services/web-application-development",
+        "/pricing",
+        "/tools/project-cost-estimator",
+        "/contact#discovery"
+      ],
+      "depth": 2,
+      "fragmentCount": 9,
+      "incoming": [
+        "/blog",
+        "/services/web-application-development",
+        "/blog/custom-website-vs-wordpress",
+        "/blog/web-application-development-guide"
+      ],
+      "outgoing": [
+        "/",
+        "/services",
+        "/work",
+        "/blog",
+        "/about",
+        "/contact",
+        "/work/strangerloop",
+        "/blog/web-application-development-guide",
+        "/services/web-application-development",
+        "/pricing",
+        "/tools/project-cost-estimator",
+        "/blog/custom-website-vs-wordpress",
+        "/privacy",
+        "/terms"
+      ]
+    },
+    {
+      "path": "/blog/event-ticketing-requirements",
+      "title": "Event Ticketing and Seat Booking Requirements | ARKA Technospace",
+      "h1": "Event Ticketing and Seat Booking Requirements Checklist",
+      "types": [
+        "WebPage",
+        "BreadcrumbList",
+        "BlogPosting"
+      ],
+      "commercial": [
+        "/services/web-application-development",
+        "/pricing",
+        "/tools/project-cost-estimator",
+        "/contact#discovery"
+      ],
+      "depth": 2,
+      "fragmentCount": 9,
+      "incoming": [
+        "/work",
+        "/blog",
+        "/pricing",
+        "/services/web-application-development",
+        "/work/elysian-hitam",
+        "/work/tedx-hitam",
+        "/blog/web-application-development-guide"
+      ],
+      "outgoing": [
+        "/",
+        "/services",
+        "/work",
+        "/blog",
+        "/about",
+        "/contact",
+        "/work/tedx-hitam",
+        "/work/elysian-hitam",
+        "/blog/web-application-development-guide",
+        "/services/web-application-development",
+        "/pricing",
+        "/tools/project-cost-estimator",
+        "/blog/choose-website-development-company",
+        "/privacy",
+        "/terms"
+      ]
+    },
+    {
+      "path": "/blog/website-redesign",
+      "title": "Website Redesign: Signs, Scope and a Safe Launch Plan | ARKA Technospace",
+      "h1": "Website Redesign: Signs Your Business Needs a New Website",
+      "types": [
+        "WebPage",
+        "BreadcrumbList",
+        "BlogPosting"
+      ],
+      "commercial": [
+        "/services/website-development",
+        "/pricing",
+        "/tools/project-cost-estimator",
+        "/contact#discovery"
+      ],
+      "depth": 2,
+      "fragmentCount": 9,
+      "incoming": [
+        "/blog",
+        "/services/website-development",
+        "/blog/choose-website-development-company",
+        "/blog/modern-website-design-conversion"
+      ],
+      "outgoing": [
+        "/",
+        "/services",
+        "/work",
+        "/blog",
+        "/about",
+        "/contact",
+        "/blog/website-development-cost",
+        "/blog/modern-website-design-conversion",
+        "/services/website-development",
+        "/pricing",
+        "/tools/project-cost-estimator",
+        "/privacy",
+        "/terms"
+      ]
+    }
+  ]
+}

@@ -1,3 +1,5 @@
+import { Suspense } from "react";
+import { ContactBrief } from "./ContactBrief";
 import { ProjectDiscovery } from "@/components/discovery/ProjectDiscovery";
 import { InnerHero } from "@/components/common/InnerPage";
 import { ContactLinks } from "@/components/common/ContactLinks";
@@ -11,6 +13,6 @@ export default function ContactPage() {
     <InnerHero crumbs={[{ label: "Contact", href: "/contact" }]} title="Let’s build something." description={description}>
       <ContactLinks />
     </InnerHero>
-    <ProjectDiscovery />
+    <Suspense fallback={<ProjectDiscovery />}><ContactBrief /></Suspense>
   </>;
 }

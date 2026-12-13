@@ -4,6 +4,8 @@ import { Footer } from "@/components/layout/Footer";
 import { site } from "@/lib/site";
 import localFont from "next/font/local";
 import Script from "next/script";
+import { publicPages } from "@/lib/seo/routes";
+import { RouteMetrics } from "@/components/common/RouteMetrics";
 import "./globals.css";
 
 const display = localFont({ src: "../../node_modules/@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2", weight: "300 700", variable: "--font-display", display: "swap" });
@@ -36,6 +38,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           })();`}
         </Script>
         <a className="skip-link" href="#main-content">Skip to content</a>
+        <RouteMetrics paths={publicPages.map(page => page.path)} />
         <Navbar />
         <main id="main-content">{children}</main>
         <Footer />

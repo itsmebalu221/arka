@@ -6,30 +6,18 @@ import { HeroSection } from "@/components/hero/HeroSection";
 import { Portfolio } from "@/components/portfolio/Portfolio";
 import { PrinciplesSection, ProcessSection, ProjectCTA } from "@/components/sections/StudioSections";
 import { ServicesGrid } from "@/components/services/ServicesGrid";
-import { absoluteUrl, pageMetadata } from "@/lib/seo/metadata";
-import { site } from "@/lib/site";
+import { organization, webPage, website } from "@/lib/seo/schema";
+import { pageMetadata } from "@/lib/seo/metadata";
+import { preload } from "react-dom";
 
 export const metadata = pageMetadata("ARKA Technospace | Software Development Studio", "ARKA Technospace builds business websites, custom web applications, and workflow automation. Explore our projects and discuss what you need to build.", "/");
 
 export default function Home() {
+  preload("/images/hero-stardust.webp", { as: "image", fetchPriority: "high" });
   return <>
-    <JsonLd data={{
-      "@context": "https://schema.org",
-      "@type": "Organization",
-      "@id": absoluteUrl("/#organization"),
-      name: site.name,
-      url: absoluteUrl("/"),
-      logo: absoluteUrl("/logos/arka.webp"),
-      sameAs: site.socials.flatMap(({ href }) => href?.startsWith("https://") ? [href] : []),
-    }} />
-    <JsonLd data={{
-      "@context": "https://schema.org",
-      "@type": "WebSite",
-      "@id": absoluteUrl("/#website"),
-      name: site.name,
-      url: absoluteUrl("/"),
-      publisher: { "@id": absoluteUrl("/#organization") },
-    }} />
+    <JsonLd data={organization} />
+    <JsonLd data={website} />
+    <JsonLd data={webPage("/", "Software Development Studio", metadata.description!)} />
     <HeroSection />
     <section className="studio-overview" id="studio" aria-labelledby="studio-title">
       <Reveal className="shell studio-overview-inner">
@@ -37,6 +25,7 @@ export default function Home() {
         <div>
           <p>We bring design and engineering together to plan, build and launch software. Start with the work your customers or staff need to do, then agree on what the site or application should deliver.</p>
           <Action href="/about" variant="text">Meet ARKA Technospace</Action>
+          <div><Action href="/pricing" variant="text">Plan your project budget</Action></div>
         </div>
       </Reveal>
     </section>

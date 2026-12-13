@@ -39,6 +39,7 @@ export default async function ProjectPage({ params }: Props) {
           <p className="project-domain">{project.domain}</p>
           <div className="project-references">
             <Action href={`/services/${project.service}`} variant="text">Discuss a similar project</Action>
+            <Action href="/tools/project-cost-estimator" variant="text">Scope your own project</Action>
             {project.guide && <Action href={project.guide.href} variant="text">{project.guide.label}</Action>}
           </div>
         </div>

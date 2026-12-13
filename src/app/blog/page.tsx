@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import { Action } from "@/components/common/Action";
 import { InnerHero } from "@/components/common/InnerPage";
 import { articleCover, articlePath, blogArticles, blogCategories } from "@/data/blog/catalog";
 import { pageMetadata } from "@/lib/seo/metadata";
@@ -16,7 +17,9 @@ export default function BlogPage() {
 
   return (
     <div className="blog">
-      <InnerHero crumbs={[{ label: "Blog", href: "/blog" }]} title="The ARKA Blog" description={description} />
+      <InnerHero crumbs={[{ label: "Blog", href: "/blog" }]} title="The ARKA Blog" description={description}>
+        <Action variant="text" href="/pricing">Compare project costs</Action>
+      </InnerHero>
       <div className="shell blog-index">
         <article className="blog-featured">
           <Link className="blog-feature-link" href={articlePath(featured.slug)}>

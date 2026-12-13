@@ -1,0 +1,20 @@
+company,url,viewport,inline_breakpoints,responsive_images,html_assets,sample_html_bytes,phone_render
+Kode Studio,https://kodestudio.in/,"width=device-width, initial-scale=1.0",0,0,21,125416,not tested
+Tech77,https://tech77.in/,"width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=5, user-scalable=yes, viewport-fit=cover",0,0,11,57214,not tested
+CloudMyle,https://cloudmyle.com/,"width=device-width, initial-scale=1",0,79,103,167015,not tested
+Simform,https://www.simform.com/,"width=device-width, initial-scale=1.0",2,38,124,240277,not tested
+eSparkBiz,https://www.esparkinfo.com/,"width=device-width, initial-scale=1",90,0,176,1766708,not tested
+Radixweb,https://radixweb.com/,"width=device-width, initial-scale=1.0",0,0,2,15712,not tested
+MindInventory,https://www.mindinventory.com/,width=device-width,306,4,168,383419,not tested
+Space-O,https://www.spaceotechnologies.com/,"width=device-width, initial-scale=1",110,0,131,336958,not tested
+Netguru,https://www.netguru.com/,"width=device-width, initial-scale=1",8,48,77,289109,not tested
+thoughtbot,https://thoughtbot.com/,"width=device-width, initial-scale=1, shrink-to-fit=no",0,0,41,96130,not tested
+Chop Dawg,https://www.chopdawg.com/,"width=device-width, initial-scale=1.0",3,128,455,1908905,not tested
+Goji Labs,https://gojilabs.com/,"width=device-width, initial-scale=1",6,32,223,343689,not tested
+Cleveroad,https://www.cleveroad.com/,"width=device-width, initial-scale=1, shrink-to-fit=no",759,23,97,928847,not tested
+Digital Gravity,https://www.digitalgravity.ae/,"width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=2",2,1,249,317219,not tested
+Branex,https://www.branex.ae/,"width=device-width, initial-scale=1",0,0,150,244196,not tested
+Appinventiv,https://appinventiv.com/,"width=device-width, initial-scale=1.0",204,19,600,738827,not tested
+Fingent,https://www.fingent.com/,"width=device-width, initial-scale=1",49,6,251,490047,not tested
+Apptunix,https://www.apptunix.com/,"width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, shrink-to-fit=no",116,0,277,495122,not tested
+TekRevol,https://www.tekrevol.com/,"width=device-width, initial-scale=1.0",19,1,109,250144,not tested

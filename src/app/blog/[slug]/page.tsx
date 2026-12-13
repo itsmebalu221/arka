@@ -7,7 +7,8 @@ import { InnerHero, JsonLd } from "@/components/common/InnerPage";
 import { articleCover, articlePath, blogArticles, blogCategories } from "@/data/blog/catalog";
 import { articleContent } from "@/data/blog/content";
 import { services } from "@/data/services";
-import { absoluteUrl, pageMetadata } from "@/lib/seo/metadata";
+import { pageMetadata } from "@/lib/seo/metadata";
+import { blogSchema } from "@/lib/seo/schema";
 import { site } from "@/lib/site";
 import "../blog.css";
 
@@ -35,7 +36,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     openGraph: {
       ...base.openGraph,
       type: "article",
-      modifiedTime: article.reviewedOn,
+      modifiedTime: article.modifiedOn,
+      publishedTime: article.publishedOn,
       section: blogCategories[article.category],
       images: [{ url: cover, width: 1200, height: 630, alt: article.coverAlt }],
     },
@@ -57,27 +59,14 @@ export default async function BlogArticlePage({ params }: Props) {
   const cover = articleCover(article.slug);
   const service = services.find(item => item.slug === article.service);
   const related = blogArticles.filter(item => article.related.some(slug => slug === item.slug));
-  const organization = { "@type": "Organization", name: site.name, url: site.origin };
+
 
   return (
     <article className="blog blog-article">
       <InnerHero crumbs={[{ label: "Blog", href: "/blog" }, { label: article.title, href: path }]} label={blogCategories[article.category]} title={article.title} description={article.description}>
-        <p className="article-byline">ARKA Technospace <span aria-hidden="true">·</span> Reviewed <time dateTime={article.reviewedOn}>{formatDate.format(new Date(article.reviewedOn))}</time></p>
+        <p className="article-byline">{article.author?.name ?? site.name} <span aria-hidden="true">·</span> Reviewed <time dateTime={article.reviewedOn}>{formatDate.format(new Date(article.reviewedOn))}</time></p>
       </InnerHero>
-      <JsonLd data={{
-        "@context": "https://schema.org",
-        "@type": "BlogPosting",
-        headline: article.title,
-        description: article.description,
-        image: { "@type": "ImageObject", url: absoluteUrl(cover), width: 1200, height: 630 },
-        url: absoluteUrl(path),
-        mainEntityOfPage: absoluteUrl(path),
-        dateModified: article.reviewedOn,
-        author: organization,
-        publisher: organization,
-        articleSection: blogCategories[article.category],
-        inLanguage: "en",
-      }} />
+      <JsonLd data={blogSchema(path, article, cover, blogCategories[article.category])} />
       <div className="shell article-shell">
         <Image className="article-cover" src={cover} alt={article.coverAlt} width={1200} height={630} preload sizes="(max-width: 650px) 92vw, (max-width: 1050px) 88vw, 1000px" />
         <div className="article-layout">
@@ -105,9 +94,12 @@ export default async function BlogArticlePage({ params }: Props) {
                 </div>
               ))}
             </section>
+            {article.sources?.length ? <section><h2>Sources</h2><ul>{article.sources.map(source =>
+              <li key={source.url}><a href={source.url}>{source.title}</a></li>)}</ul></section> : null}
             <section className="article-cta">
               <h2>Planning a project?</h2>
               {service && <p>Explore <Link href={`/services/${service.slug}`}>{service.name.toLowerCase()}</Link> with ARKA Technospace.</p>}
+              <p><Link href="/pricing">Compare build and running costs</Link> or <Link href="/tools/project-cost-estimator">prepare a project scope</Link>.</p>
               <Action href="/contact#discovery">{article.cta}</Action>
             </section>
             <section className="article-related">

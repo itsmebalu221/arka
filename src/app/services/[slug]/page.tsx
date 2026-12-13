@@ -6,7 +6,8 @@ import { articlePath, blogArticles } from "@/data/blog/catalog";
 import { projects } from "@/data/projects";
 import { services } from "@/data/services";
 import { serviceBuyerContent } from "@/data/service-buyers";
-import { absoluteUrl, pageMetadata } from "@/lib/seo/metadata";
+import { serviceSchema } from "@/lib/seo/schema";
+import { pageMetadata } from "@/lib/seo/metadata";
 import { site } from "@/lib/site";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -39,20 +40,24 @@ export default async function ServicePage({ params }: Props) {
   const guides = blogArticles.filter(article => article.service === service.slug);
   return <>
     <InnerHero crumbs={[{ label: "Services", href: "/services" }, { label: title, href }]} title={title} description={service.description}>
-      <Action href="/contact#discovery">{buyer ? "Request a consultation" : "Tell us about your project"}</Action>
+      <Action href={`/contact?service=${service.slug}#discovery`}>{buyer ? "Request a consultation" : "Tell us about your project"}</Action>
       {buyer && <nav className="service-topic-nav" aria-label="On this page">
         <ul>
           {buyer.topics.map(({ id, heading }) => <li key={id}><a href={`#${id}`}>{heading}</a></li>)}
         </ul>
       </nav>}
     </InnerHero>
-    <JsonLd data={{ "@context": "https://schema.org", "@type": "Service", name: title, serviceType: title, description: service.description, url: absoluteUrl(href), provider: { "@id": absoluteUrl("/#organization") } }} />
+    <JsonLd data={serviceSchema(href, title, service.description)} />
     <section className="section section--inner">
       <div className="shell detail-layout">
         <div>
           <p className="eyebrow">How we help</p>
           <h2>What we can build together.</h2>
           <p>{service.scope}</p>
+          <div className="project-references">
+            <Action href="/pricing" variant="text">Compare project costs</Action>
+            <Action href="/tools/project-cost-estimator" variant="text">Prepare a scope for a quote</Action>
+          </div>
           {buyer?.project && related && <p>{buyer.project.context}</p>}
           {related && <Action href={`/work/${related.slug}`} variant="text">View the {related.name} case study</Action>}
           {service.slug === "web-application-development" && <div className="project-references">

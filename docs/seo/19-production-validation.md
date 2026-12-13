@@ -1,0 +1,11 @@
+# Release validation · 13 December 2026
+
+**VERIFIED — existing public site only.** [Sitemap](https://arkaonline.live/sitemap.xml) returned 200 application/xml with 31 unique public URLs. [Inventory](research/live-inventory.csv) records 31 direct 200 responses with unique titles, descriptions and H1s and normalized self-canonicals. A deliberately unlisted path /audit-unlisted-page-20261213 returned 404.
+
+[24 probes](research/live-redirects.csv) covered / and /robots.txt under HTTP and HTTPS, apex and www, with ordinary browser, simulated Googlebot Smartphone and simulated Google Inspection Tool headers. HTTPS apex returned 200, HTTP apex and HTTPS www took one 308, HTTP www took two 308s via HTTPS www. No restrictive response header. All final robots bodies shared a hash and the apex sitemap declaration. These requests cannot authenticate a real Google fetch. No live denial reproduced. No change to crawler policy.
+
+The authenticated Vercel project read returned Next.js, default build command, authentication except custom domains, no password or trusted-IP restrictions. The active firewall configuration endpoint returned 404, which alone cannot certify all managed bot protections. Keep protections on. Recheck current rules, bot settings and request logs when correlating a real affected URL. The earlier investigation and historical logs are in [the incident report](robots-incident-2026-12-09.md).
+
+**VERIFIED — local production mode.** Build HTML, sitemap and browser tests ran on 33 pages including /pricing and /tools/project-cost-estimator. [Internal graph](12-internal-linking-report.md). The API acceptance and failure paths used mocks, no real lead sent. No authorization for deploying this candidate. No public claims about these two URLs, Google indexing, GTM delivery, lead volume or ranking changes.
+
+After approval, check Git integration and build status, prod authentication and host redirects. Retest with public GETs for /robots.txt, /sitemap.xml, every sitemap path and an unknown path. Confirm 33 URLs only if nothing else has changed. Check social image loads, titles, one canonical and H1, query-independent contact canonical, prices disabled unless approved, keyboard estimator and form review. Check the owner reports in [20](20-pending-owner-actions.md).

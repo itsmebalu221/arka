@@ -15,6 +15,8 @@ export default function PrivacyPage() {
       <p>Formspree processes submissions on our behalf. You can learn more in <a href="https://formspree.io/legal/privacy-policy/">Formspree’s privacy policy</a>.</p>
       <h2>Browser storage</h2>
       <p>Draft answers stay in the page until the enquiry is sent or you reload or leave. The enquiry form does not save answers to browser storage.</p>
+      <h2>Site measurement</h2>
+      <p>We use Google Tag Manager to measure visits, project planning, contact clicks and successful submissions. Our events include a public landing path and a broad referral category. We leave out contact details, form answers and estimator selections.</p>
       <h2>Contact</h2>
       <p>Questions about your submission can be sent to <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>.</p>
     </div>

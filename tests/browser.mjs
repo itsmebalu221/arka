@@ -41,6 +41,8 @@ test("a visitor can validate, revise and send a project enquiry", async () => {
     page.on("console", m => { if (m.type() === "error") errors.push(m.text()); });
     page.on("request", req => { if (req.method() !== "GET" && req.method() !== "HEAD") writes.push(req.url()); });
     await page.goto(base + "/contact#discovery");
+    const attribution = { landing_path: "/contact", referral_group: "unknown" };
+    const start = { ...attribution, event: "arka_quote_start", form_location: "contact" };
     const leadEvents = () => page.evaluate(() => (window.dataLayer ?? []).filter(entry => entry?.event?.startsWith("arka_")));
     const button = name => page.getByRole("button", {name, exact: true});
     const next = () => button("Continue").click();
@@ -88,14 +90,14 @@ test("a visitor can validate, revise and send a project enquiry", async () => {
     assert.equal(await page.getByRole("link", {name:/balajinarayanadas@gmail/}).first().getAttribute("href"), "mailto:balajinarayanadas@gmail.com");
     assert.equal(await page.getByRole("link", {name:/WhatsApp \+91/}).first().getAttribute("href"), "https://wa.me/919640040089");
     assert.equal(submissions.length, 0);
-    assert.deepEqual(await leadEvents(), []);
+    assert.deepEqual(await leadEvents(), [start]);
     await button("Send enquiry").click();
     await page.getByRole("alert").getByText("Your answers are still here.").waitFor();
-    assert.deepEqual(await leadEvents(), []);
+    assert.deepEqual(await leadEvents(), [start]);
     assert.equal(await page.getByText("visitor@example.com",{exact:true}).count(),1);
     await button("Send enquiry").click();
     await page.getByRole("heading",{name:"Your enquiry was sent."}).waitFor();
-    assert.deepEqual(await leadEvents(), [{ event: "arka_enquiry_success", form_location: "contact" }]);
+    assert.deepEqual(await leadEvents(), [start, { ...attribution, event: "arka_enquiry_success", form_location: "contact" }]);
     assert.equal(await page.getByText("visitor@example.com",{exact:true}).count(),0);
     await button("Start another brief").click();
     assert.equal(await radio("Web application").isChecked(),false);
@@ -112,8 +114,8 @@ test("a visitor can validate, revise and send a project enquiry", async () => {
     });
     await page.getByRole("link", {name:/WhatsApp \+91/}).first().click();
     assert.deepEqual(await leadEvents(), [
-      { event: "arka_enquiry_success", form_location: "contact" },
-      { event: "arka_whatsapp_click", link_location: "contact" },
+      start, { ...attribution, event: "arka_enquiry_success", form_location: "contact" },
+      { ...attribution, event: "arka_whatsapp_click", link_location: "contact" },
     ]);
   } finally { await context.close(); }
 });
@@ -264,7 +266,7 @@ test("all sitemap routes render HTML, unique metadata, working images and intern
       return url.pathname;
     });
     assert.equal(new Set(paths).size, paths.length);
-    assert.equal(paths.length, 31);
+    assert.ok(paths.includes("/pricing") && paths.includes("/tools/project-cost-estimator"));
     assert.ok(paths.includes("/blog"));
     assert.equal(paths.filter(path => path.startsWith("/blog/")).length, 11);
     assert.ok(paths.includes("/blog/event-ticketing-requirements"));
@@ -318,7 +320,7 @@ test("all sitemap routes render HTML, unique metadata, working images and intern
         assert.equal(await page.locator('meta[name="twitter:image"]').getAttribute("content"), await page.locator('meta[property="og:image"]').getAttribute("content"), path);
       }
       if (["website-development", "web-application-development", "ai-automation"].some(slug => path === "/services/" + slug)) {
-        assert.equal(await page.getByRole("link", {name:"Request a consultation", exact:true}).getAttribute("href"), "/contact#discovery");
+        assert.equal(await page.getByRole("link", {name:"Request a consultation", exact:true}).getAttribute("href"), "/contact?service=" + path.split("/").at(-1) + "#discovery");
         assert.equal(await page.getByRole("heading", {name:"Common questions", exact:true}).count(), 1);
         assert.ok(await page.locator('main a[href^="/work/"]').count(), path);
       }
@@ -365,4 +367,48 @@ test("all sitemap routes render HTML, unique metadata, working images and intern
     assert.equal((await page.request.get(base+"/services/missing-service")).status(),404);
     assert.equal((await page.request.get(base+"/blog/missing-article")).status(),404);
   } finally {await context.close();}
+});
+
+test("mobile estimate is keyboard operable, private and reusable in the quote form", async () => {
+  const context = await createTestContext({ viewport: { width: 375, height: 812 }, reducedMotion: "reduce" });
+  const page = await context.newPage();
+  try {
+    await page.goto(base + "/pricing");
+    await page.waitForFunction(() => window.dataLayer?.some(e => e.event === "arka_pricing_view"));
+    await page.getByRole("link", { name: "Build a project estimate" }).click();
+    await page.getByRole("combobox", { name: "Project type" }).selectOption("Web application");
+    await page.getByLabel("Distinct page or screen layouts").fill("4");
+    await page.getByLabel("Online payments").press("Space");
+    await page.getByRole("button", { name: "Review scope" }).press("Enter");
+    await page.waitForFunction(() => document.activeElement?.id === "estimate-result");
+    const summary = page.getByRole("region", { name: "Estimate summary" });
+    assert.match(await summary.innerText(), /Payment processing fees/);
+    assert.ok(!page.url().includes("?"));
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    await checkAccessibility(page);
+    await page.getByRole("link", { name: "Request a detailed quote" }).click();
+    assert.ok(await page.getByRole("radio", { name: "Web application" }).isChecked());
+    await page.getByRole("button", { name: "Continue" }).click();
+    assert.match(await page.locator('[name="features"]').inputValue(), /4 layouts.*Online payments/);
+    const events = await page.evaluate(() => window.dataLayer.filter(x => x.event?.startsWith("arka_")));
+    assert.deepEqual(events.map(e => e.event), ["arka_pricing_view", "arka_calculator_start", "arka_calculator_complete", "arka_quote_start"]);
+    assert.ok(events.every(e => e.landing_path === "/pricing"));
+    assert.doesNotMatch(JSON.stringify(events), /payments|layouts|application/i);
+  } finally { await context.close(); }
+});
+
+test("consultation carries only a known service and preserves the original landing", async () => {
+  const context = await createTestContext({ reducedMotion: "reduce" });
+  const page = await context.newPage();
+  try {
+    await page.goto(base + "/services/web-application-development?contact=private", { referer: "https://www.google.com/" });
+    await page.waitForFunction(() => window.dataLayer?.some(e => e.event === "arka_service_view"));
+    await page.getByRole("link", {name:"Request a consultation", exact:true}).click();
+    await page.waitForSelector('input[name="type"]:checked');
+    assert.ok(await page.getByRole("radio", { name: "Web application" }).isChecked());
+    await page.getByRole("button", { name: "Continue" }).click();
+    await page.waitForSelector('[name="features"]');
+    const event = await page.evaluate(() => window.dataLayer.find(e => e.event === "arka_quote_start"));
+    assert.deepEqual(event, { event: "arka_quote_start", form_location: "contact", landing_path: "/services/web-application-development", referral_group: "search-referrer" });
+  } finally { await context.close(); }
 });

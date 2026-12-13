@@ -7,6 +7,11 @@ export const blogCategories = {
 } as const;
 
 type ArticleMetadata = {
+  state: "draft" | "review" | "published";
+  publishedOn?: string;
+  modifiedOn?: string;
+  author?: { name: string; url: string };
+  sources?: readonly { title: string; url: string }[];
   slug: string;
   title: string;
   seoTitle: string;
@@ -19,7 +24,7 @@ type ArticleMetadata = {
   reviewedOn: string;
 };
 
-export const blogArticles = [
+const catalog = [
   {
     slug: "website-development-cost",
     title: "How Much Does It Cost to Build a Website?",
@@ -30,6 +35,7 @@ export const blogArticles = [
     service: "website-development",
     cta: "Share your scope for an estimate",
     related: ["choose-website-development-company", "website-design-for-small-business"],
+    state: "published", modifiedOn: "2026-12-09",
     reviewedOn: "2026-12-09",
   },
   {
@@ -42,6 +48,7 @@ export const blogArticles = [
     service: "website-development",
     cta: "Discuss your publishing requirements",
     related: ["website-development-cost", "react-vs-traditional-web-development"],
+    state: "published", modifiedOn: "2026-12-09",
     reviewedOn: "2026-12-09",
   },
   {
@@ -54,6 +61,7 @@ export const blogArticles = [
     service: "website-development",
     cta: "Send ARKA your project summary",
     related: ["website-development-cost", "website-redesign"],
+    state: "published", modifiedOn: "2026-12-09",
     reviewedOn: "2026-12-09",
   },
   {
@@ -66,6 +74,7 @@ export const blogArticles = [
     service: "ecommerce-development",
     cta: "Discuss your store requirements",
     related: ["website-development-cost", "web-application-development-guide"],
+    state: "published", modifiedOn: "2026-12-09",
     reviewedOn: "2026-12-09",
   },
   {
@@ -78,6 +87,7 @@ export const blogArticles = [
     service: "website-development",
     cta: "Share your website and enquiry goals",
     related: ["website-development-cost", "modern-website-design-conversion"],
+    state: "published", modifiedOn: "2026-12-09",
     reviewedOn: "2026-12-09",
   },
   {
@@ -90,6 +100,7 @@ export const blogArticles = [
     service: "ui-ux-design",
     cta: "Discuss your enquiry journey",
     related: ["website-design-for-small-business", "website-redesign"],
+    state: "published", modifiedOn: "2026-12-09",
     reviewedOn: "2026-12-09",
   },
   {
@@ -102,6 +113,7 @@ export const blogArticles = [
     service: "web-application-development",
     cta: "Bring one workflow to ARKA",
     related: ["react-vs-traditional-web-development", "choose-website-development-company", "event-ticketing-requirements"],
+    state: "published", modifiedOn: "2026-12-10",
     reviewedOn: "2026-12-10",
   },
   {
@@ -114,6 +126,7 @@ export const blogArticles = [
     service: "ai-automation",
     cta: "Discuss where AI fits in your project",
     related: ["custom-website-vs-wordpress", "modern-website-design-conversion"],
+    state: "published", modifiedOn: "2026-12-09",
     reviewedOn: "2026-12-09",
   },
   {
@@ -124,8 +137,9 @@ export const blogArticles = [
     category: "software-development",
     coverAlt: "Rendering comparison showing initial HTML and interactive behaviour for three delivery models",
     service: "web-application-development",
-    cta: "Discuss your product’s delivery approach",
+    cta: "Discuss your productâ€™s delivery approach",
     related: ["web-application-development-guide", "custom-website-vs-wordpress"],
+    state: "published", modifiedOn: "2026-12-09",
     reviewedOn: "2026-12-09",
   },
   {
@@ -138,6 +152,7 @@ export const blogArticles = [
     service: "web-application-development",
     cta: "Discuss your event booking requirements",
     related: ["web-application-development-guide", "choose-website-development-company"],
+    state: "published", modifiedOn: "2026-12-10",
     reviewedOn: "2026-12-10",
   },
   {
@@ -150,11 +165,14 @@ export const blogArticles = [
     service: "website-development",
     cta: "Share the site and the problem to assess",
     related: ["website-development-cost", "modern-website-design-conversion"],
+    state: "published", modifiedOn: "2026-12-09",
     reviewedOn: "2026-12-09",
   },
 ] as const satisfies readonly ArticleMetadata[];
 
-export type BlogArticle = (typeof blogArticles)[number];
+type PublishedEntry = Extract<(typeof catalog)[number], { state: "published" }>;
+export type BlogArticle = ArticleMetadata & Pick<PublishedEntry, "slug" | "related" | "state">;
+export const blogArticles: readonly BlogArticle[] = catalog.filter(item => item.state === "published");
 export type ArticleSlug = BlogArticle["slug"];
 
 export function articlePath(slug: ArticleSlug) {

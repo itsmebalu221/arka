@@ -11,8 +11,10 @@ export const serviceBuyerContent: Partial<Record<string, ServiceBuyerContent>> =
   "web-application-development": {
     title: "Custom Web Application Development",
     topics: [
-      { id: "startup-mvp", heading: "What Goes Into a Startup MVP?", answer: "A startup MVP gives a defined group of users one complete workflow to try. Agree on who it serves, what those users need to accomplish, how you will test success, and which features can wait for a later release." },
-      { id: "customer-portals", heading: "Customer Portals and Internal Dashboards", answer: "A customer portal lets users sign in, see their own records and complete tasks such as uploading a document or checking a request. An internal dashboard helps staff manage that work with the right permissions, search and status information." },
+      { id: "startup-mvp", heading: "What Goes Into a Startup MVP?", answer: "A startup MVP gives a defined group of users one complete workflow to try. Agree on who it serves, what those users need to accomplish, how you will test success, and which features can wait for a later release.",
+        subtopic: { heading: "A first release for a service business", answer: "A customer submits a request and a coordinator assigns it. Test whether each can see the right status. Keep automatic scheduling for later if a coordinator can handle the pilot manually." } },
+      { id: "customer-portals", heading: "Customer Portals and Internal Dashboards", answer: "A customer portal lets users sign in, see their own records and complete tasks such as uploading a document or checking a request. An internal dashboard helps staff manage that work with the right permissions, search and status information.",
+        subtopic: { heading: "When does custom software make sense?", answer: "Try a standard tool with one real task first. Consider a custom application when staff must repeatedly re-enter data, share accounts or work around missing approvals. Define which system owns each record before connecting an API." } },
       { id: "web-app-cost", heading: "What Affects Web App Cost?", answer: "The estimate depends on how many user roles need distinct permissions, which systems must integrate, how much existing data must move, and what the first release includes. Testing an uncertain integration early helps clarify the scope." },
     ],
     deliverables: [
@@ -50,7 +52,8 @@ export const serviceBuyerContent: Partial<Record<string, ServiceBuyerContent>> =
     topics: [
       { id: "workflows", heading: "Workflows We Can Automate", answer: "Start with a repeatable task such as routing an enquiry, sending an approval request, syncing data between tools, or preparing a document for review. Map the inputs, which tools the task uses, and who handles exceptions." },
       { id: "when-to-use-ai", heading: "When Does a Workflow Need AI?", answer: "Use rules when the inputs and decisions are predictable. Consider AI when the workflow needs to interpret varied text or documents, and when you can test the output and send uncertain or consequential decisions to a person." },
-      { id: "automation-cost", heading: "What Affects Automation Cost?", answer: "The estimate depends on the systems involved, how they expose their data, the number of exception paths, and requirements for privacy and human review. A pilot on one workflow helps reveal the work needed before you expand it." },
+      { id: "automation-cost", heading: "What Affects Automation Cost?", answer: "The estimate depends on the systems involved, how they expose their data, the number of exception paths, and requirements for privacy and human review. A pilot on one workflow helps reveal the work needed before you expand it.",
+        subtopic: { heading: "Planning approvals across offices", answer: "For a Dubai team working with overseas colleagues, agree which local working hours apply to escalation timers, who covers a handover and how a bilingual enquiry reaches the right reviewer." } },
     ],
     deliverables: [
       "A workflow map with inputs, actions, owners and the cases that need approval or manual handling.",
@@ -65,6 +68,12 @@ export const serviceBuyerContent: Partial<Record<string, ServiceBuyerContent>> =
     ],
   },
   "ecommerce-development": {
+    deliverables: ["A catalogue plan covering variants, filters and content imports.", "A mobile checkout test plan for payments, confirmation and stock updates.", "An order handover covering fulfilment, cancellations and refunds."],
+    handover: "Assign store, payment and hosting accounts to named owners. Walk through a test order and a refund with the people who will run the shop.",
+    questions: [
+      { question: "What affects the cost and launch date?", answer: "Product data quality, variations, shipping rules and payment approvals affect the schedule. Test a sample import and a complete order before scheduling the full migration." },
+      { question: "Do we need a custom checkout?", answer: "Start by testing the standard checkout against the way your customers pay. Consider extra development when pricing, approvals or fulfilment rules cannot fit that flow." },
+    ],
     topics: [
       { id: "catalogues-and-search", heading: "Product Catalogues and Search", answer: "Organise the catalogue around how customers find and compare products. Set up collections, search, filters and product pages using the categories, variants and attributes customers need to make a choice." },
       { id: "checkout-and-payment", heading: "Checkout and Payment Integration", answer: "Plan the checkout around the payment methods, shipping details and confirmation your customers need. Test the cart and payment flow on mobile, including a declined payment and a successful order." },

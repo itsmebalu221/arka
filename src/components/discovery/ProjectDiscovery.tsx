@@ -10,11 +10,13 @@ import "./discovery.css";
 const questions = ["What are you building?", "Tell us what you’re imagining.", "How big is the first release?", "When would you like to launch?", "Who is this brief for?"];
 const subscribeToHydration = () => () => {};
 
-export function ProjectDiscovery() {
+export function ProjectDiscovery({ initial }: { initial?: Partial<Draft> }) {
   const interactive = useSyncExternalStore(subscribeToHydration, () => true, () => false);
   const [step, setStep] = useState(0);
   const [furthest, setFurthest] = useState(0);
-  const [draft, setDraft] = useState<Draft>(emptyDraft);
+  const [draft, setDraft] = useState<Draft>({ ...emptyDraft, ...initial });
+  const started = useRef(false);
+  const formLocation = () => initial?.features ? "estimator" : window.location.pathname === "/" ? "home" : "contact";
   const [errors, setErrors] = useState<Partial<Draft>>({});
   const [failure, setFailure] = useState("");
   const [busy, setBusy] = useState(false);
@@ -76,6 +78,10 @@ export function ProjectDiscovery() {
         setErrors(issues);
         return;
       }
+      if (!started.current) {
+        trackLeadEvent({ event: "arka_quote_start", form_location: formLocation() });
+        started.current = true;
+      }
       if (submission?.success) {
         const { submitEnquiry } = await import("@/services/discovery.service");
         const response = await submitEnquiry(submission.data, honeypot);
@@ -85,8 +91,9 @@ export function ProjectDiscovery() {
         }
         trackLeadEvent({
           event: "arka_enquiry_success",
-          form_location: window.location.pathname === "/" ? "home" : "contact",
+          form_location: formLocation(),
         });
+        started.current = false;
         setDraft(emptyDraft);
         go(stages.length + 1);
       } else {

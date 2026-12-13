@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import type { ReactNode } from "react";
-import { absoluteUrl } from "@/lib/seo/metadata";
+import { breadcrumbs, webPage } from "@/lib/seo/schema";
 
 export function JsonLd({ data }: { data: object }) {
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\\u003c") }} />;
@@ -23,10 +23,8 @@ export function InnerHero({ crumbs, label, title, description, children }: { cru
       <h1>{title}</h1>
       <p className="inner-description">{description}</p>
       {children}
-      <JsonLd data={{
-        "@context": "https://schema.org", "@type": "BreadcrumbList",
-        itemListElement: trail.map(({ label, href }, index) => ({ "@type": "ListItem", position: index + 1, name: label, item: absoluteUrl(href) })),
-      }} />
+      <JsonLd data={webPage(trail.at(-1)!.href, title, description)} />
+      <JsonLd data={breadcrumbs(trail)} />
     </div>
   </section>;
 }
