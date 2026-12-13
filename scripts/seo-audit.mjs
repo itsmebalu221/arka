@@ -1,10 +1,25 @@
 import { parse } from "parse5";
-import { readFileSync, existsSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { readFileSync, readdirSync, existsSync, writeFileSync } from "node:fs";
+import { join, sep } from "node:path";
 
 const origin = "https://arkaonline.live";
 const preview = Boolean(process.env.VERCEL_ENV && process.env.VERCEL_ENV !== "production");
-const read = name => readFileSync(join(".next/server/app", name), "utf8");
+// Next.js 16.5 adapters namespace prerenders by route owner. Match the full
+// public path after the "$" directory without depending on the owner's hash.
+const cache = ".next/server/route-cache";
+const files = new Map();
+if (existsSync(cache)) {
+  for (const entry of readdirSync(cache, { recursive: true })) {
+    const [kind, , marker, ...segments] = entry.split(sep);
+    if (marker !== "$" || !["APP_PAGE", "APP_ROUTE"].includes(kind)) continue;
+    const name = segments.join("/");
+    if (!name.endsWith(kind === "APP_PAGE" ? ".html" : ".body")) continue;
+    if (files.has(name)) throw new Error("Ambiguous prerender for " + name);
+    files.set(name, join(cache, entry));
+  }
+}
+const outputFile = name => files.get(name) ?? join(".next/server/app", name);
+const read = name => readFileSync(outputFile(name), "utf8");
 const errors = [], warnings = [], pages = new Map(), edges = [];
 const check = (pass, message) => { if (!pass) errors.push(message); };
 const robots = read("robots.txt.body").trim().replaceAll("\r", "");
@@ -46,7 +61,7 @@ for (const url of urls) {
   check(origin + path === url && !pages.has(path), "Duplicate or noncanonical URL " + url);
   if (!/^\/[a-z0-9/-]*$/.test(path)) { errors.push("Invalid path " + path); continue; }
   const file = (path === "/" ? "index" : path.slice(1)) + ".html";
-  if (!existsSync(join(".next/server/app", file))) { errors.push("Missing HTML " + path); continue; }
+  if (!existsSync(outputFile(file))) { errors.push("Missing HTML " + path); continue; }
   const all = nodes(parse(read(file)));
   const tag = name => all.filter(n => n.tagName === name);
   function one(list, field) {
