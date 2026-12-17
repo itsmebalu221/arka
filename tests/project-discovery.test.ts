@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { briefSchema, stageSchemas } from "../src/features/project-discovery/brief-schema";
-import { budgets, emptyDraft, stageFields, timelines, types } from "../src/features/project-discovery/brief";
+import { briefSchema } from "../src/features/project-discovery/brief-schema";
+import { budgets, emptyDraft, timelines, types } from "../src/features/project-discovery/brief";
 import { POST } from "../src/app/api/enquiries/route";
 
 const sample = {
@@ -13,25 +13,24 @@ const sample = {
 for (const type of types) {
   test(`accepts a complete ${type} brief`, () => assert.equal(briefSchema.parse({...sample, type}).type, type));
 }
-stageSchemas.forEach((schema, index) => {
-  test(`stage ${index + 1} validates its own fields`, () => {
-    assert.equal(schema.safeParse(emptyDraft).success, false);
-    const answers = Object.fromEntries(stageFields[index].map(key => [key, sample[key]]));
-    assert.equal(schema.safeParse(answers).success, true);
-  });
+test("only name, email and project details are needed", () => {
+  assert.equal(briefSchema.safeParse(emptyDraft).success, false);
+  const minimal = briefSchema.parse({ fullName: sample.fullName, email: sample.email, problem: sample.problem });
+  assert.equal(minimal.type, "Not sure yet");
+  assert.equal(minimal.whatsapp, undefined);
+  assert.equal(briefSchema.safeParse({ ...minimal, whatsapp: "" }).success, true);
 });
-test("existing projects require context at the scope step and at confirmation", () => {
+test("legacy submissions keep their project context", () => {
   const existing = {...sample, start: "Existing project", existing: " "};
-  assert.equal(stageSchemas[2].safeParse(existing).success, false);
   assert.equal(briefSchema.safeParse(existing).success, false);
   assert.equal(briefSchema.parse({...existing, existing: " Current CMS "}).existing, "Current CMS");
   assert.equal(briefSchema.parse({...sample, existing: "previous answer"}).existing, "");
 });
-test("reports contact errors per field and allows an empty company", () => {
-  const result = stageSchemas[4].safeParse({...sample, fullName:" ", email:"bad", whatsapp:"xyz"});
+test("reports invalid contact details even when the phone is optional", () => {
+  const result = briefSchema.safeParse({...sample, fullName:" ", email:"bad", whatsapp:"xyz"});
   assert.ok(!result.success);
   assert.deepEqual(result.error.issues.map(issue => issue.path[0]), ["fullName","email","whatsapp"]);
-  assert.equal(stageSchemas[4].safeParse(sample).success, true);
+  assert.equal(briefSchema.safeParse(sample).success, true);
 });
 test("the enquiry endpoint validates and forwards normalized project and contact fields", async (t) => {
   const payloads: Record<string, string>[] = [];
@@ -57,6 +56,11 @@ test("the enquiry endpoint validates and forwards normalized project and contact
   assert.equal(payloads[0].email, sample.email);
   assert.equal(payloads[0].whatsapp, sample.whatsapp);
   assert.equal(payloads[0].problem, sample.problem);
+  assert.equal(payloads[0].features, sample.features);
+  const minimal = { fullName: sample.fullName, email: sample.email, problem: sample.problem };
+  assert.deepEqual(await (await POST(request(minimal))).json(), { ok:true });
+  assert.equal(send.mock.callCount(), 2);
+  assert.deepEqual(payloads[1], { ...minimal, type: "Not sure yet", _subject: "New ARKA project enquiry" });
 });
 
 test("upstream failures are never confirmed as sent", async (t) => {

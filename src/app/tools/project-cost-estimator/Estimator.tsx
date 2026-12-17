@@ -67,6 +67,6 @@ export function Estimator() {
         </div> : <p>Review your choices to prepare an optional enquiry. No contact details are needed to see the summary.</p>}
       </section>
     </div>
-    {finished && <ProjectDiscovery initial={{ type: kind, features: result.summary }} />}
+    {finished && <ProjectDiscovery initial={{ type: kind, problem: result.summary }} />}
   </>;
 }

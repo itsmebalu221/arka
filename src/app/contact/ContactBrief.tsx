@@ -2,7 +2,7 @@
 
 import { useSearchParams } from "next/navigation";
 import { ProjectDiscovery } from "@/components/discovery/ProjectDiscovery";
-import type { types } from "@/features/project-discovery/brief";
+import { emptyDraft, type types } from "@/features/project-discovery/brief";
 
 const serviceTypes: Record<string, typeof types[number]> = {
   "website-development": "Website", "web-application-development": "Web application",
@@ -12,6 +12,6 @@ const serviceTypes: Record<string, typeof types[number]> = {
 
 export function ContactBrief() {
   const service = useSearchParams().get("service");
-  const type = service && Object.hasOwn(serviceTypes, service) ? serviceTypes[service] : "";
+  const type = service && Object.hasOwn(serviceTypes, service) ? serviceTypes[service] : emptyDraft.type;
   return <ProjectDiscovery key={type} initial={{ type }} />;
 }
