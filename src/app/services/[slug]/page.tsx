@@ -67,7 +67,8 @@ export default async function ServicePage({ params }: Props) {
           </div>}
           {guides.length > 0 && <div className="project-references">
             <h3>Related guides</h3>
-            {guides.map(guide => <Action variant="text" key={guide.slug} href={articlePath(guide.slug)}>{guide.title}</Action>)}
+            {guides.slice(0, 4).map(guide => <Action variant="text" key={guide.slug} href={articlePath(guide.slug)}>{guide.title}</Action>)}
+            {guides.length > 4 && <Action variant="text" href="/blog">Browse all planning guides</Action>}
           </div>}
         </div>
         <div className={buyer ? "detail-list service-topics" : "detail-list"}>

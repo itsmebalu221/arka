@@ -71,7 +71,7 @@ custom software,Custom app,hire,/services/web-application-development,existing,P
 custom software development,Custom app,hire,/services/web-application-development,existing,P1
 custom software development for small businesses,Custom app,hire,/services/web-application-development,existing,P1
 custom software for educational institutions,Custom app,hire,/services/web-application-development,existing,P1
-custom software proposal request,Custom app,hire,/services/web-application-development,existing,P1
+custom software proposal request,Custom app,hire,/blog/software-development-proposal-checklist,existing,P1
 custom web application agency,Custom app,hire,/services/web-application-development,existing,P1
 custom web application development services,Custom app,hire,/services/web-application-development,existing,P1
 custom web design,Website build,hire,/services/website-development,existing,P1
@@ -188,7 +188,7 @@ website development services for small businesses,Website build,hire,/services/w
 website for educational institution,Website build,hire,/services/website-development,existing,P1
 website for professional services firm,Website build,hire,/services/website-development,existing,P1
 website making company,Website build,hire,/services/website-development,existing,P1
-website migration without losing SEO,Redesign,hire,/services/website-development#websites-and-redesigns,existing,P1
+website migration without losing SEO,Redesign,hire,/blog/website-migration-seo-checklist,existing,P1
 website packages,Website build,hire,/services/website-development,existing,P1
 website redesign and content migration,Redesign,hire,/services/website-development#websites-and-redesigns,existing,P1
 website redesign services,Redesign,hire,/services/website-development#websites-and-redesigns,existing,P1
@@ -207,8 +207,8 @@ API integration cost,App budget,estimate,/pricing#applications,local review,P1
 ARKA Technospace pricing,Pricing,estimate,/pricing,local review,P1
 CMS website cost in India,Website cost,estimate,/blog/website-development-cost,existing,P1
 MVP cost estimator,Estimate tool,estimate,/tools/project-cost-estimator,local review,P1
-MVP development cost,App budget,estimate,/pricing#applications,local review,P1
-MVP development cost in India,App budget,estimate,/pricing#applications,local review,P1
+MVP development cost,App budget,estimate,/blog/mvp-development-cost-india,existing,P1
+MVP development cost in India,App budget,estimate,/blog/mvp-development-cost-india,existing,P1
 SaaS development cost,App budget,estimate,/pricing#applications,local review,P1
 admin panel development cost,App budget,estimate,/pricing#applications,local review,P1
 build a project scope online,Estimate tool,estimate,/tools/project-cost-estimator,local review,P1
@@ -216,12 +216,12 @@ business portal development cost,App budget,estimate,/pricing#applications,local
 business website annual costs,Website cost,estimate,/blog/website-development-cost,existing,P1
 compare development estimates,Pricing,estimate,/pricing,local review,P1
 corporate website development cost India,Website cost,estimate,/blog/website-development-cost,existing,P1
-cost of a startup web app,App budget,estimate,/pricing#applications,local review,P1
+cost of a startup web app,App budget,estimate,/blog/mvp-development-cost-india,existing,P1
 cost of adding a blog to a website,Website cost,estimate,/blog/website-development-cost,existing,P1
 cost of building a client portal,App budget,estimate,/pricing#applications,local review,P1
 cost of creating a website,Website budgeting,estimate,/blog/website-development-cost,existing,P1
 cost of custom software in India,App budget,estimate,/pricing#applications,local review,P1
-cost of seat booking system,Pricing,estimate,/pricing,local review,P2
+cost of seat booking system,Pricing,estimate,/blog/event-ticketing-platform-cost,existing,P2
 cost of website migration,Website cost,estimate,/blog/website-development-cost,existing,P1
 cost to build a website,Website budgeting,estimate,/blog/website-development-cost,existing,P1
 custom software quote breakdown,App budget,estimate,/pricing#applications,local review,P1
@@ -231,14 +231,14 @@ domain and hosting costs for small business,Website cost,estimate,/blog/website-
 ecommerce website cost,Pricing,estimate,/pricing,local review,P1
 ecommerce website development cost,Pricing,estimate,/pricing,local review,P1
 estimate my website project,Estimate tool,estimate,/tools/project-cost-estimator,local review,P1
-event booking website development cost,Pricing,estimate,/pricing,local review,P2
-event registration system cost,Pricing,estimate,/pricing,local review,P2
+event booking website development cost,Pricing,estimate,/blog/event-ticketing-platform-cost,existing,P2
+event registration system cost,Pricing,estimate,/blog/event-ticketing-platform-cost,existing,P2
 how much does a SaaS MVP cost,App budget,estimate,/pricing#applications,local review,P1
 how much does a five page website cost,Website cost,estimate,/blog/website-development-cost,existing,P1
 how much does a web application cost,App budget,estimate,/pricing#applications,local review,P1
 how to compare website development quotes,Website cost,estimate,/blog/website-development-cost,existing,P1
 low cost website design,Website budgeting,estimate,/blog/website-development-cost,existing,P1
-online ticketing platform development cost,Pricing,estimate,/pricing,local review,P1
+online ticketing platform development cost,Pricing,estimate,/blog/event-ticketing-platform-cost,existing,P1
 project cost estimator,Estimate tool,estimate,/tools/project-cost-estimator,local review,P1
 request software development quote,Pricing,estimate,/pricing,local review,P1
 small business website cost,Website budgeting,estimate,/blog/website-development-cost,existing,P1
@@ -246,7 +246,7 @@ small business website development cost,Website cost,estimate,/blog/website-deve
 software development estimate calculator,Estimate tool,estimate,/tools/project-cost-estimator,local review,P1
 software development pricing,Pricing,estimate,/pricing,local review,P1
 software project requirements template,Estimate tool,estimate,/tools/project-cost-estimator,local review,P1
-startup MVP budget,App budget,estimate,/pricing#applications,local review,P1
+startup MVP budget,App budget,estimate,/blog/mvp-development-cost-india,existing,P1
 user authentication development cost,App budget,estimate,/pricing#applications,local review,P1
 web app hosting expenses,App budget,estimate,/pricing#applications,local review,P1
 web application cost calculator,Estimate tool,estimate,/tools/project-cost-estimator,local review,P1
@@ -302,14 +302,14 @@ online ticket sales website development,Ticketing,hire,/solutions/event-booking-
 reserved seating application developers,Ticketing,hire,/solutions/event-booking-systems,hold,P2
 seat booking software development,Ticketing,hire,/solutions/event-booking-systems,hold,P2
 ticket booking website developers India,Ticketing,hire,/solutions/event-booking-systems,hold,P2
-API integration guide,Planning,plan,/blog/web-application-development-guide,existing,P2
-MVP launch checklist,Planning,plan,/blog/web-application-development-guide,existing,P2
-admin dashboard features,Planning,plan,/blog/web-application-development-guide,existing,P2
+API integration guide,Planning,plan,/blog/api-integration-requirements,existing,P2
+MVP launch checklist,Planning,plan,/blog/mvp-launch-checklist,existing,P2
+admin dashboard features,Planning,plan,/blog/admin-dashboard-requirements,existing,P2
 avoid double booking seats,Ticket planning,plan,/blog/event-ticketing-requirements,existing,P2
 booking system security checklist,Ticket planning,plan,/blog/event-ticketing-requirements,existing,P2
 event booking system requirements,Ticket planning,plan,/blog/event-ticketing-requirements,existing,P2
 event registration database requirements,Ticket planning,plan,/blog/event-ticketing-requirements,existing,P2
-how to build a customer portal,Planning,plan,/blog/web-application-development-guide,existing,P2
+how to build a customer portal,Planning,plan,/blog/customer-portal-requirements,existing,P2
 how to build an event registration platform,Ticket planning,plan,/blog/event-ticketing-requirements,existing,P2
 how to define MVP scope,Planning,plan,/blog/web-application-development-guide,existing,P2
 how to plan a web app,Planning,plan,/blog/web-application-development-guide,existing,P2
@@ -322,7 +322,7 @@ ticket payment confirmation flow,Ticket planning,plan,/blog/event-ticketing-requ
 ticket refunds and cancellations workflow,Ticket planning,plan,/blog/event-ticketing-requirements,existing,P2
 web application requirements checklist,Planning,plan,/blog/web-application-development-guide,existing,P2
 website vs web application,Planning,plan,/blog/web-application-development-guide,existing,P2
-what should a custom software proposal include,Planning,plan,/blog/web-application-development-guide,existing,P2
+what should a custom software proposal include,Planning,plan,/blog/software-development-proposal-checklist,existing,P2
 what to include in a project brief,Planning,plan,/blog/web-application-development-guide,existing,P2
 CRM API integration services,Integrations,hire,/services/web-application-development,existing,P2
 CRM automation integration,Automation,hire,/services/ai-automation,existing,P2
@@ -350,7 +350,7 @@ WordPress website developer,Website build,hire,/services/website-development,exi
 appointment booking software development,Custom app,hire,/services/web-application-development,existing,P2
 approval automation for Dubai businesses,Automation,hire,/services/ai-automation,existing,P2
 automate customer intake Dubai,Automation,hire,/services/ai-automation,existing,P2
-bilingual website design Dubai,Cross border sites,hire,/services/website-development,existing,P2
+bilingual website design Dubai,Cross border sites,hire,/blog/bilingual-website-development-dubai,existing,P2
 business process automation UAE,Automation,hire,/services/ai-automation,existing,P2
 connect forms to CRM,Automation,hire,/services/ai-automation,existing,P2
 connect web app to existing CRM,Integrations,hire,/services/web-application-development,existing,P2
@@ -387,8 +387,8 @@ web design cost in UAE,Pricing,estimate,/pricing,local review,P2
 website cost Dubai,Pricing,estimate,/pricing,local review,P2
 website design cost Hyderabad,Website cost,estimate,/blog/website-development-cost,existing,P2
 website development cost in Hyderabad,Website cost,estimate,/blog/website-development-cost,existing,P2
-website maintenance cost,Website cost,estimate,/blog/website-development-cost,existing,P2
-website maintenance cost in India,Website cost,estimate,/blog/website-development-cost,existing,P2
+website maintenance cost,Website cost,estimate,/blog/website-maintenance-cost-india,existing,P2
+website maintenance cost in India,Website cost,estimate,/blog/website-maintenance-cost-india,existing,P2
 QR code check in requirements,Ticket planning,plan,/blog/event-ticketing-requirements,existing,P2
 custom CRM vs ready made CRM,Planning,plan,/blog/web-application-development-guide,existing,P2
 Firebase application development,Stack,hire,/services/web-application-development,existing,P3
@@ -408,3 +408,37 @@ ongoing CMS support,Support,hire,/services/website-maintenance,hold,P3
 website maintenance services,Support,hire,/services/website-maintenance,hold,P3
 website support agency India,Support,hire,/services/website-maintenance,hold,P3
 website updates and backup services,Support,hire,/services/website-maintenance,hold,P3
+MVP development cost India,mvp development cost india,estimate,/blog/mvp-development-cost-india,existing,P2
+MVP cost estimate,mvp development cost india,estimate,/blog/mvp-development-cost-india,existing,P2
+startup web app budget,mvp development cost india,estimate,/blog/mvp-development-cost-india,existing,P2
+startup pilot checklist,mvp launch checklist,plan,/blog/mvp-launch-checklist,existing,P2
+SaaS MVP acceptance criteria,mvp launch checklist,plan,/blog/mvp-launch-checklist,existing,P2
+software development proposal checklist,software development proposal checklist,compare,/blog/software-development-proposal-checklist,existing,P2
+compare software development quotes,software development proposal checklist,compare,/blog/software-development-proposal-checklist,existing,P2
+remote development handover,software development proposal checklist,compare,/blog/software-development-proposal-checklist,existing,P2
+customer portal requirements checklist,customer portal requirements,plan,/blog/customer-portal-requirements,existing,P2
+customer self-service portal features,customer portal requirements,plan,/blog/customer-portal-requirements,existing,P2
+customer portal user roles,customer portal requirements,plan,/blog/customer-portal-requirements,existing,P2
+admin dashboard requirements,admin dashboard requirements,plan,/blog/admin-dashboard-requirements,existing,P2
+internal dashboard features,admin dashboard requirements,plan,/blog/admin-dashboard-requirements,existing,P2
+approval queue design,admin dashboard requirements,plan,/blog/admin-dashboard-requirements,existing,P2
+API integration requirements checklist,api integration requirements,plan,/blog/api-integration-requirements,existing,P2
+integration scope document,api integration requirements,plan,/blog/api-integration-requirements,existing,P2
+webhook failure handling,api integration requirements,plan,/blog/api-integration-requirements,existing,P2
+event ticketing platform development cost,event ticketing platform cost,estimate,/blog/event-ticketing-platform-cost,existing,P2
+event booking website cost,event ticketing platform cost,estimate,/blog/event-ticketing-platform-cost,existing,P2
+seat booking software cost,event ticketing platform cost,estimate,/blog/event-ticketing-platform-cost,existing,P2
+website migration SEO checklist,website migration seo checklist,plan,/blog/website-migration-seo-checklist,existing,P2
+SEO redirects website redesign,website migration seo checklist,plan,/blog/website-migration-seo-checklist,existing,P2
+CMS migration checklist,website migration seo checklist,plan,/blog/website-migration-seo-checklist,existing,P2
+annual website maintenance cost,website maintenance cost india,estimate,/blog/website-maintenance-cost-india,existing,P2
+website AMC inclusions,website maintenance cost india,estimate,/blog/website-maintenance-cost-india,existing,P2
+bilingual website development Dubai,bilingual website development dubai,plan,/blog/bilingual-website-development-dubai,existing,P2
+Arabic English website design UAE,bilingual website development dubai,plan,/blog/bilingual-website-development-dubai,existing,P2
+RTL website checklist,bilingual website development dubai,plan,/blog/bilingual-website-development-dubai,existing,P2
+ecommerce launch checklist,ecommerce launch checklist,plan,/blog/ecommerce-launch-checklist,existing,P2
+online store test order,ecommerce launch checklist,plan,/blog/ecommerce-launch-checklist,existing,P2
+checkout testing checklist,ecommerce launch checklist,plan,/blog/ecommerce-launch-checklist,existing,P2
+business workflow automation examples,workflow automation examples,plan,/blog/workflow-automation-examples,existing,P2
+enquiry routing automation,workflow automation examples,plan,/blog/workflow-automation-examples,existing,P2
+approval workflow examples,workflow automation examples,plan,/blog/workflow-automation-examples,existing,P2

@@ -58,13 +58,13 @@ export default async function BlogArticlePage({ params }: Props) {
   const path = articlePath(article.slug);
   const cover = articleCover(article.slug);
   const service = services.find(item => item.slug === article.service);
-  const related = blogArticles.filter(item => article.related.some(slug => slug === item.slug));
-
+  const related = article.related.flatMap(slug => blogArticles.find(item => item.slug === slug) ?? []);
+  const displayDate = article.publishedOn ?? article.reviewedOn;
 
   return (
     <article className="blog blog-article">
       <InnerHero crumbs={[{ label: "Blog", href: "/blog" }, { label: article.title, href: path }]} label={blogCategories[article.category]} title={article.title} description={article.description}>
-        <p className="article-byline">{article.author?.name ?? site.name} <span aria-hidden="true">·</span> Reviewed <time dateTime={article.reviewedOn}>{formatDate.format(new Date(article.reviewedOn))}</time></p>
+        <p className="article-byline">{article.author?.name ?? site.name} <span aria-hidden="true">·</span> {article.publishedOn ? "Published" : "Reviewed"} <time dateTime={displayDate}>{formatDate.format(new Date(displayDate))}</time></p>
       </InnerHero>
       <JsonLd data={blogSchema(path, article, cover, blogCategories[article.category])} />
       <div className="shell article-shell">

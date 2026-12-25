@@ -1,12 +1,16 @@
+import { growthArticles } from "./growth-catalog";
+
 export const blogCategories = {
   "website-development": "Website development",
   ecommerce: "E-commerce",
   "software-development": "Software development",
+  "startup-mvp": "Startup MVPs",
+  "event-ticketing": "Event ticketing",
   "ui-ux-design": "UI/UX design",
   "ai-automation": "AI and automation",
 } as const;
 
-type ArticleMetadata = {
+export type ArticleMetadata = {
   state: "draft" | "review" | "published";
   publishedOn?: string;
   modifiedOn?: string;
@@ -25,6 +29,7 @@ type ArticleMetadata = {
 };
 
 const catalog = [
+  ...growthArticles,
   {
     slug: "website-development-cost",
     title: "How Much Does It Cost to Build a Website?",
@@ -34,7 +39,7 @@ const catalog = [
     coverAlt: "Website budget worksheet with columns for build costs, recurring costs and support",
     service: "website-development",
     cta: "Share your scope for an estimate",
-    related: ["choose-website-development-company", "website-design-for-small-business"],
+    related: ["choose-website-development-company", "website-design-for-small-business", "website-maintenance-cost-india", "bilingual-website-development-dubai"],
     state: "published", modifiedOn: "2026-12-09",
     reviewedOn: "2026-12-09",
   },
@@ -73,7 +78,7 @@ const catalog = [
     coverAlt: "Store planning board comparing Shopify themes, headless Shopify and custom commerce",
     service: "ecommerce-development",
     cta: "Discuss your store requirements",
-    related: ["website-development-cost", "web-application-development-guide"],
+    related: ["website-development-cost", "ecommerce-launch-checklist", "web-application-development-guide"],
     state: "published", modifiedOn: "2026-12-09",
     reviewedOn: "2026-12-09",
   },
@@ -112,7 +117,7 @@ const catalog = [
     coverAlt: "Web application scope board showing booking, payment confirmation and organiser review",
     service: "web-application-development",
     cta: "Bring one workflow to ARKA",
-    related: ["react-vs-traditional-web-development", "choose-website-development-company", "event-ticketing-requirements"],
+    related: ["mvp-development-cost-india", "customer-portal-requirements", "api-integration-requirements", "event-ticketing-requirements"],
     state: "published", modifiedOn: "2026-12-10",
     reviewedOn: "2026-12-10",
   },
@@ -125,7 +130,7 @@ const catalog = [
     coverAlt: "Website production board with AI-assisted drafts and human checks before release",
     service: "ai-automation",
     cta: "Discuss where AI fits in your project",
-    related: ["custom-website-vs-wordpress", "modern-website-design-conversion"],
+    related: ["workflow-automation-examples", "custom-website-vs-wordpress", "modern-website-design-conversion"],
     state: "published", modifiedOn: "2026-12-09",
     reviewedOn: "2026-12-09",
   },
@@ -147,11 +152,11 @@ const catalog = [
     title: "Event Ticketing and Seat Booking Requirements Checklist",
     seoTitle: "Event Ticketing and Seat Booking Requirements",
     description: "Scope event ticketing, assigned seats, participant access, payment status and organizer tools before commissioning an event platform.",
-    category: "software-development",
+    category: "event-ticketing",
     coverAlt: "Event booking requirements board showing inventory, payment and organizer checks",
     service: "web-application-development",
     cta: "Discuss your event booking requirements",
-    related: ["web-application-development-guide", "choose-website-development-company"],
+    related: ["event-ticketing-platform-cost", "web-application-development-guide", "api-integration-requirements"],
     state: "published", modifiedOn: "2026-12-10",
     reviewedOn: "2026-12-10",
   },
@@ -164,7 +169,7 @@ const catalog = [
     coverAlt: "Website redesign worksheet comparing a targeted fix, a refresh and a rebuild",
     service: "website-development",
     cta: "Share the site and the problem to assess",
-    related: ["website-development-cost", "modern-website-design-conversion"],
+    related: ["website-migration-seo-checklist", "website-development-cost", "modern-website-design-conversion"],
     state: "published", modifiedOn: "2026-12-09",
     reviewedOn: "2026-12-09",
   },

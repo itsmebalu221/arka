@@ -7,8 +7,8 @@ import { articleCover, articlePath, blogArticles, blogCategories } from "@/data/
 import { pageMetadata } from "@/lib/seo/metadata";
 import "./blog.css";
 
-const description = "Practical guides to planning websites, choosing software, and getting more value from the products your business builds.";
-export const metadata = pageMetadata("Blog", description, "/blog", articleCover(blogArticles[0].slug), blogArticles[0].coverAlt);
+const description = "Practical guides to website development, startup MVP costs, customer portals, event ticketing and workflow automation. Compare scope and plan your launch.";
+export const metadata = pageMetadata("Software Development Guides", description, "/blog", articleCover(blogArticles[0].slug), blogArticles[0].coverAlt);
 
 const categories = Object.entries(blogCategories);
 

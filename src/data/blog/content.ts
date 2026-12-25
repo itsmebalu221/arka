@@ -12,7 +12,32 @@ import { websiteDesignForSmallBusiness } from "./website-design-for-small-busine
 import { websiteDevelopmentCost } from "./website-development-cost";
 import { websiteRedesign } from "./website-redesign";
 
+import { mvpDevelopmentCostIndia } from "./mvp-development-cost-india";
+import { mvpLaunchChecklist } from "./mvp-launch-checklist";
+import { softwareDevelopmentProposalChecklist } from "./software-development-proposal-checklist";
+import { customerPortalRequirements } from "./customer-portal-requirements";
+import { adminDashboardRequirements } from "./admin-dashboard-requirements";
+import { apiIntegrationRequirements } from "./api-integration-requirements";
+import { eventTicketingPlatformCost } from "./event-ticketing-platform-cost";
+import { websiteMigrationSeoChecklist } from "./website-migration-seo-checklist";
+import { websiteMaintenanceCostIndia } from "./website-maintenance-cost-india";
+import { bilingualWebsiteDevelopmentDubai } from "./bilingual-website-development-dubai";
+import { ecommerceLaunchChecklist } from "./ecommerce-launch-checklist";
+import { workflowAutomationExamples } from "./workflow-automation-examples";
+
 export const articleContent: Record<ArticleSlug, ArticleContent> = {
+  "mvp-development-cost-india": mvpDevelopmentCostIndia,
+  "mvp-launch-checklist": mvpLaunchChecklist,
+  "software-development-proposal-checklist": softwareDevelopmentProposalChecklist,
+  "customer-portal-requirements": customerPortalRequirements,
+  "admin-dashboard-requirements": adminDashboardRequirements,
+  "api-integration-requirements": apiIntegrationRequirements,
+  "event-ticketing-platform-cost": eventTicketingPlatformCost,
+  "website-migration-seo-checklist": websiteMigrationSeoChecklist,
+  "website-maintenance-cost-india": websiteMaintenanceCostIndia,
+  "bilingual-website-development-dubai": bilingualWebsiteDevelopmentDubai,
+  "ecommerce-launch-checklist": ecommerceLaunchChecklist,
+  "workflow-automation-examples": workflowAutomationExamples,
   "website-development-cost": websiteDevelopmentCost,
   "custom-website-vs-wordpress": customWebsiteVsWordPress,
   "event-ticketing-requirements": eventTicketingRequirements,
