@@ -6,6 +6,7 @@ import { Action } from "@/components/common/Action";
 import { InnerHero, JsonLd } from "@/components/common/InnerPage";
 import { articleCover, articlePath, blogArticles, blogCategories } from "@/data/blog/catalog";
 import { articleContent } from "@/data/blog/content";
+import { serviceBuyerContent } from "@/data/service-buyers";
 import { services } from "@/data/services";
 import { pageMetadata } from "@/lib/seo/metadata";
 import { blogSchema } from "@/lib/seo/schema";
@@ -58,6 +59,8 @@ export default async function BlogArticlePage({ params }: Props) {
   const path = articlePath(article.slug);
   const cover = articleCover(article.slug);
   const service = services.find(item => item.slug === article.service);
+  const serviceTopic = service && serviceBuyerContent[service.slug]?.topics.find(topic => topic.guides?.includes(article.slug));
+  const serviceHref = service && `/services/${service.slug}${serviceTopic ? `#${serviceTopic.id}` : ""}`;
   const related = article.related.flatMap(slug => blogArticles.find(item => item.slug === slug) ?? []);
   const displayDate = article.publishedOn ?? article.reviewedOn;
 
@@ -98,7 +101,7 @@ export default async function BlogArticlePage({ params }: Props) {
               <li key={source.url}><a href={source.url}>{source.title}</a></li>)}</ul></section> : null}
             <section className="article-cta">
               <h2>Planning a project?</h2>
-              {service && <p>Explore <Link href={`/services/${service.slug}`}>{service.name.toLowerCase()}</Link> with ARKA Technospace.</p>}
+              {service && serviceHref && <p>Explore <Link href={serviceHref}>{service.name.toLowerCase()}</Link> with ARKA Technospace.</p>}
               <p><Link href="/pricing">Compare build and running costs</Link> or <Link href="/tools/project-cost-estimator">prepare a project scope</Link>.</p>
               <Action href="/contact#discovery">{article.cta}</Action>
             </section>

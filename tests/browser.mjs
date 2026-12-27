@@ -191,7 +191,9 @@ test("service topic links focus their answers on mobile without JavaScript", asy
     await page.goto(service + "?from=topic-test");
     const topics = page.getByRole("navigation", { name: "On this page" });
     const links = topics.getByRole("link");
-    assert.equal(await links.count(), 3);
+    assert.deepEqual(await links.evaluateAll(items => items.map(link => link.getAttribute("href"))), [
+      "#startup-mvp", "#customer-portals", "#web-app-cost", "#api-integrations", "#event-booking",
+    ]);
     await links.first().focus();
     await page.keyboard.press("Tab");
     assert.equal(await page.evaluate(() => document.activeElement.getAttribute("href")), "#customer-portals");
@@ -201,12 +203,15 @@ test("service topic links focus their answers on mobile without JavaScript", asy
     assert.equal(await page.evaluate(() => document.activeElement.id), "customer-portals");
     await links.first().tap();
     assert.equal(new URL(page.url()).hash, "#startup-mvp");
-    await links.last().tap();
+    await topics.getByRole("link", { name: "What Affects Web App Cost?" }).tap();
     assert.equal(new URL(page.url()).hash, "#web-app-cost");
     assert.ok(await page.locator("#web-app-cost").evaluate(heading => {
       const top = heading.getBoundingClientRect().top;
       return top >= document.querySelector(".site-header").getBoundingClientRect().bottom && top < innerHeight;
     }));
+    await topics.getByRole("link", { name: "Event Ticketing and Seat Booking" }).tap();
+    assert.equal(new URL(page.url()).hash, "#event-booking");
+    assert.equal(await page.evaluate(() => document.activeElement.id), "event-booking");
     assert.equal(await page.locator('link[rel="canonical"]').getAttribute("href"), "https://arkaonline.live/services/web-application-development");
     assert.equal(await page.title(), "Custom Web Application Development | ARKA Technospace");
   } finally { await context.close(); }

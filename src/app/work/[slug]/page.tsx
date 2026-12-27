@@ -4,6 +4,7 @@ import { Action } from "@/components/common/Action";
 import { InnerHero } from "@/components/common/InnerPage";
 import { ProjectCTA } from "@/components/sections/StudioSections";
 import { projects } from "@/data/projects";
+import { serviceBuyerContent } from "@/data/service-buyers";
 import { pageMetadata } from "@/lib/seo/metadata";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -27,6 +28,8 @@ export async function generateMetadata({ params }: Props) {
 
 export default async function ProjectPage({ params }: Props) {
   const project = await getProject(params);
+  const serviceTopic = serviceBuyerContent[project.service]?.topics.find(topic => topic.examples?.includes(project.slug));
+  const serviceHref = `/services/${project.service}${serviceTopic ? `#${serviceTopic.id}` : ""}`;
   return <>
     <InnerHero crumbs={[{ label: "Work", href: "/work" }, { label: project.name, href: `/work/${project.slug}` }]} label={project.category} title={project.name} description={project.summary} />
     <section className="shell project-detail" aria-label="Project details">
@@ -38,7 +41,7 @@ export default async function ProjectPage({ params }: Props) {
           <h2>Project overview</h2><p>{project.brief}</p>
           <p className="project-domain">{project.domain}</p>
           <div className="project-references">
-            <Action href={`/services/${project.service}`} variant="text">Discuss a similar project</Action>
+            <Action href={serviceHref} variant="text">Discuss a similar project</Action>
             <Action href="/tools/project-cost-estimator" variant="text">Scope your own project</Action>
             {project.guide && <Action href={project.guide.href} variant="text">{project.guide.label}</Action>}
           </div>
