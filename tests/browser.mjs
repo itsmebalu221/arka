@@ -250,7 +250,9 @@ test("all sitemap routes render HTML, unique metadata, working images and intern
     assert.equal(new Set(paths).size, paths.length);
     assert.ok(paths.includes("/pricing") && paths.includes("/tools/project-cost-estimator"));
     assert.ok(paths.includes("/blog"));
-    assert.equal(paths.filter(path => path.startsWith("/blog/")).length, 23);
+    assert.equal(paths.filter(path => path.startsWith("/blog/")).length, 33);
+    assert.ok(paths.includes("/blog/spreadsheet-to-web-app"));
+    assert.ok(paths.includes("/blog/appointment-booking-website"));
     assert.ok(paths.includes("/blog/event-ticketing-requirements"));
     assert.ok(paths.includes("/blog/mvp-development-cost-india"));
     assert.ok(paths.includes("/blog/bilingual-website-development-dubai"));

@@ -1,3 +1,13 @@
+import { spreadsheetToWebApp } from "./spreadsheet-to-web-app";
+import { startupMvpBuildVsBuy } from "./startup-mvp-build-vs-buy";
+import { eventCheckInQrCodes } from "./event-check-in-qr-codes";
+import { websiteEnquiryCrmIntegration } from "./website-enquiry-crm-integration";
+import { b2bEcommerceQuoteRequest } from "./b2b-ecommerce-quote-request";
+import { ecommerceInventorySync } from "./ecommerce-inventory-sync";
+import { websiteContentBrief } from "./website-content-brief";
+import { softwareProjectHandover } from "./software-project-handover";
+import { aiDocumentProcessingPilot } from "./ai-document-processing-pilot";
+import { appointmentBookingWebsite } from "./appointment-booking-website";
 import type { ArticleSlug } from "./catalog";
 import type { ArticleContent } from "./types";
 import { aiWebsiteDesign } from "./ai-website-design";
@@ -26,6 +36,16 @@ import { ecommerceLaunchChecklist } from "./ecommerce-launch-checklist";
 import { workflowAutomationExamples } from "./workflow-automation-examples";
 
 export const articleContent: Record<ArticleSlug, ArticleContent> = {
+  "spreadsheet-to-web-app": spreadsheetToWebApp,
+  "startup-mvp-build-vs-buy": startupMvpBuildVsBuy,
+  "event-check-in-qr-codes": eventCheckInQrCodes,
+  "website-enquiry-crm-integration": websiteEnquiryCrmIntegration,
+  "b2b-ecommerce-quote-request": b2bEcommerceQuoteRequest,
+  "ecommerce-inventory-sync": ecommerceInventorySync,
+  "website-content-brief": websiteContentBrief,
+  "software-project-handover": softwareProjectHandover,
+  "ai-document-processing-pilot": aiDocumentProcessingPilot,
+  "appointment-booking-website": appointmentBookingWebsite,
   "mvp-development-cost-india": mvpDevelopmentCostIndia,
   "mvp-launch-checklist": mvpLaunchChecklist,
   "software-development-proposal-checklist": softwareDevelopmentProposalChecklist,
