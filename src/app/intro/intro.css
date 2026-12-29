@@ -1,0 +1,73 @@
+html:has(#arka-film, .film-dialog[open]),
+body:has(#arka-film, .film-dialog[open]) {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+body:has(#arka-film) > :not(main) {
+  display: none !important;
+}
+
+#arka-film, .film-dialog {
+  position: fixed;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  background: #000;
+  --still: url("/intro/ivory.webp");
+}
+
+.film-dialog::backdrop { background: #000; }
+
+:is(#arka-film, .film-dialog) :is(video, .film-hold) {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+:is(#arka-film, .film-dialog) .film-hold {
+  background: center / cover no-repeat var(--still);
+}
+
+.film-skip {
+  position: absolute;
+  right: max(env(safe-area-inset-right), clamp(18px, 3vw, 48px));
+  bottom: calc(env(safe-area-inset-bottom) + clamp(18px, 3vw, 40px));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .65rem;
+  min-height: 44px;
+  padding: 0 1.15rem;
+  border-radius: 999px;
+  border: 1px solid #fff0d745;
+  color: #fff6e8;
+  background: #0c0906c9;
+  font: 500 .84rem var(--body-font);
+  transition: border-color .2s, background .2s;
+}
+
+.film-skip:hover { border-color: #ffce8ec7; background: #2f2015e8; }
+.film-skip:focus-visible { outline: 2px solid #ffdcab; outline-offset: 4px; }
+
+@media (orientation: landscape) {
+  :is(#arka-film, .film-dialog) video[src$="-mobile.mp4"] { object-fit: contain; }
+}
+
+@media (orientation: portrait) {
+  #arka-film, .film-dialog { --still: url("/intro/ivory-mobile.webp"); }
+  :is(#arka-film, .film-dialog) video[src$="sunbirth.mp4"] { object-fit: contain; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #arka-film { background: black center / cover no-repeat var(--still); }
+  #arka-film video { display: none; }
+}

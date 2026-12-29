@@ -1,11 +1,13 @@
 import { ArrowDown } from "lucide-react";
 import { Action } from "@/components/common/Action";
 import { CinematicSunriseBackground } from "./CinematicSunriseBackground";
+import { HomeIntro } from "./HomeIntro";
 
 export function HeroSection() {
   return <>
     <section className="hero" aria-labelledby="hero-title">
       <CinematicSunriseBackground />
+      <HomeIntro />
       <div className="shell hero-inner">
         <div className="hero-content">
           <h1 className="hero-reveal" id="hero-title">Software Development <span className="hero-emphasis">Studio</span></h1>

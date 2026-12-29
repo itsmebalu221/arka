@@ -97,11 +97,46 @@ test("a visitor can validate, revise and send a project enquiry", async () => {
   } finally { await context.close(); }
 });
 
+test("first homepage visit is skippable and repeat visits do not load the film", async () => {
+  const context = await createTestContext({ viewport: { width: 390, height: 844 } });
+  const page = await context.newPage();
+  try {
+    const videos = [];
+    page.on("request", req => { if (req.url().endsWith(".mp4")) videos.push(req.url()); });
+    await page.goto(base + "/?utm_source=preview");
+    await page.waitForFunction(() => document.querySelector(".film-dialog video")?.currentTime > 0);
+    assert.ok(videos.some(url => url.endsWith("sunbirth-mobile.mp4")));
+    await page.getByRole("button", { name: "Skip intro" }).click();
+    await page.getByRole("heading", { level: 1 }).waitFor();
+    assert.equal(new URL(page.url()).search, "?utm_source=preview");
+    assert.equal(await page.evaluate(() => scrollY), 0);
+    videos.length = 0;
+    await page.reload({ waitUntil: "networkidle" });
+    assert.equal(await page.locator(".film-dialog[open]").count(), 0);
+    assert.equal(videos.length, 0);
+  } finally { await context.close(); }
+});
+
+test("homepage anchors and reduced motion bypass the intro", async () => {
+  const context = await createTestContext({});
+  try {
+    const page = await context.newPage();
+    await page.goto(base + "/#work");
+    assert.equal(await page.locator(".film-dialog[open]").count(), 0);
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto(base + "/?campaign=direct");
+    await page.getByRole("heading", { level: 1 }).waitFor();
+    assert.equal(await page.locator("video[src]").count(), 0);
+  } finally { await context.close(); }
+});
+
 test("navigation, disclosures, project filters and responsive layouts", async () => {
   const context = await createTestContext({viewport:{width:1440,height:900}});
   const page = await context.newPage();
   try {
     await page.goto(base);
+    await page.getByRole("button", { name: "Skip intro" }).waitFor();
+    await page.keyboard.press("Escape");
     const nav = page.getByRole("navigation",{name:"Main",exact:true});
     await nav.locator("[aria-current]").waitFor();
     assert.equal(await nav.locator("[aria-current]").innerText(),"Home");

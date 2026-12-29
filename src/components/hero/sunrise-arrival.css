@@ -1,0 +1,74 @@
+/* Only active when a completed film passes its last frame to the hero. */
+@media (prefers-reduced-motion: no-preference) {
+  .sunrise-arrival:not([hidden]) {
+    display: contents;
+    pointer-events: none;
+  }
+
+  .sunrise-arrival::before,
+  .sunrise-arrival span,
+  .sunrise-arrival::after {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .sunrise-arrival::before {
+    content: "";
+    background: #000;
+    animation: open-sky 1.15s ease-in-out both;
+  }
+
+  .sunrise-arrival span {
+    /* Only the ivory strokes travel. The black plate must not cover the sky. */
+    background: #fffbea;
+    mask: var(--frame) center / var(--fit) no-repeat;
+    mask-mode: luminance;
+    animation: into-horizon 1.24s cubic-bezier(.54,.015,.25,1) both;
+  }
+
+  .sunrise-arrival::after {
+    content: "";
+    background:
+      radial-gradient(ellipse 8% 2.8% at center, #fff5d7, #ffa85977 31%, transparent 100%),
+      radial-gradient(ellipse 42% .28% at center, #fff7dd, #ffb46770 48%, transparent 100%),
+      radial-gradient(ellipse 31% 16% at center, #ffad563d, transparent 90%);
+    mix-blend-mode: screen;
+    animation: first-light 1.22s .68s ease-in-out both;
+  }
+
+  .hero:has(.sunrise-arrival:not([hidden])) .horizon-scene {
+    animation: open-sky 1.12s .78s ease-in-out reverse both;
+  }
+
+  .hero:has(.sunrise-arrival:not([hidden])) .hero-content {
+    animation: welcome-studio 1s 1s var(--ease) both;
+  }
+
+  .hero:has(.sunrise-arrival:not([hidden])) .hero-scroll,
+  body:has(.sunrise-arrival:not([hidden])) .site-header {
+    animation: open-sky .76s 1.3s ease-out reverse both;
+  }
+}
+
+@keyframes open-sky {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes into-horizon {
+  0% { transform: translateY(0) scale(1); opacity: 1; }
+  76% { opacity: 1; }
+  100% { transform: translateY(var(--descent)) scale(.012); opacity: 0; }
+}
+
+@keyframes first-light {
+  0% { transform: translateY(var(--descent)) scale(.04, .25); opacity: 0; }
+  36% { transform: translateY(var(--descent)) scale(.42, .85); opacity: .9; }
+  100% { transform: translateY(var(--descent)) scale(1.3, 1); opacity: 0; }
+}
+
+@keyframes welcome-studio {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: none; }
+}
